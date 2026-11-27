@@ -69,6 +69,12 @@ class CheckCta(unittest.TestCase):
                   '<script src="/assets/js/track.js" defer></script> -->')
         self.assertTrue(check_html("column/x/index.html", hidden))
 
+    def test_protocol_relative_lp_link_in_keiei(self):
+        self.assertTrue(check_html("keiei/y/index.html", '<a href="//www.taxel.biz/karte/">'))
+
+    def test_affiliate_name_in_other_path_is_not_affiliate(self):
+        self.assertEqual(check_html("column/x/index.html", '<a href="//example.com/a8.net-guide">'), [])
+
     def test_undeclared_column_skips_r3(self):
         self.assertEqual(check_html("column/x/index.html", "<h2>a</h2>"), [])
 

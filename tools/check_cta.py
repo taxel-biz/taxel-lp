@@ -18,9 +18,10 @@ ROOT = Path(__file__).resolve().parents[1]
 TRACK_TAG = '<script src="/assets/js/track.js" defer></script>'
 COMMENT = re.compile(r"<!--.*?-->", re.S)
 # プロトコル省略（//px.a8.net）も拾う
-AFFILIATE = re.compile(r"(?:https?:)?//[^\s\"'<>]*(a8\.net|moshimo\.com)", re.I)
-# 引用符の種類・taxel.biz の絶対URLも拾う
-LP_LINK = re.compile(r"""href\s*=\s*["']?(?:https?://(?:www\.)?taxel\.biz)?/(shukyaku|karte)(?:[/"'?#\s>]|$)""", re.I)
+# ホスト名が a8.net・moshimo.com（またはそのサブドメイン）のときだけ。パスに名前が出るだけのリンクは拾わない
+AFFILIATE = re.compile(r"(?:https?:)?//(?:[\w-]+\.)*(?:a8\.net|moshimo\.com)(?=[/:?#\"'\s>]|$)", re.I)
+# 引用符の種類・taxel.biz の絶対URL（プロトコル省略も）を拾う
+LP_LINK = re.compile(r"""href\s*=\s*["']?(?:(?:https?:)?//(?:www\.)?taxel\.biz)?/(shukyaku|karte)(?:[/"'?#\s>]|$)""", re.I)
 META = re.compile(r"<meta\s[^>]*>", re.I)
 ATTR = re.compile(r"""([\w:-]+)\s*=\s*["']([^"']*)["']""")
 
