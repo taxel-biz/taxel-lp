@@ -48,6 +48,27 @@ class CheckCta(unittest.TestCase):
     def test_inline_targets_rejected(self):
         self.assertTrue(check_html("column/x/index.html", OK + "<script>var TARGETS=[]</script>"))
 
+    # --- Codex 指摘（2026-11-28 code_qa）：書き方の違いですり抜けない ---
+    def test_protocol_relative_affiliate(self):
+        self.assertTrue(check_html("column/x/index.html", '<a href="//px.a8.net/a">'))
+
+    def test_single_quoted_lp_link_in_keiei(self):
+        self.assertTrue(check_html("keiei/y/index.html", "<a href='/karte/'>"))
+
+    def test_absolute_lp_link_in_keiei(self):
+        self.assertTrue(check_html("keiei/y/index.html", '<a href="https://www.taxel.biz/shukyaku/">'))
+
+    def test_meta_attribute_order(self):
+        swapped = OK.replace('<meta name="taxel:cta" content="shukyaku">', '<meta content="shukyaku" name="taxel:cta">')
+        self.assertEqual(check_html("column/x/index.html", swapped), [])
+        self.assertTrue(check_html("column/x/index.html", swapped.replace("_bottom", "_end")))
+
+    def test_commented_out_cta_does_not_count(self):
+        hidden = ('<meta name="taxel:cta" content="shukyaku"><!-- <a href="/shukyaku/?from=column_x_top">a</a> -->'
+                  '<h2>見出し</h2><!-- <a href="/shukyaku/?from=column_x_bottom">b</a> '
+                  '<script src="/assets/js/track.js" defer></script> -->')
+        self.assertTrue(check_html("column/x/index.html", hidden))
+
     def test_undeclared_column_skips_r3(self):
         self.assertEqual(check_html("column/x/index.html", "<h2>a</h2>"), [])
 

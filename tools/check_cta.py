@@ -16,13 +16,27 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 TRACK_TAG = '<script src="/assets/js/track.js" defer></script>'
-AFFILIATE = re.compile(r"https?://[^\s\"'<>]*(a8\.net|moshimo\.com)", re.I)
-LP_LINK = re.compile(r'href="/(shukyaku|karte)/')
-DECL = re.compile(r'<meta name="taxel:cta" content="([a-z]+)">')
+COMMENT = re.compile(r"<!--.*?-->", re.S)
+# プロトコル省略（//px.a8.net）も拾う
+AFFILIATE = re.compile(r"(?:https?:)?//[^\s\"'<>]*(a8\.net|moshimo\.com)", re.I)
+# 引用符の種類・taxel.biz の絶対URLも拾う
+LP_LINK = re.compile(r"""href\s*=\s*["']?(?:https?://(?:www\.)?taxel\.biz)?/(shukyaku|karte)(?:[/"'?#\s>]|$)""", re.I)
+META = re.compile(r"<meta\s[^>]*>", re.I)
+ATTR = re.compile(r"""([\w:-]+)\s*=\s*["']([^"']*)["']""")
+
+
+def declared_route(html):
+    """<meta name="taxel:cta" content="…"> の content（属性の順番は問わない）。無ければ None"""
+    for tag in META.findall(html):
+        a = {k.lower(): v for k, v in ATTR.findall(tag)}
+        if a.get("name") == "taxel:cta":
+            return a.get("content", "")
+    return None
 
 
 def check_html(rel_path, html):
     errs = []
+    html = COMMENT.sub("", html)  # コメントの中のリンク・script は数えない
     parts = rel_path.replace("\\", "/").split("/")
     kind, slug = parts[0], (parts[1] if len(parts) > 2 else "")
 
@@ -31,10 +45,9 @@ def check_html(rel_path, html):
     if kind == "keiei" and LP_LINK.search(html):
         errs.append(f"{rel_path}: R2 /keiei/ に /shukyaku/ か /karte/ へのリンクがある")
 
-    m = DECL.search(html)
-    if kind != "column" or not m:
+    route = declared_route(html)
+    if kind != "column" or route is None:
         return errs
-    route = m.group(1)
     if route not in ("shukyaku", "karte"):
         errs.append(f"{rel_path}: R3 taxel:cta の行き先が不明（{route}）")
         return errs
