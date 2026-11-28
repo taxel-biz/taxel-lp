@@ -86,13 +86,13 @@ def main():
     s = s[:a] + blk + s[b:]
 
     # 画像は LP のものを参照
-    s = re.sub(r'(src|href)="img/', r'\1="/lp/shukyaku/img/', s)
+    s = re.sub(r'(src|href|poster)="img/', r'\1="/lp/shukyaku/img/', s)
 
     if s.count("<h1") != 1:
         sys.exit(f"想定外：h1 が {s.count('<h1')} 件")
     if "noindex" in s:
         sys.exit("想定外：noindex が残っている")
-    if re.search(r'(src|href)="img/', s):
+    if re.search(r'(src|href|poster)="img/', s):
         sys.exit("想定外：相対の img/ が残っている")
 
     if "--check" in sys.argv:
