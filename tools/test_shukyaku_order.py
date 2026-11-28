@@ -49,7 +49,7 @@ class ShukyakuOrder(unittest.TestCase):
     def test_video_loads_lazily_and_muted(self):
         for s in (self.lp, self.seo):
             tag = re.search(r"<video[^>]*>", s).group(0)
-            for a in ('preload="none"', "playsinline", "muted", "controls", "poster=", "aria-label=", 'aria-describedby="v-desc"'):
+            for a in ('preload="none"', "playsinline", "muted", "controls", "poster=", "aria-label=", 'aria-describedby="v-desc v-text"'):
                 self.assertIn(a, tag)
 
     def test_video_files_exist(self):
@@ -63,6 +63,21 @@ class ShukyakuOrder(unittest.TestCase):
                 else:
                     path = base / url
                 self.assertTrue(path.is_file(), path)
+
+    def test_video_is_lp_cut(self):
+        # 最後の場面（「このレポートをもとに…」）を切った LP 用の40秒版を使う
+        for s in (self.lp, self.seo):
+            tag = re.search(r"<video[^>]*>", s).group(0)
+            self.assertIn("taxel_intro_lp40.mp4", tag)
+
+    def test_video_text_alternative(self):
+        for s in (self.lp, self.seo):
+            v = s.index("<video")
+            d = s.index('<details class="v-text" id="v-text">')
+            self.assertGreater(d, v)
+            self.assertLess(d, s.index('id="diag"'))
+            self.assertIn("動画の内容を文字で読む", s)
+            self.assertIn("集客の運用は、まるごと託せる。", s)
 
     def test_video_ga_events(self):
         for s in (self.lp, self.seo):
