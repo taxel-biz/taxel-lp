@@ -129,6 +129,87 @@ class Codex1(unittest.TestCase):
         self.assertIn("終了日は発表されていません", s)
 
 
+class OfficialLinks(unittest.TestCase):
+    # 料金を並べる4本：各製品の料金の下に公式ページへのリンク。弥生だけボタンにしない
+    EXPECT = {
+        "cloud-kaikei-hikaku": ["biz.moneyforward.com/accounting/price/", "www.freee.co.jp/accounting/small-medium/pricing/", "a8mat=4BGBN2+EUNA0I+35XE+6IP2Q"],
+        "seikyusho-soft-osusume": ["a8mat=4BGBN3+BCFDRM+2ZJ4+69WPU", "www.freee.co.jp/invoice/pricing/", "biz.moneyforward.com/invoice/price/"],
+        "kaikei-soft-kojin": ["a8mat=4BGBN2+EUNA0I+35XE+5YJRM", "www.freee.co.jp/personal-business/accounting/pricing/", "biz.moneyforward.com/tax_return/price/"],
+        "kyuyo-keisan-soft-hikaku": ["payroll.jobcan.ne.jp/plan/", "www.freee.co.jp/hr/pricing/", "biz.moneyforward.com/payroll/price/"],
+    }
+    OFFICIAL = ("https://biz.moneyforward.com/", "https://www.freee.co.jp/", "https://payroll.jobcan.ne.jp/", "https://px.a8.net/svt/ejp?a8mat=")
+
+    def lines(self, s):
+        return re.findall(r'<p class="text-\[13\.5px\]">公式ページ：(.*?)</p>', s)
+
+    def test_one_link_per_product_in_order(self):
+        for slug, want in self.EXPECT.items():
+            s = read(slug)
+            hrefs = [h for ln in self.lines(s) for h in re.findall(r'href="([^"]+)"', ln)]
+            with self.subTest(slug=slug):
+                self.assertEqual(len(hrefs), 3)
+                for h, w in zip(hrefs, want):
+                    self.assertIn(w, h)
+                    self.assertTrue(h.startswith(self.OFFICIAL), h)
+
+    def test_affiliate_marked(self):
+        for slug in self.EXPECT:
+            for ln in self.lines(read(slug)):
+                for a in re.findall(r"<a [^>]*>[^<]*</a>[^<／]*", ln):
+                    with self.subTest(slug=slug, a=a[:60]):
+                        if "a8.net" in a:
+                            self.assertIn('rel="sponsored nofollow"', a)
+                            self.assertIn("（PR）", a)
+                        else:
+                            self.assertNotIn("sponsored", a)
+                            self.assertNotIn("（PR）", a)
+
+    def test_links_sit_after_price_tables(self):
+        # 公式ページの行は、早見表より後ろ（詳しい料金の側）にある
+        for slug in self.EXPECT:
+            s = read(slug)
+            with self.subTest(slug=slug):
+                self.assertLess(s.index("<strong>取り上げた基準</strong>"), s.index('<p class="text-[13.5px]">公式ページ：'))
+
+    def test_each_link_right_under_its_price_table(self):
+        # 各リンク行は、対応する製品の料金表の後ろで、次の製品の見出し（または次の h2）より前にある
+        SECTIONS = {
+            "cloud-kaikei-hikaku": [("<h3>マネーフォワード クラウド会計（", "accounting/price/"),
+                                    ("<h3>freee会計（", "small-medium/pricing/"),
+                                    ("<h3>弥生会計 Next（", "35XE+6IP2Q")],
+            "seikyusho-soft-osusume": [("<h3>Misoca（弥生）</h3>", "69WPU"),
+                                       ("<h3>freee請求書</h3>", "invoice/pricing/"),
+                                       ("<h3>マネーフォワード クラウド請求書（法人向け）</h3>", "invoice/price/")],
+            # この2本は3製品が1つの料金表にまとまっている：表の下の1行に3製品すべてのリンク
+            "kaikei-soft-kojin": [("<h2>個人事業主向け会計ソフト3社の料金",
+                                   ["35XE+5YJRM", "personal-business/accounting/pricing/", "tax_return/price/"])],
+            "kyuyo-keisan-soft-hikaku": [("<h2>3製品の料金（",
+                                          ["jobcan.ne.jp/plan/", "hr/pricing/", "payroll/price/"])],
+        }
+        for slug, secs in SECTIONS.items():
+            s = read(slug)
+            for head, key in secs:
+                start = s.index(head)
+                table_end = s.index("</table>", start)
+                nxt = min(x for x in (s.find("<h3", start + 1), s.find("<h2", start + 1)) if x > 0)
+                line = s.index('<p class="text-[13.5px]">公式ページ：<a href="', table_end)
+                with self.subTest(slug=slug, head=head):
+                    self.assertLess(table_end, nxt)
+                    self.assertLess(line, nxt)
+                    body = s[line: s.index("</p>", line)]
+                    if isinstance(key, list):
+                        self.assertEqual([k for k in key if k in body], key)
+                        self.assertEqual(len(self.lines(s)), 1)
+                    else:
+                        self.assertIn(key, body.split("</a>")[0])
+
+    def test_every_a8_link_on_page_is_sponsored(self):
+        for slug in COMPARE + EXPLAIN:
+            for a in re.findall(r"<a [^>]*a8\.net[^>]*>", read(slug)):
+                with self.subTest(slug=slug):
+                    self.assertIn("sponsored", a)
+
+
 class Rules(unittest.TestCase):
     def test_pr_and_no_lp_links(self):
         for slug in COMPARE + EXPLAIN:
