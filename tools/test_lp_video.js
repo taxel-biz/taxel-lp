@@ -133,8 +133,10 @@ const wait = (p, ms) => p.waitForTimeout(ms);
         return new Promise((res, j) => { rej = j; });
       };
       v.pause = function () {  // 止めると、待っていた play() は AbortError で終わる（ブラウザと同じ）
-        if (fake) return; fake = true; v.dispatchEvent(new Event("pause"));
-        if (rej) { const j = rej; rej = null; j(new DOMException("interrupted", "AbortError")); }
+        // ブラウザは pause イベントと AbortError を「後のタスク」で出す（その場では出さない）。同じ順番にする
+        if (fake) return; fake = true;
+        const j = rej; rej = null;
+        setTimeout(() => { v.dispatchEvent(new Event("pause")); if (j) j(new DOMException("interrupted", "AbortError")); }, 0);
       };
     });
     await toVideo(p); await wait(p, 800);

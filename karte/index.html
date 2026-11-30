@@ -1,0 +1,985 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<script>
+  // 営業メールの型 A・S・C は型別LP（/lp/a/ 等）へ。クエリ（v・f・p）と #demo はそのまま渡す（2026-10-29）
+  // 移動する場合はこのページの計測を送らない（閲覧の二重計上を防ぐ）
+  (function(){try{var v=new URLSearchParams(location.search).get('v');
+    if(v==='A'||v==='S'||v==='C'){window.__lpGo=1;location.replace('/lp/'+v.toLowerCase()+'/'+location.search+location.hash);}
+  }catch(e){}})();
+</script>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-TMK64P44XG"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  if (!window.__lpGo) gtag('config', 'G-TMK64P44XG');
+</script>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>顧客カルテ（CRM）｜税理士事務所専用 taXel（タクセル）</title>
+<link rel="stylesheet" href="/assets/css/tw-home.css">
+<style>
+  html { scroll-behavior: smooth; }
+  body { font-feature-settings: "palt"; }
+  .reveal { opacity: 0; transform: translateY(18px); transition: opacity .8s cubic-bezier(.22,.61,.36,1), transform .8s cubic-bezier(.22,.61,.36,1); }
+  .reveal.in { opacity: 1; transform: translateY(0); }
+  .glow {
+    position: absolute; border-radius: 9999px; filter: blur(90px);
+    background: radial-gradient(closest-side, rgba(43,120,230,.18), rgba(43,120,230,0));
+    pointer-events: none;
+  }
+  .grid-fade {
+    background-image:
+      linear-gradient(to bottom, rgba(255,255,255,0) 0%, #FCFCFB 85%),
+      linear-gradient(to right, rgba(14,26,51,0.05) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(14,26,51,0.05) 1px, transparent 1px);
+    background-size: 100% 100%, 44px 44px, 44px 44px;
+  }
+  .pill-status { display:inline-flex; align-items:center; gap:6px; font-size:11.5px; font-weight:600; padding:3px 10px; border-radius:9999px; }
+  .brand-text { background-image: linear-gradient(90deg, #1645C4, #2B78E6 60%, #4AACF7); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  ::selection { background: rgba(43,120,230,.2); }
+</style>
+<meta name="description" content="税理士事務所専用の顧客カルテ（CRM）。決算書を入れると、提案書と面談資料の下書きをAIが作り、税額・資金繰りを連動して試算します。作業が楽になった分を顧問先と話す時間に回し、顧問料の改定と解約の防止につなげます。月額9,800円〜。">
+<link rel="canonical" href="https://www.taxel.biz/karte/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="taXel">
+<meta property="og:title" content="顧客カルテ（CRM）｜税理士事務所専用 taXel（タクセル）">
+<meta property="og:description" content="税理士事務所専用の顧客カルテ（CRM）。決算書を入れると、提案書と面談資料の下書きをAIが作り、税額・資金繰りを連動して試算します。作業が楽になった分を顧問先と話す時間に回し、顧問料の改定と解約の防止につなげます。月額9,800円〜。">
+<meta property="og:image" content="https://www.taxel.biz/ogp.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:image" content="https://www.taxel.biz/ogp.png">
+<meta property="og:url" content="https://www.taxel.biz/karte/">
+<meta property="og:locale" content="ja_JP">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+</head>
+<body class="bg-paper text-ink antialiased">
+
+
+<!-- NAV -->
+<header class="sticky top-0 z-50 bg-white/70 backdrop-blur-md border-b border-slate-200/70">
+  <div class="max-w-6xl mx-auto px-6 h-16 flex items-center justify-between">
+    <div class="flex items-center gap-2">
+      <a href="/" class="flex items-center"><img src="/assets/brand/taxel-logo-h108.png" alt="taXel タクセル" width="343" height="108" class="h-9 w-auto"></a>
+    </div>
+    <nav class="hidden lg:flex items-center gap-6 text-[14px] text-ink font-bold">
+      <a class="px-1 py-1 font-bold text-ink border-b-2 border-transparent hover:text-brand-600 hover:border-brand-600 transition-colors" href="/shukyaku/">集客改善</a>
+      <a class="px-1 py-1 font-bold text-brand-600 border-b-2 border-brand-600 transition-colors" href="/karte/" aria-current="page">顧客カルテ</a>
+      <a class="px-1 py-1 font-bold text-ink border-b-2 border-transparent hover:text-brand-600 hover:border-brand-600 transition-colors" href="/taxel_column/">コラム</a>
+      <a class="px-1 py-1 font-bold text-ink border-b-2 border-transparent hover:text-brand-600 hover:border-brand-600 transition-colors" href="/company/">会社概要</a>
+    </nav>
+    <div class="flex items-center gap-3">
+      <a href="/download/?from=karte_header" class="hidden sm:inline-block text-[13.5px] font-medium text-slate-600 hover:text-ink transition-colors">資料を受け取る</a>
+      <a href="/#contact" class="text-[13.5px] font-semibold bg-ink text-white px-4 py-2 rounded-lg hover:bg-slate-800 transition-colors shadow-soft">お問い合わせ</a>
+    </div>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="relative overflow-hidden text-white" style="background:#0E1A33 url('/assets/hero/hero-office.jpg') center/cover no-repeat">
+  <div class="absolute inset-0" style="background:linear-gradient(135deg,rgba(8,16,36,.95) 0%,rgba(14,26,51,.90) 50%,rgba(18,55,157,.80) 100%)"></div>
+  <div class="relative max-w-6xl mx-auto px-6 pt-28 pb-32 text-center">
+    <div class="reveal inline-flex items-center gap-2 bg-white/10 border border-white/25 backdrop-blur rounded-full pl-1.5 pr-3.5 py-1.5 text-[12.5px] font-medium text-white">
+      <span class="bg-white text-brand-600 rounded-full px-2 py-0.5 text-[11px] font-semibold">税理士事務所専用</span>
+      顧客カルテ（CRM）｜β版 ご協力事務所を募集中
+    </div>
+
+    <h1 class="reveal mt-7 text-[32px] sm:text-[50px] md:text-[60px] font-extrabold tracking-tight leading-[1.2]">
+      顧問先のことを<br class="sm:hidden">1か所で見て、<br><span class="text-brand-300">提案につなげる。</span>
+    </h1>
+
+    <p class="reveal mt-6 text-[15.5px] sm:text-[17px] text-slate-200 max-w-2xl mx-auto leading-relaxed">
+      決算書を入れると、提案書と面談資料の下書きをAIが作ります。最終判断は、先生です。
+    </p>
+
+    <ol class="reveal mt-6 flex flex-wrap items-center justify-center gap-x-2 gap-y-2 text-[13.5px] sm:text-[15px] font-semibold text-white" aria-label="taXel で変わること">
+      <li class="bg-white/10 border border-white/20 rounded-lg px-3 py-1.5">作業が楽になる</li><li aria-hidden="true" class="text-brand-300">→</li>
+      <li class="bg-white/10 border border-white/20 rounded-lg px-3 py-1.5">顧問先と話す時間が増える</li><li aria-hidden="true" class="text-brand-300">→</li>
+      <li class="bg-white/10 border border-white/20 rounded-lg px-3 py-1.5">顧問料の改定・解約の防止へ</li>
+    </ol>
+
+    <div class="reveal mt-8 flex flex-wrap items-center justify-center gap-3">
+      <a href="/yoyaku/?from=karte_fv" class="bg-white text-ink text-[14px] font-semibold px-7 py-3.5 rounded-xl hover:bg-slate-100 transition-all shadow-card hover:-translate-y-0.5">
+        デモを予約する
+      </a>
+      <a href="/download/?from=karte_fv" class="border border-white/50 text-white text-[14px] font-semibold px-7 py-3.5 rounded-xl hover:bg-white/10 transition-colors">
+        資料を受け取る
+      </a>
+    </div>
+    <p class="reveal mt-5 text-[12.5px] text-slate-200">デモは30分。画面を見ながらご説明します</p>
+    <p class="reveal mt-1.5 text-[12px] text-slate-300">月額 9,800円〜（税抜・事務所単位）｜顧問先3社までは初月0円</p>
+  </div>
+</section>
+
+<!-- TRUST STRIP -->
+<section class="border-y border-slate-100 bg-white">
+  <div class="max-w-6xl mx-auto px-6 py-6 grid grid-cols-2 md:grid-cols-4 gap-4 text-[12.5px] text-slate-600">
+    <div class="flex items-center gap-2.5"><span class="text-brand-600"><i data-lucide="badge-check" class="w-5 h-5"></i></span><span><b class="text-ink">料金を公開</b><br>全機能 月額&yen;9,800〜</span></div>
+    <div class="flex items-center gap-2.5"><span class="text-brand-600"><i data-lucide="flask-conical" class="w-5 h-5"></i></span><span><b class="text-ink">β版 限定募集</b><br>ご協力事務所をお迎え中</span></div>
+    <div class="flex items-center gap-2.5"><span class="text-brand-600"><i data-lucide="user-check" class="w-5 h-5"></i></span><span><b class="text-ink">最終判断は税理士</b><br>AIは下書きまで</span></div>
+    <div class="flex items-center gap-2.5"><span class="text-brand-600"><i data-lucide="plug" class="w-5 h-5"></i></span><span><b class="text-ink">乗り換え不要</b><br>今の会計ソフトのまま</span></div>
+  </div>
+</section>
+
+<!-- こんな悩み（2026-11-29 /karte/ 新設） -->
+<section id="pains" class="max-w-5xl mx-auto px-6 py-20">
+  <div class="reveal text-center max-w-2xl mx-auto mb-10">
+    <p class="text-[12.5px] font-semibold text-brand-600 mb-3">こんなことは、ありませんか</p>
+    <h2 class="text-[28px] sm:text-[34px] font-extrabold tracking-tight leading-tight">顧問先は増えたのに、<br class="hidden sm:block">一社ごとに向き合う時間が足りない</h2>
+  </div>
+  <div class="grid sm:grid-cols-2 gap-4">
+      <div class="reveal bg-white border border-slate-200 rounded-2xl p-6 flex gap-3 items-start"><span class="w-9 h-9 rounded-lg bg-brand-50 text-brand-600 flex items-center justify-center shrink-0"><i data-lucide="clock" class="w-4 h-4"></i></span><p class="text-[14.5px] font-semibold text-ink leading-relaxed">面談の前に、決算書から話すことをまとめる時間が取れない</p></div>
+      <div class="reveal bg-white border border-slate-200 rounded-2xl p-6 flex gap-3 items-start"><span class="w-9 h-9 rounded-lg bg-brand-50 text-brand-600 flex items-center justify-center shrink-0"><i data-lucide="users" class="w-4 h-4"></i></span><p class="text-[14.5px] font-semibold text-ink leading-relaxed">担当者によって、社長への説明の中身がばらつく</p></div>
+      <div class="reveal bg-white border border-slate-200 rounded-2xl p-6 flex gap-3 items-start"><span class="w-9 h-9 rounded-lg bg-brand-50 text-brand-600 flex items-center justify-center shrink-0"><i data-lucide="message-circle" class="w-4 h-4"></i></span><p class="text-[14.5px] font-semibold text-ink leading-relaxed">「連絡が少ない」と思われていないか気になる</p></div>
+      <div class="reveal bg-white border border-slate-200 rounded-2xl p-6 flex gap-3 items-start"><span class="w-9 h-9 rounded-lg bg-brand-50 text-brand-600 flex items-center justify-center shrink-0"><i data-lucide="list-checks" class="w-4 h-4"></i></span><p class="text-[14.5px] font-semibold text-ink leading-relaxed">補助金や融資の案内を、どの顧問先にしたか追えていない</p></div>
+  </div>
+  <p class="reveal text-[13.5px] text-slate-500 mt-8 text-center leading-relaxed">taXel の顧客カルテは、顧問先ごとの数字・提案・記録を1か所にまとめ、面談の準備を短くします。</p>
+</section>
+
+<!-- DEMO VIDEO -->
+<section id="demo" class="bg-ink text-white">
+  <div class="max-w-5xl mx-auto px-6 py-24">
+    <div class="reveal text-center max-w-2xl mx-auto mb-10">
+      <p class="text-[12.5px] font-semibold text-brand-300 mb-3">デモ動画</p>
+      <h2 id="demo-h" class="text-[28px] sm:text-[34px] font-extrabold tracking-tight leading-tight">デモ動画でわかる</h2>
+      <p id="demo-sub" class="text-[13.5px] text-slate-300 mt-4 leading-relaxed">決算書の取り込みから、面談資料・打ち手・税務リスク・資金繰り表・補助金まで。β版の実際の画面です。</p>
+      <script>
+        // 営業メールの型（?v=）ごとに、メールと同じ話から見せる（H: 2026-10-13 ／ A・B・C・S・T: 2026-10-28）
+        (function(){try{
+          var T = {
+            H: ['担当者が変わっても、<br class="hidden sm:block">社長への説明の型がそろう',
+                '決算書を入れると、同じ型（結論 → いま起きていること → 打つ手）で面談資料の下書きが出ます。担当者ごとのばらつきを抑えたい事務所に。β版の実際の画面です。'],
+            A: ['融資の相談で使う決算書から、<br class="hidden sm:block">補助金の候補まで',
+                '決算書・試算表をPDFやExcelのまま取り込み、合いそうな補助金の候補探しや資金繰り表の作成ができます。β版の実際の画面です。'],
+            B: ['まだ声をかけていない顧問先にも、<br class="hidden sm:block">補助金を案内できる',
+                '決算書から合いそうな補助金の候補を探し、融資の相談には銀行に出せる資金繰り表を作れます。β版の実際の画面です。'],
+            C: ['誰に何を案内したか、<br class="hidden sm:block">所内で共有できる',
+                '決算書・試算表を取り込むと、AIが分析して社長向けの面談資料を下書きします。補助金や融資の提案もれを減らしたい事務所に。β版の実際の画面です。'],
+            S: ['いつもの決算報告で、<br class="hidden sm:block">これからの話まで',
+                '決算書・試算表から業績や銀行がどう見るかを分析し、社長向けの面談資料をAIが下書きします。β版の実際の画面です。'],
+            T: ['面談資料の下書きはAIが、<br class="hidden sm:block">仕上げは担当者が',
+                '決算書・試算表を読み取り、社長向けの面談資料をAIが下書きします。担当者が仕上げ、所長先生は面談前に目を通すだけ。β版の実際の画面です。']
+          };
+          var k = new URLSearchParams(location.search).get('v');
+          var t = Object.prototype.hasOwnProperty.call(T, k) ? T[k] : null;
+          if (t) {
+            document.getElementById('demo-h').innerHTML = t[0];
+            document.getElementById('demo-sub').textContent = t[1];
+          }
+        }catch(e){}})();
+      </script>
+    </div>
+    <div class="reveal relative rounded-2xl overflow-hidden border border-white/15 shadow-panel bg-black" id="demo-box">
+      <video id="demo-video" class="w-full block" controls preload="none" playsinline poster="/assets/demo/taxel-demo-poster-1024.jpg">
+        <source src="/assets/demo/taxel-demo.mp4" type="video/mp4">
+      </video>
+      <button type="button" id="demo-play" aria-label="デモ動画を再生" class="absolute inset-0 flex items-center justify-center bg-ink/30 hover:bg-ink/20 transition-colors">
+        <span class="w-20 h-20 rounded-full bg-white text-brand-600 flex items-center justify-center shadow-panel"><i data-lucide="play" class="w-8 h-8 ml-1"></i></span>
+      </button>
+    </div>
+    <!-- 動画を見た直後の軽い一歩：メールアドレスだけで資料（2026-10-28） -->
+    <div class="reveal mt-8 max-w-xl mx-auto text-center">
+      <p class="text-[15px] font-semibold">まずは資料で詳しく見る</p>
+      <p class="text-[13px] text-slate-300 mt-1">入力はメールアドレスだけ。送信後すぐに資料（PDF）を開けます。</p>
+      <form name="download-quick" method="POST" data-netlify="true" netlify-honeypot="bot-field" action="/download/thanks/" class="mt-4 flex flex-col sm:flex-row gap-2">
+        <input type="hidden" name="form-name" value="download-quick">
+        <input type="hidden" name="from" value="" data-from-field>
+        <input type="hidden" name="entry_from" value="" data-entry-from-field>
+        <input type="hidden" name="v" id="dq-v" value="">
+        <input type="hidden" name="f" id="dq-f" value="">
+        <p class="hidden"><label>この欄は入力しないでください <input name="bot-field"></label></p>
+        <label for="dq-email" class="sr-only">メールアドレス</label>
+        <input id="dq-email" type="email" name="メールアドレス" required autocomplete="email" placeholder="メールアドレス" class="flex-1 min-w-0 rounded-xl px-4 py-3 text-[14.5px] text-ink bg-white border border-white/20 focus:outline-none focus:ring-2 focus:ring-brand-300">
+        <button type="submit" class="bg-brand-500 hover:bg-brand-600 disabled:opacity-70 text-white text-[14.5px] font-semibold px-6 py-3 rounded-xl transition-colors whitespace-nowrap">資料を受け取る</button>
+      </form>
+      <p id="dq-msg" class="text-[13px] text-amber-200 mt-2 min-h-[1.2em]" role="status" aria-live="polite"></p>
+      <script>
+        // 営業メールの型（H/A/B/C/S/T/R）と事務所の識別子（英小文字・数字・ハイフンのみ）だけを持たせる
+        (function(){try{var q=new URLSearchParams(location.search);
+          var v=q.get('v')||'', f=q.get('f')||'';
+          document.getElementById('dq-v').value=/^[HABCSTR]$/.test(v)?v:'';
+          document.getElementById('dq-f').value=/^[a-z0-9-]{1,64}$/.test(f)?f:'';
+        }catch(e){}})();
+      </script>
+      <p class="text-[13px] text-slate-300 mt-6">画面を見ながら話を聞きたい方は <a href="/yoyaku/?from=karte_demo" class="underline underline-offset-4 font-semibold text-white hover:text-brand-300">デモを予約する</a></p>
+    </div>
+  </div>
+</section>
+
+<!-- OUTCOME: 事務所が得るもの -->
+<section id="solutions" class="max-w-6xl mx-auto px-6 py-24">
+  <div class="reveal text-center max-w-2xl mx-auto mb-14">
+    <p class="text-[12.5px] font-semibold text-brand-600 mb-3">事務所にもたらすもの</p>
+    <h2 class="text-[28px] sm:text-[34px] font-extrabold tracking-tight leading-tight">作業が楽になった分が、<br class="hidden sm:block">顧問料と継続に返ってくる</h2>
+    <p class="text-[13.5px] text-slate-500 mt-4 leading-relaxed">記帳・申告だけでは、事務所の違いは伝わりにくくなっています。準備の手間を減らし、社長と話す時間を増やすことが、顧問料・継続率に返ってきます。</p>
+  </div>
+  <div class="grid sm:grid-cols-3 gap-5">
+    <div class="reveal bg-white border border-slate-200 rounded-2xl p-6">
+      <span class="w-10 h-10 rounded-xl bg-brand-50 text-brand-600 flex items-center justify-center mb-4"><i data-lucide="timer" class="w-5 h-5"></i></span>
+      <p class="text-[11px] font-semibold text-brand-500 mb-3">01</p>
+      <h3 class="text-[16px] font-bold mb-2">作業が楽になる</h3>
+      <p class="text-[13.5px] text-slate-500 leading-relaxed">決算書の取り込みから、提案書・面談資料・資金繰り表までを、顧問先ごとの作業場で。下書きはAIが作り、先生は直して使います。</p>
+    </div>
+    <div class="reveal bg-white border border-slate-200 rounded-2xl p-6">
+      <span class="w-10 h-10 rounded-xl bg-brand-50 text-brand-600 flex items-center justify-center mb-4"><i data-lucide="messages-square" class="w-5 h-5"></i></span>
+      <p class="text-[11px] font-semibold text-brand-500 mb-3">02</p>
+      <h3 class="text-[16px] font-bold mb-2">顧問先と話す時間が増える</h3>
+      <p class="text-[13.5px] text-slate-500 leading-relaxed">準備が短くなった分を、社長との面談に回せます。話す順番（結論 → いま起きていること → 打つ手）がそろうので、担当者の方も同じ水準で説明できます。</p>
+    </div>
+    <div class="reveal bg-white border border-slate-200 rounded-2xl p-6">
+      <span class="w-10 h-10 rounded-xl bg-brand-50 text-brand-600 flex items-center justify-center mb-4"><i data-lucide="banknote" class="w-5 h-5"></i></span>
+      <p class="text-[11px] font-semibold text-brand-500 mb-3">03</p>
+      <h3 class="text-[16px] font-bold mb-2">顧問料の改定・解約の防止へ</h3>
+      <p class="text-[13.5px] text-slate-500 leading-relaxed">数字つきの提案を毎回持っていくことが、顧問料の改定を相談する根拠になります。税理士を変えた経験のある人の不満の1位は「コミュニケーション」（46.7%）です。</p>
+      <p class="text-[10.5px] text-slate-400 mt-3">出典：ミロク情報サービス アンケート</p>
+    </div>
+  </div>
+</section>
+
+<!-- FLOW: 仕組み -->
+<section id="flow" class="bg-white border-y border-slate-100">
+  <div class="max-w-6xl mx-auto px-6 py-24">
+    <div class="reveal text-center max-w-2xl mx-auto mb-14">
+      <p class="text-[12.5px] font-semibold text-brand-600 mb-3">仕組み</p>
+      <h2 class="text-[28px] sm:text-[34px] font-extrabold tracking-tight leading-tight">作るのはAI、届けるのは先生の信頼、<br class="hidden sm:block">実行するのはパートナー企業</h2>
+      <p class="text-[13.5px] text-slate-500 mt-4 leading-relaxed">taXelは、先生の下に付く道具です。社長へ直接は販売しません。提案を作る手間を減らし、先生が社長と話す時間に集中できるようにします。</p>
+    </div>
+    <div class="grid md:grid-cols-4 gap-4">
+      <div class="reveal rounded-2xl border border-slate-200 bg-paper p-6">
+        <span class="w-10 h-10 rounded-xl bg-brand-50 text-brand-600 flex items-center justify-center mb-4"><i data-lucide="file-up" class="w-5 h-5"></i></span>
+        <p class="text-[11px] font-semibold text-brand-500 mb-2">STEP 1</p>
+        <h3 class="text-[15px] font-bold mb-2">決算書を入れる</h3>
+        <p class="text-[12.5px] text-slate-500 leading-relaxed">PDF・Excelをそのまま取り込み。検算で抽出ミスを確かめてから、分析に進みます。</p>
+      </div>
+      <div class="reveal rounded-2xl border border-slate-200 bg-paper p-6">
+        <span class="w-10 h-10 rounded-xl bg-brand-50 text-brand-600 flex items-center justify-center mb-4"><i data-lucide="sparkles" class="w-5 h-5"></i></span>
+        <p class="text-[11px] font-semibold text-brand-500 mb-2">STEP 2</p>
+        <h3 class="text-[15px] font-bold mb-2">AIが提案書の下書きを作る</h3>
+        <p class="text-[12.5px] text-slate-500 leading-relaxed">節税・資金繰り・投資の打ち手を整理。数字は計算エンジン、文章はAIが担当します。</p>
+      </div>
+      <div class="reveal rounded-2xl border border-slate-200 bg-paper p-6">
+        <span class="w-10 h-10 rounded-xl bg-brand-50 text-brand-600 flex items-center justify-center mb-4"><i data-lucide="presentation" class="w-5 h-5"></i></span>
+        <p class="text-[11px] font-semibold text-brand-500 mb-2">STEP 3</p>
+        <h3 class="text-[15px] font-bold mb-2">先生が確かめて、面談で使う</h3>
+        <p class="text-[12.5px] text-slate-500 leading-relaxed">先生が直す・消す・足す。打ち手を選ぶと税額・資金繰りが連動し、面談モードでそのまま社長に見せられます。</p>
+      </div>
+      <div class="reveal rounded-2xl border border-slate-200 bg-paper p-6">
+        <span class="w-10 h-10 rounded-xl bg-brand-50 text-brand-600 flex items-center justify-center mb-4"><i data-lucide="handshake" class="w-5 h-5"></i></span>
+        <p class="text-[11px] font-semibold text-brand-500 mb-2">STEP 4</p>
+        <h3 class="text-[15px] font-bold mb-2">社長が決めたら、つなぐ</h3>
+        <p class="text-[12.5px] text-slate-500 leading-relaxed">補助金・融資・提携先の実行パートナーへご紹介。紹介による手数料は事務所の収益になります。</p>
+      </div>
+    </div>
+    <p class="reveal text-[12px] text-slate-400 mt-8 text-center">AIが出すのは分析と提案の下書きです。社長にお出しする内容は、先生が確認・修正してから共有する設計です。</p>
+  </div>
+</section>
+
+<!-- FEATURES -->
+<section id="features" class="bg-paper">
+  <div class="max-w-6xl mx-auto px-6 py-28">
+    <div class="reveal text-center max-w-xl mx-auto mb-20">
+      <p class="text-[12.5px] font-semibold text-brand-600 mb-3">機能</p>
+      <h2 class="text-[28px] sm:text-[34px] font-extrabold tracking-tight leading-tight">先生の仕事の順番で並んだ、<br class="hidden sm:block">顧問先ごとの「1つの作業場」</h2>
+      <p class="text-[13.5px] text-slate-500 mt-4">データ → 分析 → 面談資料 → 資金繰り表 → つなぐ → 記録。上から順に進めば、面談の準備が終わります。</p>
+    </div>
+    <div class="reveal grid md:grid-cols-2 gap-12 items-center mb-28">
+      <div class="">
+        <p class="text-[12px] font-semibold text-slate-400 mb-3 tracking-wide">01 MEETING・面談資料</p>
+        <h3 class="text-[24px] font-bold tracking-tight mb-4">3枚で、社長に話す順番に</h3>
+        <p class="text-[14.5px] text-slate-500 leading-relaxed mb-5">①結論 → ②いま起きていること → ③打つ手と次回の日程。社長の関心（手元の現金・利益など）に合わせて話の順番が変わり、面談モードでは先生用の情報を出さずに見せられます。PDFでお渡しもできます。</p>
+        <ul class="space-y-2.5 text-[13.5px] text-slate-600"><li class="flex items-start gap-2"><span class="mt-0.5 text-brand-500"><i data-lucide="check" class="w-4 h-4"></i></span>決算書から、AIが提案書の下書きを作成</li><li class="flex items-start gap-2"><span class="mt-0.5 text-brand-500"><i data-lucide="check" class="w-4 h-4"></i></span>先生が直す・消す・足す（保存されます）</li><li class="flex items-start gap-2"><span class="mt-0.5 text-brand-500"><i data-lucide="check" class="w-4 h-4"></i></span>面談モード／PDFで、そのまま社長へ</li></ul>
+      </div>
+      <div class=""><div class="rounded-2xl border border-slate-200 bg-slate-50 p-5 shadow-card"><div class="bg-white rounded-xl border border-slate-100 p-4"><div class="flex justify-between text-[11px] text-slate-400 mb-3"><span>いま起きていること</span><span>サンプル運輸（サンプル）</span></div>
+<div class="grid grid-cols-2 gap-2 mb-3"><div class="bg-slate-50 rounded-xl p-3">
+  <p class="text-[10.5px] text-slate-500">売上</p>
+  <p class="text-[17px] font-extrabold tracking-tight leading-tight">72,800<span class="text-[10px] font-medium text-slate-500">万円</span></p>
+  <p class="text-[10px] text-emerald-600 mb-2">前期 70,500 +2,300</p>
+  <div class="flex items-end gap-1.5 h-14"><div class="flex-1 flex flex-col items-center justify-end h-full"><div class="w-full bg-slate-200 rounded-t" style="height:85%"></div><p class="text-[9px] text-slate-400 mt-1">23/8期</p></div><div class="flex-1 flex flex-col items-center justify-end h-full"><div class="w-full bg-slate-200 rounded-t" style="height:97%"></div><p class="text-[9px] text-slate-400 mt-1">24/8期</p></div><div class="flex-1 flex flex-col items-center justify-end h-full"><div class="w-full bg-ink rounded-t" style="height:100%"></div><p class="text-[9px] text-slate-400 mt-1">25/8期</p></div></div></div><div class="bg-slate-50 rounded-xl p-3">
+  <p class="text-[10.5px] text-slate-500">営業利益</p>
+  <p class="text-[17px] font-extrabold tracking-tight leading-tight">2,400<span class="text-[10px] font-medium text-slate-500">万円</span></p>
+  <p class="text-[10px] text-red-500 mb-2">前期 8,900 ▲6,500</p>
+  <div class="flex items-end gap-1.5 h-14"><div class="flex-1 flex flex-col items-center justify-end h-full"><div class="w-full bg-slate-200 rounded-t" style="height:48%"></div><p class="text-[9px] text-slate-400 mt-1">23/8期</p></div><div class="flex-1 flex flex-col items-center justify-end h-full"><div class="w-full bg-slate-200 rounded-t" style="height:100%"></div><p class="text-[9px] text-slate-400 mt-1">24/8期</p></div><div class="flex-1 flex flex-col items-center justify-end h-full"><div class="w-full bg-ink rounded-t" style="height:27%"></div><p class="text-[9px] text-slate-400 mt-1">25/8期</p></div></div></div></div>
+<div class="bg-brand-50 rounded-lg p-3 flex gap-2"><span class="text-brand-600 mt-0.5"><i data-lucide="lightbulb" class="w-4 h-4"></i></span><div><p class="text-[11.5px] font-semibold text-brand-700 mb-1">営業利益が減った理由</p><p class="text-[11px] text-brand-700/80 leading-relaxed">減価償却費が 1,900万 → 8,300万円に増えたことが主因。償却はお金が出ていく費用ではないため、本業で生む現金（EBITDA）は前期並みの10,700万円です（サンプル）。</p></div></div></div></div></div>
+    </div>
+    <div class="reveal grid md:grid-cols-2 gap-12 items-center mb-28">
+      <div class="md:order-2">
+        <p class="text-[12px] font-semibold text-slate-400 mb-3 tracking-wide">02 SIMULATION・打ち手を試す</p>
+        <h3 class="text-[24px] font-bold tracking-tight mb-4">打ち手を選ぶと、税額と資金繰りが連動</h3>
+        <p class="text-[14.5px] text-slate-500 leading-relaxed mb-5">打ち手を「備え・費用・投資・節税」に整理し、先生が直す・消す・足す。選んだ打ち手は、損益・税額・社長の手取り・資金繰りへの影響をその場で計算します。手元資金が薄いうちは節税より備えを先に出すなど、会社の状態に合わせた順番になります。</p>
+        <ul class="space-y-2.5 text-[13.5px] text-slate-600"><li class="flex items-start gap-2"><span class="mt-0.5 text-brand-500"><i data-lucide="check" class="w-4 h-4"></i></span>数字は計算エンジン、文章はAI＝計算は構造上ブレません</li><li class="flex items-start gap-2"><span class="mt-0.5 text-brand-500"><i data-lucide="check" class="w-4 h-4"></i></span>打ち手ごとの根拠と税務調査の一行コメント</li><li class="flex items-start gap-2"><span class="mt-0.5 text-brand-500"><i data-lucide="check" class="w-4 h-4"></i></span>チェックと金額は自動保存。前日の準備が当日も残ります</li></ul>
+      </div>
+      <div class="md:order-1"><div class="rounded-2xl border border-slate-200 bg-slate-50 p-5 shadow-card"><div class="bg-white rounded-xl border border-slate-100 p-4"><div class="flex justify-between text-[11px] text-slate-400 mb-2"><span>これから打てる手（面談資料 3/3）</span><span>サンプル運輸（サンプル）</span></div>
+<div class="mb-1"><span class="inline-block bg-ink text-white text-[10px] font-bold rounded-full px-2 py-0.5">備え</span></div>
+<div class="mb-2.5"><p class="text-[12.5px] font-bold leading-snug">1. 借入の返済を確定させる <span class="align-middle text-[10px] font-medium text-emerald-600 border border-emerald-200 rounded-full px-1.5">taXelの計算</span></p>
+<p class="text-[11px] text-slate-500 leading-relaxed ml-3">長期借入金の返済は、決算書の前期差から年 約2,500万円と推定しています。返済予定表を入れると確定します</p>
+<p class="text-[10.5px] text-slate-500 ml-3 mt-0.5"><span class="underline">直す</span>　<span class="underline">消す</span></p></div>
+<div class="mb-1"><span class="inline-block bg-ink text-white text-[10px] font-bold rounded-full px-2 py-0.5">費用</span> <span class="text-[10.5px] text-slate-500">削った額は「打ち手を試す」で、1年後の現金に効きます</span></div>
+<div class="mb-2.5"><p class="text-[12.5px] font-bold leading-snug">1. 支払手数料を前期並みに戻す（年 ▲500万円） <span class="align-middle text-[10px] font-medium text-emerald-600 border border-emerald-200 rounded-full px-1.5">taXelの計算</span></p>
+<p class="text-[11px] text-slate-500 leading-relaxed ml-3">前期 3,300万円 → 今期 3,800万円。増えた理由を社長に確かめ、続ける費用かを決めます</p>
+<p class="text-[10.5px] text-slate-500 ml-3 mt-0.5"><span class="underline">直す</span>　<span class="underline">消す</span></p></div>
+<div class="mb-1"><span class="inline-block bg-ink text-white text-[10px] font-bold rounded-full px-2 py-0.5">節税</span> <span class="text-[10.5px] text-slate-500">決算の3ヶ月前に着地を見て、この中から選びます</span></div>
+<div class="mb-2.5"><p class="text-[12.5px] font-bold leading-snug">1. 経営セーフティ共済は、手元が十分あるので検討できます <span class="align-middle text-[10px] font-medium text-emerald-600 border border-emerald-200 rounded-full px-1.5">taXelの計算</span></p>
+<p class="text-[11px] text-slate-500 leading-relaxed ml-3">手元は月商の約3.8ヶ月分（目安1.5ヶ月分を超えています）。掛金は会社の現金が出ていくので、積立として解約時に戻る点を社長に説明します</p>
+<p class="text-[10.5px] text-slate-500 ml-3 mt-0.5"><span class="underline">直す</span>　<span class="underline">消す</span></p></div>
+<div class="mb-2.5"><p class="text-[12.5px] font-bold leading-snug">2. 小規模企業共済（社長個人）は、役員報酬があるので効果が出ます <span class="align-middle text-[10px] font-medium text-emerald-600 border border-emerald-200 rounded-full px-1.5">taXelの計算</span></p>
+<p class="text-[11px] text-slate-500 leading-relaxed ml-3">掛金は社長の所得から差し引けます。社長の所得の出どころを確かめてから決めます</p>
+<p class="text-[10.5px] text-slate-500 ml-3 mt-0.5"><span class="underline">直す</span>　<span class="underline">消す</span></p></div>
+<p class="text-[10.5px] text-slate-400 mt-1">AI案と計算はたたき台です。社長に出るのは、先生が残した・直した・足したものだけです。</p>
+<div class="mt-2 flex items-center gap-2 text-[11px] text-slate-600"><span>次回の面談</span><span class="border border-slate-200 rounded-md px-2 py-0.5 flex items-center gap-1">2026/11/05 <i data-lucide="calendar" class="w-3 h-3"></i></span></div></div></div></div>
+    </div>
+    <div class="reveal grid md:grid-cols-2 gap-12 items-center mb-28">
+      <div class="">
+        <p class="text-[12px] font-semibold text-slate-400 mb-3 tracking-wide">03 ANALYSIS・分析とリスク</p>
+        <h3 class="text-[24px] font-bold tracking-tight mb-4">業績・財務・リスク・未来予測・銀行評価</h3>
+        <p class="text-[14.5px] text-slate-500 leading-relaxed mb-5">損益・費用・在庫・貸借・お金の流れを整理し、決算書から「調査で見られやすい点」を根拠の条文つきで一覧に。売上がどこまで落ちると危ないかの余裕の幅や、銀行の目線での評価もまとめて確認できます。</p>
+        <ul class="space-y-2.5 text-[13.5px] text-slate-600"><li class="flex items-start gap-2"><span class="mt-0.5 text-brand-500"><i data-lucide="check" class="w-4 h-4"></i></span>税務リスク：見られやすい点・なぜ見られるか・確かめること・根拠</li><li class="flex items-start gap-2"><span class="mt-0.5 text-brand-500"><i data-lucide="check" class="w-4 h-4"></i></span>余裕の幅（売上が何%落ちたら赤字・資金不足か）</li><li class="flex items-start gap-2"><span class="mt-0.5 text-brand-500"><i data-lucide="check" class="w-4 h-4"></i></span>未来予測と銀行評価（銀行が見る6項目・目標・対応策）</li></ul>
+      </div>
+      <div class=""><div class="rounded-2xl border border-slate-200 bg-slate-50 p-5 shadow-card"><div class="bg-white rounded-xl border border-slate-100 p-4"><div class="flex justify-between text-[11px] text-slate-400 mb-2"><span>分析 ＞ 税務リスク（先生だけが見る画面）</span><span>サンプル運輸（サンプル）</span></div>
+<p class="text-[14px] font-extrabold leading-snug mb-1">決算書から、調査で見られやすい点が<span class="text-red-600">7つ</span>（うち優先して確かめたいもの3つ）。</p>
+<p class="text-[10.5px] text-slate-400 mb-2">決算書の数字から機械的に拾った「確かめたい点」です。税理士の先生が内容を確認します。</p>
+<div class="py-2.5 border-t border-slate-100">
+<div class="flex items-start gap-2"><span class="shrink-0 text-[9.5px] font-bold text-amber-700 bg-amber-50 border border-amber-200 rounded px-1.5 py-0.5 mt-0.5">優先して確認</span><p class="flex-1 text-[12.5px] font-bold leading-snug">役員報酬が 2,700万円 → 2,550万円 に変わっています</p><span class="shrink-0 text-[10px] text-slate-500 flex items-center gap-1"><span class="w-3 h-3 border border-slate-300 rounded-sm inline-block"></span>確認した</span></div>
+<p class="text-[11px] text-slate-500 leading-relaxed mt-1"><span class="font-semibold text-slate-700">なぜ見られるか</span>　期の途中で役員報酬を変えると、原則として損金になりません（期首から3ヶ月以内の改定などは除く）。</p>
+<p class="text-[11px] text-slate-500 leading-relaxed"><span class="font-semibold text-slate-700">確かめること</span>　いつ・どの株主総会（取締役会）の決議で改定したか。</p>
+<p class="text-[10px] text-brand-600 mt-0.5">根拠：法人税法34条・法人税基本通達9-2-12</p></div>
+<div class="py-2.5 border-t border-slate-100">
+<div class="flex items-start gap-2"><span class="shrink-0 text-[9.5px] font-bold text-amber-700 bg-amber-50 border border-amber-200 rounded px-1.5 py-0.5 mt-0.5">優先して確認</span><p class="flex-1 text-[12.5px] font-bold leading-snug">貸付金が 4,800万円 あります</p><span class="shrink-0 text-[10px] text-slate-500 flex items-center gap-1"><span class="w-3 h-3 border border-slate-300 rounded-sm inline-block"></span>確認した</span></div>
+<p class="text-[11px] text-slate-500 leading-relaxed mt-1"><span class="font-semibold text-slate-700">なぜ見られるか</span>　役員などへの貸付で利息がない・低い場合、利息相当額が役員給与や寄附金になることがあります。</p>
+<p class="text-[11px] text-slate-500 leading-relaxed"><span class="font-semibold text-slate-700">確かめること</span>　相手は誰か。契約書・利率・返済の実績。</p>
+<p class="text-[10px] text-brand-600 mt-0.5">根拠：法人税基本通達9-2-9 ほか</p></div>
+<div class="mt-2 mb-1 text-[12px] font-bold">余裕の幅<span class="text-[10px] font-normal text-slate-400">　売上が落ちたら（資金繰り表と同じ計算）</span></div>
+<div class="flex items-center gap-3 py-2 border-t border-slate-100"><span class="w-14 text-[12px] font-bold text-red-600">▲3.5%</span><span class="w-24 sm:w-28 h-2 bg-slate-100 rounded-full overflow-hidden shrink-0"><span class="block h-full bg-red-500 rounded-full" style="width:8%"></span></span><span class="flex-1 min-w-0"><span class="block text-[12px] font-semibold leading-tight">決算が赤字になる</span><span class="block text-[10px] text-slate-400">売上 70,250万円・営業利益が0になる売上</span></span></div>
+<div class="flex items-center gap-3 py-2 border-t border-slate-100"><span class="w-14 text-[12px] font-bold ">▲16.5%</span><span class="w-24 sm:w-28 h-2 bg-slate-100 rounded-full overflow-hidden shrink-0"><span class="block h-full bg-slate-400 rounded-full" style="width:34%"></span></span><span class="flex-1 min-w-0"><span class="block text-[12px] font-semibold leading-tight">本業で現金が出ていく</span><span class="block text-[10px] text-slate-400">売上 60,800万円・EBITDAが0になる売上</span></span></div>
+<div class="flex items-center gap-3 py-2 border-t border-slate-100"><span class="w-14 text-[12px] font-bold ">▲45.1%</span><span class="w-24 sm:w-28 h-2 bg-slate-100 rounded-full overflow-hidden shrink-0"><span class="block h-full bg-slate-400 rounded-full" style="width:92%"></span></span><span class="flex-1 min-w-0"><span class="block text-[12px] font-semibold leading-tight">12ヶ月の中で資金が足りなくなる</span><span class="block text-[10px] text-slate-400">売上 40,000万円・資金繰り表で売上を1%ずつ下げて確認</span></span></div>
+<div class="mt-2 mb-1 text-[12px] font-bold">節税の打ち手を打つときの注意</div>
+<div class="flex items-center gap-2 py-1.5 border-t border-slate-100 text-[11.5px]"><span class="flex-1 font-semibold">決算賞与（従業員）</span><span class="pill-status bg-amber-50 text-amber-600 !text-[10.5px]">見られやすい</span><span class="w-24 text-right text-[10px] text-slate-400">法人税施行令72条の3</span></div>
+<div class="flex items-center gap-2 py-1.5 border-t border-slate-100 text-[11.5px]"><span class="flex-1 font-semibold">倒産防止共済（経営セーフティ共済）</span><span class="pill-status bg-emerald-50 text-emerald-600 !text-[10.5px]">低い</span><span class="w-24 text-right text-[10px] text-slate-400">租税特別措置法66条の11</span></div>
+<div class="flex items-center gap-2 py-1.5 border-t border-slate-100 text-[11.5px]"><span class="flex-1 font-semibold">小規模企業共済</span><span class="pill-status bg-emerald-50 text-emerald-600 !text-[10.5px]">低い</span><span class="w-24 text-right text-[10px] text-slate-400">所得税法75条</span></div></div></div></div>
+    </div>
+    <div class="reveal grid md:grid-cols-2 gap-12 items-center mb-28">
+      <div class="md:order-2">
+        <p class="text-[12px] font-semibold text-slate-400 mb-3 tracking-wide">04 CASH PLAN・資金繰り表</p>
+        <h3 class="text-[24px] font-bold tracking-tight mb-4">銀行に出せる資金繰り表を、PDF・Excelで</h3>
+        <p class="text-[14.5px] text-slate-500 leading-relaxed mb-5">実績と12ヶ月の計画を3区分で整理。借入の返済額は決算書から推定し、売上の倍率や下振れも動かして、いつ・いくら調達が必要かを確かめられます。</p>
+        <ul class="space-y-2.5 text-[13.5px] text-slate-600"><li class="flex items-start gap-2"><span class="mt-0.5 text-brand-500"><i data-lucide="check" class="w-4 h-4"></i></span>実績＋12ヶ月計画（経常・経常外・財務の3区分）</li><li class="flex items-start gap-2"><span class="mt-0.5 text-brand-500"><i data-lucide="check" class="w-4 h-4"></i></span>売上倍率・下振れ時の必要調達額を試算</li><li class="flex items-start gap-2"><span class="mt-0.5 text-brand-500"><i data-lucide="check" class="w-4 h-4"></i></span>PDF・Excelで出力</li></ul>
+      </div>
+      <div class="md:order-1"><div class="rounded-2xl border border-slate-200 bg-slate-50 p-5 shadow-card"><div class="bg-white rounded-xl border border-slate-100 p-4"><div class="flex justify-between text-[11px] text-slate-400 mb-2"><span>資金繰り表（実績＋12ヶ月計画）</span><span>サンプル運輸（サンプル）</span></div>
+<div class="rounded-lg border border-slate-100 overflow-hidden text-[11px]"><div class="grid grid-cols-5 bg-white px-2.5 py-2 text-[10px] font-semibold text-slate-500"><span>万円</span><span class="text-right">2026/07<span class="block font-normal text-slate-400">経過</span></span><span class="text-right">2026/08<span class="block font-normal text-slate-400">経過</span></span><span class="text-right">2026/09<span class="block font-normal text-slate-400">計画</span></span><span class="text-right">2026/10<span class="block font-normal text-slate-400">計画</span></span></div>
+<div class="grid grid-cols-5 px-2.5 py-1.5 border-t border-slate-100 font-semibold"><span>前月から繰越</span><span class="text-right">23,100</span><span class="text-right">23,840</span><span class="text-right">24,580</span><span class="text-right">25,320</span></div>
+<div class="px-2.5 py-1 bg-slate-100 text-[10px] font-semibold text-slate-500 border-t border-slate-100">経常収支（本業）</div><div class="grid grid-cols-5 px-2.5 py-1.5 border-t border-slate-100 "><span class="text-slate-500 pl-2">売上の入金</span><span class="text-right ">6,000</span><span class="text-right ">6,000</span><span class="text-right ">6,000</span><span class="text-right ">6,000</span></div><div class="grid grid-cols-5 px-2.5 py-1.5 border-t border-slate-100 "><span class="text-slate-500 pl-2">仕入・原価の支払</span><span class="text-right text-red-500">▲900</span><span class="text-right text-red-500">▲900</span><span class="text-right text-red-500">▲900</span><span class="text-right text-red-500">▲900</span></div><div class="grid grid-cols-5 px-2.5 py-1.5 border-t border-slate-100 "><span class="text-slate-500 pl-2">人件費・経費の支払</span><span class="text-right text-red-500">▲4,100</span><span class="text-right text-red-500">▲4,100</span><span class="text-right text-red-500">▲4,100</span><span class="text-right text-red-500">▲4,100</span></div><div class="grid grid-cols-5 px-2.5 py-1.5 border-t border-slate-100 "><span class="text-slate-500 pl-2">支払利息など（営業外）</span><span class="text-right text-red-500">▲50</span><span class="text-right text-red-500">▲50</span><span class="text-right text-red-500">▲50</span><span class="text-right text-red-500">▲50</span></div><div class="grid grid-cols-5 px-2.5 py-1.5 border-t border-slate-100 bg-slate-50 font-bold"><span class="">経常収支</span><span class="text-right ">950</span><span class="text-right ">950</span><span class="text-right ">950</span><span class="text-right ">950</span></div><div class="px-2.5 py-1 bg-slate-100 text-[10px] font-semibold text-slate-500 border-t border-slate-100">経常外収支（臨時）</div><div class="grid grid-cols-5 px-2.5 py-1.5 border-t border-slate-100 "><span class="text-slate-500 pl-2">法人税等</span><span class="text-right ">0</span><span class="text-right ">0</span><span class="text-right ">0</span><span class="text-right ">0</span></div><div class="grid grid-cols-5 px-2.5 py-1.5 border-t border-slate-100 "><span class="text-slate-500 pl-2">設備投資（車両更新）</span><span class="text-right ">0</span><span class="text-right ">0</span><span class="text-right ">0</span><span class="text-right text-red-500">▲5,000</span></div><div class="grid grid-cols-5 px-2.5 py-1.5 border-t border-slate-100 bg-slate-50 font-bold"><span class="">経常外収支</span><span class="text-right ">0</span><span class="text-right ">0</span><span class="text-right ">0</span><span class="text-right text-red-500">▲5,000</span></div><div class="px-2.5 py-1 bg-slate-100 text-[10px] font-semibold text-slate-500 border-t border-slate-100">財務収支</div><div class="grid grid-cols-5 px-2.5 py-1.5 border-t border-slate-100 "><span class="text-slate-500 pl-2">借入</span><span class="text-right ">0</span><span class="text-right ">0</span><span class="text-right ">0</span><span class="text-right ">0</span></div><div class="grid grid-cols-5 px-2.5 py-1.5 border-t border-slate-100 "><span class="text-slate-500 pl-2">返済（借入・リース）</span><span class="text-right text-red-500">▲210</span><span class="text-right text-red-500">▲210</span><span class="text-right text-red-500">▲210</span><span class="text-right text-red-500">▲210</span></div><div class="grid grid-cols-5 px-2.5 py-1.5 border-t border-slate-100 bg-slate-50 font-bold"><span class="">翌月へ繰越</span><span class="text-right ">23,840</span><span class="text-right ">24,580</span><span class="text-right ">25,320</span><span class="text-right ">21,060</span></div></div>
+<div class="mt-3 flex items-center gap-2 text-[11px]"><span class="pill-status bg-brand-50 text-brand-600">PDF・Excelで出力</span><span class="text-slate-400">10月：車両更新で残高が約4,300万円減る見込み</span></div></div></div></div>
+    </div>
+    <div class="reveal grid md:grid-cols-2 gap-12 items-center ">
+      <div class="">
+        <p class="text-[12px] font-semibold text-slate-400 mb-3 tracking-wide">05 CONNECT・つなぐ</p>
+        <h3 class="text-[24px] font-bold tracking-tight mb-4">補助金・融資・提携先へ、先生の名前でご紹介</h3>
+        <p class="text-[14.5px] text-slate-500 leading-relaxed mb-5">顧問先の課題に合う補助金や提携先を自動でおすすめ。口頭メモ・メール文面・紹介PDFを使って、先生から社長へお伝えできます。ご紹介による手数料は事務所の収益になります。</p>
+        <ul class="space-y-2.5 text-[13.5px] text-slate-600"><li class="flex items-start gap-2"><span class="mt-0.5 text-brand-500"><i data-lucide="check" class="w-4 h-4"></i></span>課題に合う補助金・連携先をおすすめ</li><li class="flex items-start gap-2"><span class="mt-0.5 text-brand-500"><i data-lucide="check" class="w-4 h-4"></i></span>紹介キット（口頭メモ・メール文面・紹介PDF）</li><li class="flex items-start gap-2"><span class="mt-0.5 text-brand-500"><i data-lucide="check" class="w-4 h-4"></i></span>先生ご自身の提携先も登録可能（提携先は順次拡大中）</li></ul>
+      </div>
+      <div class=""><div class="rounded-2xl border border-slate-200 bg-slate-50 p-5 shadow-card"><div class="bg-white rounded-xl border border-slate-100 p-4"><div class="text-[11px] text-slate-400 mb-1">つなぐ（サンプル）</div>
+<div class="flex items-center gap-3 py-2.5 border-b border-slate-50 last:border-0"><span class="w-9 h-9 rounded-lg bg-brand-50 text-brand-600 flex items-center justify-center shrink-0"><i data-lucide="landmark" class="w-4 h-4"></i></span><span class="flex-1 text-[12.5px] font-semibold text-slate-700">融資・資金調達の制度</span><span class="pill-status bg-emerald-50 text-emerald-600">課題から自動提案</span></div>
+<div class="flex items-center gap-3 py-2.5 border-b border-slate-50 last:border-0"><span class="w-9 h-9 rounded-lg bg-brand-50 text-brand-600 flex items-center justify-center shrink-0"><i data-lucide="sprout" class="w-4 h-4"></i></span><span class="flex-1 text-[12.5px] font-semibold text-slate-700">補助金・助成金</span><span class="pill-status bg-brand-50 text-brand-600">申請できそうな制度</span></div>
+<div class="flex items-center gap-3 py-2.5 border-b border-slate-50 last:border-0"><span class="w-9 h-9 rounded-lg bg-brand-50 text-brand-600 flex items-center justify-center shrink-0"><i data-lucide="handshake" class="w-4 h-4"></i></span><span class="flex-1 text-[12.5px] font-semibold text-slate-700">連携先・先生の提携先</span><span class="pill-status bg-brand-50 text-brand-600">先生のお名前で紹介</span></div>
+<div class="flex items-center gap-3 py-2.5 border-b border-slate-50 last:border-0"><span class="w-9 h-9 rounded-lg bg-brand-50 text-brand-600 flex items-center justify-center shrink-0"><i data-lucide="file-text" class="w-4 h-4"></i></span><span class="flex-1 text-[12.5px] font-semibold text-slate-700">紹介キット</span><span class="pill-status bg-slate-100 text-slate-500">口頭メモ・メール・PDF（QR）</span></div>
+<div class="flex items-center gap-3 py-2.5 border-b border-slate-50 last:border-0"><span class="w-9 h-9 rounded-lg bg-brand-50 text-brand-600 flex items-center justify-center shrink-0"><i data-lucide="message-circle" class="w-4 h-4"></i></span><span class="flex-1 text-[12.5px] font-semibold text-slate-700">経営コンサルへの無料相談</span><span class="pill-status bg-slate-100 text-slate-500">お申し込み</span></div></div></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- 決算書PDFの読み取り（2026-11-29） -->
+<section id="reading" class="bg-white border-y border-slate-100">
+  <div class="max-w-5xl mx-auto px-6 py-20">
+    <div class="reveal text-center max-w-2xl mx-auto mb-10">
+      <p class="text-[12.5px] font-semibold text-brand-600 mb-3">決算書の読み取り</p>
+      <h2 class="text-[28px] sm:text-[34px] font-extrabold tracking-tight leading-tight">決算書は、PDFのまま。<br class="hidden sm:block">読み取った数字は検算してから使う</h2>
+      <p class="text-[13.5px] text-slate-500 mt-4 leading-relaxed">会計ソフトから出した決算書・試算表を、PDFかExcelのまま取り込みます。読み取った数字は、科目の合計と決算書の合計を突き合わせ、合わない所を知らせます。紙をスキャンしたPDFは読み違いが出やすいため、知らせが出た数字を確かめて、その場で直してから使えます。</p>
+    </div>
+    <div class="grid sm:grid-cols-3 gap-4">
+      <div class="reveal rounded-2xl border border-slate-200 bg-paper p-6"><span class="w-10 h-10 rounded-xl bg-brand-50 text-brand-600 flex items-center justify-center mb-4"><i data-lucide="file-up" class="w-5 h-5"></i></span><h3 class="text-[15px] font-bold mb-2">PDF・Excelのまま</h3><p class="text-[13px] text-slate-500 leading-relaxed">決算書・試算表・推移表をドロップするだけ。書類の種類は自動で見分けます。</p></div>
+      <div class="reveal rounded-2xl border border-slate-200 bg-paper p-6"><span class="w-10 h-10 rounded-xl bg-brand-50 text-brand-600 flex items-center justify-center mb-4"><i data-lucide="calculator" class="w-5 h-5"></i></span><h3 class="text-[15px] font-bold mb-2">検算で読み違いを確かめる</h3><p class="text-[13px] text-slate-500 leading-relaxed">科目の合計と決算書の合計が合うかを確かめ、合わない所を知らせます。</p></div>
+      <div class="reveal rounded-2xl border border-slate-200 bg-paper p-6"><span class="w-10 h-10 rounded-xl bg-brand-50 text-brand-600 flex items-center justify-center mb-4"><i data-lucide="pencil" class="w-5 h-5"></i></span><h3 class="text-[15px] font-bold mb-2">その場で直して再計算</h3><p class="text-[13px] text-slate-500 leading-relaxed">数字を直すと、内訳から計算し直します。会計ソフトの乗り換えは要りません。</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ALL FEATURES: 全機能一覧 -->
+<section id="all-features" class="bg-white border-y border-slate-100">
+  <div class="max-w-6xl mx-auto px-6 py-24">
+    <div class="reveal text-center max-w-2xl mx-auto mb-14">
+      <p class="text-[12.5px] font-semibold text-brand-600 mb-3">全機能</p>
+      <h2 class="text-[28px] sm:text-[34px] font-extrabold tracking-tight leading-tight">taXelでできること、すべて</h2>
+      <p class="text-[13.5px] text-slate-500 mt-4 leading-relaxed">顧問先ごとの作業場に、先生の仕事の順番で機能を並べています。「準備中」と書いたもの以外は、どのプランでもすべて使えます（顧問先とのLINE連絡は別のプランです）。</p>
+    </div>
+
+    <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-5">
+
+      <div class="reveal rounded-2xl border border-slate-200 bg-paper p-7">
+        <span class="w-10 h-10 rounded-xl bg-brand-50 text-brand-600 flex items-center justify-center mb-4"><i data-lucide="file-up" class="w-5 h-5"></i></span>
+        <p class="text-[11px] font-semibold text-brand-500 mb-1">STEP 1</p>
+        <h3 class="text-[16px] font-bold mb-4">データ｜入れる・確かめる・直す</h3>
+        <ul class="space-y-2 text-[13px] text-slate-600 leading-relaxed">
+          <li>決算書・試算表・推移表・Excel・元帳をドロップで取り込み（種類は自動判定）</li>
+          <li>AI-OCRで読み取り、勘定科目を自動で正規化</li>
+          <li>検算で抽出ミスを確認し、その場で数字を修正・内訳から再計算</li>
+          <li>複数期の一括取り込み／月次の追加／手入力</li>
+          <li>重複した期の整理、データ品質チェック（期数・不足・桁違い）</li>
+          <li>会社情報の登録（サイトのURLから事業内容を自動取得）</li>
+          <li>社長へのヒアリング項目と回答の保存（次の分析に反映）</li>
+        </ul>
+      </div>
+
+      <div class="reveal rounded-2xl border border-slate-200 bg-paper p-7">
+        <span class="w-10 h-10 rounded-xl bg-brand-50 text-brand-600 flex items-center justify-center mb-4"><i data-lucide="bar-chart-3" class="w-5 h-5"></i></span>
+        <p class="text-[11px] font-semibold text-brand-500 mb-1">STEP 2</p>
+        <h3 class="text-[16px] font-bold mb-4">分析｜先生が見る</h3>
+        <ul class="space-y-2 text-[13px] text-slate-600 leading-relaxed">
+          <li>業績・財務：損益・費用（変動／固定）・在庫・貸借・入出金サイクル・お金の流れ・投資の回収</li>
+          <li>期中は途中経過と着地見込みを表示</li>
+          <li>AIの総評（1回作って保存）</li>
+          <li>財務リスク：判定の前提・余裕の幅を信号で表示</li>
+          <li>税務リスク：実務書の知見をもとにした「確かめたい点」の一覧</li>
+          <li>決算書の整合チェック・顧問料見直しメモ</li>
+          <li>未来予測・損益分岐点（固定費／変動費を自動判定）</li>
+          <li>銀行評価：銀行が見る6項目と、良くするための対応策</li>
+        </ul>
+      </div>
+
+      <div class="reveal rounded-2xl border border-slate-200 bg-paper p-7">
+        <span class="w-10 h-10 rounded-xl bg-brand-50 text-brand-600 flex items-center justify-center mb-4"><i data-lucide="presentation" class="w-5 h-5"></i></span>
+        <p class="text-[11px] font-semibold text-brand-500 mb-1">STEP 3</p>
+        <h3 class="text-[16px] font-bold mb-4">面談資料｜準備する・見せる・渡す</h3>
+        <ul class="space-y-2 text-[13px] text-slate-600 leading-relaxed">
+          <li>AIが面談資料の下書きを作成（結論・いま起きていること・打つ手）</li>
+          <li>社長の関心（手元の現金・利益など）に合わせて話の順番を切り替え</li>
+          <li>打ち手を選ぶと、損益・税額・社長の手取り・資金繰りが連動して再計算</li>
+          <li>打ち手ごとの根拠・税務調査の一行コメント</li>
+          <li>先生が直す・消す・足す。チェックと金額は自動保存</li>
+          <li>面談モード：社長に見せてよい内容だけを画面表示</li>
+          <li>PDF出力（付録：3期比較・月次・販管費・補助金など）</li>
+          <li>先生メモ：切り出しの一言・想定問答・確かめたい点</li>
+        </ul>
+      </div>
+
+      <div class="reveal rounded-2xl border border-slate-200 bg-paper p-7">
+        <span class="w-10 h-10 rounded-xl bg-brand-50 text-brand-600 flex items-center justify-center mb-4"><i data-lucide="landmark" class="w-5 h-5"></i></span>
+        <p class="text-[11px] font-semibold text-brand-500 mb-1">STEP 4</p>
+        <h3 class="text-[16px] font-bold mb-4">資金繰り表｜銀行に出す</h3>
+        <ul class="space-y-2 text-[13px] text-slate-600 leading-relaxed">
+          <li>実績＋12ヶ月の計画を、銀行提出の体裁（3区分）で作成</li>
+          <li>借入の返済額を決算書から推定（先生が上書き可能）</li>
+          <li>売上の倍率を動かして、必要な調達額を試算（下振れ時も表示）</li>
+          <li>合いそうな融資制度の案内と、融資資料への取り込み</li>
+          <li>PDF・Excelで出力</li>
+          <li>返済予定表の取り込みで返済を確定（準備中）</li>
+        </ul>
+      </div>
+
+      <div class="reveal rounded-2xl border border-slate-200 bg-paper p-7">
+        <span class="w-10 h-10 rounded-xl bg-brand-50 text-brand-600 flex items-center justify-center mb-4"><i data-lucide="handshake" class="w-5 h-5"></i></span>
+        <p class="text-[11px] font-semibold text-brand-500 mb-1">STEP 5</p>
+        <h3 class="text-[16px] font-bold mb-4">つなぐ｜紹介・補助金・相談</h3>
+        <ul class="space-y-2 text-[13px] text-slate-600 leading-relaxed">
+          <li>課題に合う連携先のおすすめと紹介</li>
+          <li>先生ご自身の提携先も登録して、同じ画面から紹介</li>
+          <li>募集中の補助金・助成金から、申請できそうなものをマッチング</li>
+          <li>補助金の申請を手伝う提携先のご案内</li>
+          <li>紹介キット：口頭メモ・メール文面・紹介PDF（QRつき）</li>
+          <li>経営コンサルへの無料相談の申し込み</li>
+        </ul>
+      </div>
+
+      <div class="reveal rounded-2xl border border-slate-200 bg-paper p-7">
+        <span class="w-10 h-10 rounded-xl bg-brand-50 text-brand-600 flex items-center justify-center mb-4"><i data-lucide="history" class="w-5 h-5"></i></span>
+        <p class="text-[11px] font-semibold text-brand-500 mb-1">STEP 6 ・ 事務所全体</p>
+        <h3 class="text-[16px] font-bold mb-4">記録・事務所の管理</h3>
+        <ul class="space-y-2 text-[13px] text-slate-600 leading-relaxed">
+          <li>顧問先ごとの成果物の履歴（面談資料・PDF・資金繰り表・紹介）と面談メモ</li>
+          <li>顧問先の一覧・新規登録</li>
+          <li>職員は何人でも招待可能。事務所ごとにデータを分離</li>
+          <li>設定：事務所名（PDFの表紙）・自前の提携先・参照する実務書</li>
+          <li>画面について質問できるAI質問バー</li>
+          <li>実務書・税務リスクの知見データベースを定期更新</li>
+        </ul>
+      </div>
+    </div>
+    <p class="reveal text-[12px] text-slate-400 mt-8 text-center">※ 機能はβ版の内容です。連携・準備中の項目は順次追加します。すべて税理士の先生が確認・判断する前提の、下書き・分析機能です。</p>
+  </div>
+</section>
+
+<!-- TRUST: 責任の線引き -->
+<section class="bg-ink text-white">
+  <div class="max-w-6xl mx-auto px-6 py-24">
+    <div class="reveal text-center max-w-2xl mx-auto mb-14">
+      <p class="text-[12.5px] font-semibold text-brand-300 mb-3">設計の前提</p>
+      <h2 class="text-[28px] sm:text-[34px] font-extrabold tracking-tight leading-tight">AIは案を出す。判断は、先生。</h2>
+      <p class="text-[13.5px] text-slate-300 mt-4 leading-relaxed">税務判断は税理士の職域です。taXelはその判断を代替せず、先生の判断を支える道具として設計しています。</p>
+    </div>
+    <div class="grid sm:grid-cols-3 gap-5">
+      <div class="reveal bg-white/5 border border-white/10 rounded-2xl p-7">
+        <span class="w-10 h-10 rounded-xl bg-white/10 text-brand-300 flex items-center justify-center mb-4"><i data-lucide="user-check" class="w-5 h-5"></i></span>
+        <h3 class="text-[15px] font-bold mb-3">最終判断は税理士</h3>
+        <p class="text-[13px] text-slate-300 leading-relaxed">AIが出すのは分析と提案の下書きです。顧問先にお出しする内容は、先生が確認・修正してから共有します。</p>
+      </div>
+      <div class="reveal bg-white/5 border border-white/10 rounded-2xl p-7">
+        <span class="w-10 h-10 rounded-xl bg-white/10 text-brand-300 flex items-center justify-center mb-4"><i data-lucide="calculator" class="w-5 h-5"></i></span>
+        <h3 class="text-[15px] font-bold mb-3">計算は計算エンジン</h3>
+        <p class="text-[13px] text-slate-300 leading-relaxed">税額や資金繰りの数字は計算エンジンが担当し、AIは文章を担当。数値の根拠は元データまで遡って確認できます。</p>
+      </div>
+      <div class="reveal bg-white/5 border border-white/10 rounded-2xl p-7">
+        <span class="w-10 h-10 rounded-xl bg-white/10 text-brand-300 flex items-center justify-center mb-4"><i data-lucide="plug" class="w-5 h-5"></i></span>
+        <h3 class="text-[15px] font-bold mb-3">会計ソフトはそのまま</h3>
+        <p class="text-[13px] text-slate-300 leading-relaxed">今お使いの会計ソフトの乗り換えは不要です。決算書・試算表をPDFやExcelで取り込んで使います。社長への直接販売もしません。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- DATA HANDLING: データの取り扱い -->
+<section id="security" class="bg-paper">
+  <div class="max-w-6xl mx-auto px-6 py-24">
+    <div class="reveal text-center max-w-2xl mx-auto mb-12">
+      <p class="text-[12.5px] font-semibold text-brand-600 mb-3">データの取り扱い</p>
+      <h2 class="text-[28px] sm:text-[34px] font-extrabold tracking-tight leading-tight">顧問先の大切な決算書を、<br class="hidden sm:block">お預かりするために</h2>
+      <p class="text-[13.5px] text-slate-500 mt-4 leading-relaxed">守秘義務のある先生が安心して使えるよう、現時点の取り扱いを明示します。</p>
+    </div>
+    <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-5"><div class="reveal rounded-2xl border border-slate-200 bg-white p-6"><span class="w-10 h-10 rounded-xl bg-brand-50 text-brand-600 flex items-center justify-center mb-4"><i data-lucide="lock" class="w-5 h-5"></i></span><h3 class="text-[14.5px] font-bold mb-2">通信の暗号化</h3><p class="text-[12.5px] text-slate-500 leading-relaxed">データの送受信は暗号化して行います。</p></div><div class="reveal rounded-2xl border border-slate-200 bg-white p-6"><span class="w-10 h-10 rounded-xl bg-brand-50 text-brand-600 flex items-center justify-center mb-4"><i data-lucide="building-2" class="w-5 h-5"></i></span><h3 class="text-[14.5px] font-bold mb-2">事務所ごとにデータを分離</h3><p class="text-[12.5px] text-slate-500 leading-relaxed">他の事務所の顧問先・資料は開けない設計です。アカウントは1人ずつ発行します。</p></div><div class="reveal rounded-2xl border border-slate-200 bg-white p-6"><span class="w-10 h-10 rounded-xl bg-brand-50 text-brand-600 flex items-center justify-center mb-4"><i data-lucide="cpu" class="w-5 h-5"></i></span><h3 class="text-[14.5px] font-bold mb-2">AIの利用を明示</h3><p class="text-[12.5px] text-slate-500 leading-relaxed">決算書の読み取りにAI（Anthropic社）を利用します。利用規約で同意をいただいたうえでお使いいただきます。</p></div><div class="reveal rounded-2xl border border-slate-200 bg-white p-6"><span class="w-10 h-10 rounded-xl bg-brand-50 text-brand-600 flex items-center justify-center mb-4"><i data-lucide="trash-2" class="w-5 h-5"></i></span><h3 class="text-[14.5px] font-bold mb-2">消去のご依頼に対応</h3><p class="text-[12.5px] text-slate-500 leading-relaxed">データの消去のご依頼に応じます。顧問先名を匿名にしてのご利用も可能です。</p></div></div>
+    <p class="reveal text-[12px] text-slate-400 mt-8 text-center">保管場所・バックアップ・第三者認証などの詳細は整備中です。現時点の具体的な仕様は、デモの際に個別にご説明します。</p>
+  </div>
+</section>
+
+<!-- PRICING -->
+<section id="pricing" class="bg-white border-y border-slate-100">
+  <div class="max-w-6xl mx-auto px-6 py-28">
+    <div class="reveal text-center max-w-2xl mx-auto mb-14">
+      <p class="text-[12.5px] font-semibold text-brand-600 mb-3">料金</p>
+      <h2 class="text-[28px] sm:text-[34px] font-extrabold tracking-tight leading-tight">月額 9,800円〜。<br class="hidden sm:block">顧問先の数で選ぶだけ</h2>
+      <p class="text-[13.5px] text-slate-500 mt-4 leading-relaxed">全機能を、どのプランでも使えます。料金は事務所単位で、職員は何人でも追加できます。顧問先の数は、登録している顧問先の数で数えます。</p>
+    </div>
+    <div class="grid sm:grid-cols-3 gap-4 max-w-4xl mx-auto">
+      <div class="reveal bg-paper border border-slate-200 rounded-2xl p-6 flex flex-col">
+        <p class="text-[12px] font-semibold text-brand-600 mb-2">ライト</p>
+        <p class="text-[27px] font-extrabold text-ink leading-none mb-1">&yen;9,800<span class="text-[12px] font-medium text-slate-400">／月</span></p>
+        <p class="text-[13px] font-semibold text-ink mt-4">顧問先 15社まで</p>
+        <p class="text-[11.5px] text-slate-500 mt-1 leading-relaxed">1社あたり 約650円（15社ご利用の場合）</p>
+      </div>
+      <div class="reveal bg-white border-2 border-brand-500 shadow-card rounded-2xl p-6 flex flex-col">
+        <p class="text-[12px] font-semibold text-brand-600 mb-2">スタンダード <span class="ml-1 bg-brand-500 text-white rounded-full px-2 py-0.5 text-[10.5px]">おすすめ</span></p>
+        <p class="text-[27px] font-extrabold text-ink leading-none mb-1">&yen;19,800<span class="text-[12px] font-medium text-slate-400">／月</span></p>
+        <p class="text-[13px] font-semibold text-ink mt-4">顧問先 40社まで</p>
+        <p class="text-[11.5px] text-slate-500 mt-1 leading-relaxed">1社あたり 約500円（40社ご利用の場合）</p>
+      </div>
+      <div class="reveal bg-paper border border-slate-200 rounded-2xl p-6 flex flex-col">
+        <p class="text-[12px] font-semibold text-brand-600 mb-2">プロ</p>
+        <p class="text-[27px] font-extrabold text-ink leading-none mb-1">&yen;29,800<span class="text-[12px] font-medium text-slate-400">／月</span></p>
+        <p class="text-[13px] font-semibold text-ink mt-4">顧問先 60社まで</p>
+        <p class="text-[11.5px] text-slate-500 mt-1 leading-relaxed">1社あたり 約500円（60社ご利用の場合）</p>
+      </div>
+    </div>
+    <p class="reveal text-[13.5px] text-ink font-semibold mt-8 text-center">顧問先3社までなら、初月0円でお試しいただけます。61社以上はお見積もりします。</p>
+    <ul class="reveal text-[12.5px] text-slate-500 mt-4 max-w-2xl mx-auto space-y-1.5 leading-relaxed">
+      <li>・顧問先とのLINE連絡も使う場合は、別のプランになります（お問い合わせください）。</li>
+      <li>・集客改善と一緒に使う場合は、集客改善の料金＋この表の料金です。</li>
+    </ul>
+    <p class="reveal text-[12px] text-slate-400 mt-6 text-center">表示はすべて税抜です。現在はβ版の段階のため、導入条件は事務所ごとに個別にご相談しています。</p>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section id="faq" class="max-w-3xl mx-auto px-6 py-28">
+  <div class="reveal text-center mb-14">
+    <p class="text-[12.5px] font-semibold text-brand-600 mb-3">FAQ</p>
+    <h2 class="text-[28px] sm:text-[34px] font-extrabold tracking-tight">よくある質問</h2>
+  </div>
+  <div class="reveal space-y-3">
+    <details class="group bg-white border border-slate-200 rounded-xl p-5 open:shadow-soft">
+      <summary class="flex justify-between items-center cursor-pointer text-[14.5px] font-semibold">
+        既存の会計ソフトの乗り換えは必要ですか？
+        <span class="text-slate-400 group-open:rotate-45 transition-transform">＋</span>
+      </summary>
+      <p class="mt-3 text-[13.5px] text-slate-500 leading-relaxed">いいえ。会計ソフトはこれまで通りお使いください。taXelは決算書・試算表をPDFまたはExcelでアップロードして使います。データの移行作業や、顧問先への説明は必要ありません。</p>
+    </details>
+    <details class="group bg-white border border-slate-200 rounded-xl p-5 open:shadow-soft">
+      <summary class="flex justify-between items-center cursor-pointer text-[14.5px] font-semibold">
+        料金プランはどうなっていますか？
+        <span class="text-slate-400 group-open:rotate-45 transition-transform">＋</span>
+      </summary>
+      <p class="mt-3 text-[13.5px] text-slate-500 leading-relaxed">事務所単位の月額で、顧問先の数で選ぶ3つのプランです。ライト 月額9,800円（15社まで）、スタンダード 月額19,800円（40社まで）、プロ 月額29,800円（60社まで）、61社以上はお見積もりです（税抜）。顧問先3社までなら初月0円でお試しいただけます。機能差はなく、職員は何人でも追加できます（<a href="#pricing" class="text-brand-600 hover:underline">料金</a>参照）。</p>
+    </details>
+    <details class="group bg-white border border-slate-200 rounded-xl p-5 open:shadow-soft">
+      <summary class="flex justify-between items-center cursor-pointer text-[14.5px] font-semibold">
+        顧問先の社長に、直接売られることはありませんか？
+        <span class="text-slate-400 group-open:rotate-45 transition-transform">＋</span>
+      </summary>
+      <p class="mt-3 text-[13.5px] text-slate-500 leading-relaxed">ありません。taXelは社長へ直接販売しません。必ず税理士事務所を通してご提供します。記帳・申告といった事務所の業務に手を出すこともありません。先生の顧問報酬を増やす側に立つ、というのが事業の前提です。</p>
+    </details>
+    <details class="group bg-white border border-slate-200 rounded-xl p-5 open:shadow-soft">
+      <summary class="flex justify-between items-center cursor-pointer text-[14.5px] font-semibold">
+        税理士法との関係はどうなりますか？
+        <span class="text-slate-400 group-open:rotate-45 transition-transform">＋</span>
+      </summary>
+      <p class="mt-3 text-[13.5px] text-slate-500 leading-relaxed">taXelが行うのは財務データの分析と、打ち手の下書きの作成までです。税務代理・税務書類の作成・税務相談は税理士の先生が行うものであり、taXelはその判断を代替しません。顧問先にお出しする内容は、必ず先生が確認・修正してから共有する設計になっています。</p>
+    </details>
+    <details class="group bg-white border border-slate-200 rounded-xl p-5 open:shadow-soft">
+      <summary class="flex justify-between items-center cursor-pointer text-[14.5px] font-semibold">
+        セキュリティ・データの扱いはどうなっていますか？
+        <span class="text-slate-400 group-open:rotate-45 transition-transform">＋</span>
+      </summary>
+      <p class="mt-3 text-[13.5px] text-slate-500 leading-relaxed">顧問先の財務データをお預かりするため、通信の暗号化と、事務所ごとのデータ分離を前提に設計しています。決算書の読み取りにはAI（Anthropic社）を利用します。β版のご利用にあたっては、データの取り扱いについて利用規約で同意をいただき、データ消去のご依頼にも対応します。保管場所・バックアップを含む現時点の具体的な仕様は、デモの際に個別にご説明します。</p>
+    </details>
+    <details class="group bg-white border border-slate-200 rounded-xl p-5 open:shadow-soft">
+      <summary class="flex justify-between items-center cursor-pointer text-[14.5px] font-semibold">
+        いつから使えますか？
+        <span class="text-slate-400 group-open:rotate-45 transition-transform">＋</span>
+      </summary>
+      <p class="mt-3 text-[13.5px] text-slate-500 leading-relaxed">現在はβ版の段階で、ご協力いただける事務所を限られた数だけお迎えしています。導入をご検討の場合は、まずデモをご覧いただいたうえで個別にご相談させてください。</p>
+    </details>
+    <details class="group bg-white border border-slate-200 rounded-xl p-5 open:shadow-soft">
+      <summary class="flex justify-between items-center cursor-pointer text-[14.5px] font-semibold">
+        AIの分析が間違っていた場合、責任はどうなりますか？
+        <span class="text-slate-400 group-open:rotate-45 transition-transform">＋</span>
+      </summary>
+      <p class="mt-3 text-[13.5px] text-slate-500 leading-relaxed">AIが出すのは分析と提案の下書きです。<strong class="text-ink font-semibold">内容を確認し、顧問先にお出しするかを判断するのは先生です。</strong>taXelは先生の判断を代替しません。数値の根拠は元データまで遡って確認できる形で出力し、取り込み時には検算で抽出ミスを確かめられます。</p>
+    </details>
+    <details class="group bg-white border border-slate-200 rounded-xl p-5 open:shadow-soft">
+      <summary class="flex justify-between items-center cursor-pointer text-[14.5px] font-semibold">
+        何社の顧問先で使えば、料金の元が取れますか？
+        <span class="text-slate-400 group-open:rotate-45 transition-transform">＋</span>
+      </summary>
+      <p class="mt-3 text-[13.5px] text-slate-500 leading-relaxed">ライト（月額9,800円）なら年間で約11.8万円です。月額顧問料3万円の顧問先1社の年間顧問料が36万円ですので、その約3分の1に収まります。顧問先1社あたりに直すと、枠いっぱいまで使った場合で月 約500〜650円です。既存の顧問先への提案に使うか、新規獲得に使うかは事務所によって変わりますので、導入前にご相談ください。</p>
+    </details>
+    <details class="group bg-white border border-slate-200 rounded-xl p-5 open:shadow-soft">
+      <summary class="flex justify-between items-center cursor-pointer text-[14.5px] font-semibold">
+        スタッフでも使えますか。教育は必要ですか？
+        <span class="text-slate-400 group-open:rotate-45 transition-transform">＋</span>
+      </summary>
+      <p class="mt-3 text-[13.5px] text-slate-500 leading-relaxed">決算書・試算表をアップロードするところまでは、会計の実務経験があれば操作の説明は不要な設計にしています。出てきた分析に先生がコメントを足して顧問先へお渡しする流れです。<strong class="text-ink font-semibold">β版でも「担当者がどこまで一人でできるか」を確認している最中です。</strong></p>
+    </details>
+    <details class="group bg-white border border-slate-200 rounded-xl p-5 open:shadow-soft">
+      <summary class="flex justify-between items-center cursor-pointer text-[14.5px] font-semibold">
+        契約期間や解約について教えてください。
+        <span class="text-slate-400 group-open:rotate-45 transition-transform">＋</span>
+      </summary>
+      <p class="mt-3 text-[13.5px] text-slate-500 leading-relaxed"><strong class="text-ink font-semibold">1年契約</strong>です。現在はβ版の段階のため、条件についてはご相談のうえ決めさせていただいています。お問い合わせの際にお尋ねください。</p>
+    </details>
+  </div>
+</section>
+
+<!-- STATUS -->
+<section id="voice" class="bg-paper">
+  <div class="max-w-6xl mx-auto px-6 py-28">
+    <div class="reveal text-center max-w-xl mx-auto mb-16">
+      <p class="text-[12.5px] font-semibold text-brand-600 mb-3">開発状況</p>
+      <h2 class="text-[28px] sm:text-[34px] font-extrabold tracking-tight leading-tight">β版を、税理士の先生と<br class="hidden sm:block">一緒に育てています</h2>
+      <p class="text-[13.5px] text-slate-500 mt-4 leading-relaxed">taXelは机の上で企画したものではありません。税理士の先生へのヒアリングを重ね、いただいた要望をそのまま機能にしてきました。現在は、ご協力いただける事務所を限られた数でお迎えするβ版の段階です。</p>
+    </div>
+    <div class="grid sm:grid-cols-3 gap-5">
+      <div class="reveal bg-white border border-slate-200 rounded-2xl p-7">
+        <p class="text-[11px] font-semibold text-brand-500 mb-3">β版で動いている</p>
+        <h3 class="text-[15px] font-bold mb-3">先生が使える機能</h3>
+        <ul class="space-y-2 text-[13px] text-slate-600 leading-relaxed">
+          <li>決算書・試算表の取り込みと検算</li>
+          <li>AI財務分析・財務／税務リスク</li>
+          <li>打ち手シミュレーション（税額・資金繰り）</li>
+          <li>面談資料（面談モード／PDF）</li>
+          <li>銀行向け資金繰り表（PDF・Excel）</li>
+          <li>補助金・連携先のおすすめ／紹介キット</li>
+        </ul>
+      </div>
+      <div class="reveal bg-white border border-slate-200 rounded-2xl p-7">
+        <p class="text-[11px] font-semibold text-brand-500 mb-3">検証中</p>
+        <h3 class="text-[15px] font-bold mb-3">いま確かめていること</h3>
+        <ul class="space-y-2 text-[13px] text-slate-600 leading-relaxed">
+          <li>実際の顧問先データでの分析精度</li>
+          <li>面談の場での使い勝手</li>
+          <li>先生の作業時間がどれだけ減るか</li>
+          <li>担当者の方がどこまで一人で使えるか</li>
+        </ul>
+      </div>
+      <div class="reveal bg-white border border-slate-200 rounded-2xl p-7">
+        <p class="text-[11px] font-semibold text-brand-500 mb-3">これから</p>
+        <h3 class="text-[15px] font-bold mb-3">次に取り組むこと</h3>
+        <ul class="space-y-2 text-[13px] text-slate-600 leading-relaxed">
+          <li>ご紹介先（補助金・金融機関・提携先）の拡大</li>
+          <li>月次データの自動取り込み</li>
+          <li>導入事例の公開</li>
+        </ul>
+      </div>
+    </div>
+    <p class="reveal text-[11.5px] text-slate-400 mt-8 text-center">※ 導入事例は、ご協力いただいている事務所の許可が取れ次第、実名で掲載します。現時点で公開できる事例はありません。</p>
+  </div>
+</section>
+
+<!-- FOUNDER: 創業者メッセージ -->
+<section id="founder" class="bg-white border-y border-slate-100">
+  <div class="max-w-6xl mx-auto px-6 py-24">
+    <div class="reveal text-center max-w-2xl mx-auto mb-14">
+      <p class="text-[12.5px] font-semibold text-brand-600 mb-3">創業者より</p>
+      <h2 class="text-[28px] sm:text-[34px] font-extrabold tracking-tight leading-tight">足りないのは、先生の能力ではなく、<br class="hidden sm:block">時間と仕組みでした</h2>
+    </div>
+    <div class="grid md:grid-cols-5 gap-10 items-start max-w-5xl mx-auto">
+      <div class="reveal md:col-span-2 text-center md:text-left">
+        <div class="mx-auto md:mx-0 w-44 h-44 rounded-3xl overflow-hidden bg-brand-50 border border-slate-200 shadow-card flex items-center justify-center">
+          <img src="/assets/team/takeru.jpg" alt="taXel 創業者 平澤 建" class="w-full h-full object-cover" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+          <span style="display:none" class="w-full h-full items-center justify-center text-[44px] font-extrabold text-brand-600">平澤</span>
+        </div>
+        <p class="mt-5 text-[17px] font-bold">平澤 建<span class="text-[12px] font-medium text-slate-500">（ひらさわ たける）</span></p>
+        <p class="text-[12.5px] text-slate-500">taXel 創業者</p>
+      </div>
+      <div class="reveal md:col-span-3">
+        <div class="space-y-4 text-[14px] text-slate-600 leading-[1.9]">
+          <p>「顧問料3万円のままでは、そこまでの提案はできない」。何人もの税理士の先生から、同じ言葉を聞きました。</p>
+          <p>先生は、経営のことをよく分かっています。社長も、先生を信頼しています。足りないのは能力ではなく、提案をつくる時間と仕組みだけでした。</p>
+          <p>私自身、独立したときに隣に相談できる相手がおらず、数字の読み方も打ち手の決め方も、手探りでした。あの苦労を、次の経営者に繰り返させたくありません。そのために一番効くのは、社長がすでに信頼している税理士の先生だと考えています。</p>
+          <p>taXelは、先生の仕事を奪うものではなく、先生の時間を増やす道具です。判断は、これまでどおり先生が行います。</p>
+        </div>
+        <p class="text-[12px] font-semibold text-slate-400 mt-8 mb-3">これまでの経歴</p>
+        <ul class="space-y-4"><li class="flex gap-3"><span class="w-9 h-9 rounded-lg bg-brand-50 text-brand-600 flex items-center justify-center shrink-0"><i data-lucide="store" class="w-4 h-4"></i></span><span><span class="block text-[13px] font-semibold text-ink">大手ECモール運営企業｜ファッション事業の責任者</span><span class="block text-[12px] text-slate-500 leading-relaxed">前年割れだった流通総額を、大きな組織を率いて成長へ転換</span></span></li><li class="flex gap-3"><span class="w-9 h-9 rounded-lg bg-brand-50 text-brand-600 flex items-center justify-center shrink-0"><i data-lucide="network" class="w-4 h-4"></i></span><span><span class="block text-[13px] font-semibold text-ink">BtoB卸マーケットプレイス運営企業｜事業部長</span><span class="block text-[12px] text-slate-500 leading-relaxed">縮小していた流通を、数字で日々の打ち手を変える運用で成長へ反転</span></span></li><li class="flex gap-3"><span class="w-9 h-9 rounded-lg bg-brand-50 text-brand-600 flex items-center justify-center shrink-0"><i data-lucide="briefcase" class="w-4 h-4"></i></span><span><span class="block text-[13px] font-semibold text-ink">経営コンサルティング会社を創業</span><span class="block text-[12px] text-slate-500 leading-relaxed">事業再生・経営支援を提供。創業から短期間で、M&Aにより事業売却</span></span></li><li class="flex gap-3"><span class="w-9 h-9 rounded-lg bg-brand-50 text-brand-600 flex items-center justify-center shrink-0"><i data-lucide="bot" class="w-4 h-4"></i></span><span><span class="block text-[13px] font-semibold text-ink">AI事業会社｜AI事業部 事業部長</span><span class="block text-[12px] text-slate-500 leading-relaxed">事業部の収益を大きく伸ばし、黒字化</span></span></li></ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section id="contact" class="relative overflow-hidden border-t border-slate-100">
+  <div class="glow w-[480px] h-[480px] -bottom-40 left-1/2 -translate-x-1/2"></div>
+  <div class="relative max-w-2xl mx-auto px-6 py-28">
+    <div class="text-center mb-10">
+      <h2 class="reveal text-[26px] sm:text-[32px] font-extrabold tracking-tight mb-4">まずは、資料かデモから</h2>
+      <p class="reveal text-[14.5px] text-slate-500">資料だけ見たい方も、画面を見ながら相談したい方も。β版にご協力いただける事務所も募集しています。</p>
+    </div>
+    <div class="grid sm:grid-cols-2 gap-4 mb-12">
+      <div class="reveal bg-white border border-slate-200 rounded-2xl p-6 text-center">
+        <p class="text-[15px] font-bold text-ink">資料だけ見たい</p>
+        <p class="text-[12.5px] text-slate-500 mt-1.5">入力は3項目（お名前・事務所名・メール）</p>
+        <a href="/download/?from=karte_bottom" class="mt-4 inline-block border border-slate-300 text-ink text-[14px] font-semibold px-6 py-3 rounded-xl hover:bg-slate-50 transition-colors">資料を受け取る</a>
+      </div>
+      <div class="reveal bg-white border-2 border-brand-500 rounded-2xl p-6 text-center">
+        <p class="text-[15px] font-bold text-ink">画面を見ながら相談したい</p>
+        <p class="text-[12.5px] text-slate-500 mt-1.5">30分。都合のよい日時を選べます</p>
+        <a href="/yoyaku/?from=karte_bottom" class="mt-4 inline-block bg-ink text-white text-[14px] font-semibold px-6 py-3 rounded-xl hover:bg-slate-800 transition-colors">デモを予約する</a>
+      </div>
+    </div>
+    <p class="reveal text-[14px] font-semibold text-ink text-center mb-4">質問だけしたい方は、こちらから（1〜2営業日以内にご返信します）</p>
+
+    <form name="contact" method="POST" data-netlify="true" netlify-honeypot="bot-field" action="/thanks/"
+          class="reveal bg-white border border-slate-200 rounded-2xl p-7 sm:p-9 shadow-card space-y-5">
+      <input type="hidden" name="form-name" value="contact">
+        <input type="hidden" name="from" value="" data-from-field>
+        <input type="hidden" name="entry_from" value="" data-entry-from-field>
+      <p class="hidden"><label>この欄は入力しないでください <input name="bot-field"></label></p>
+
+      <div class="grid sm:grid-cols-2 gap-5">
+        <div>
+          <label for="f-office" class="block text-[12.5px] font-semibold mb-2">事務所名 <span class="text-slate-400 font-medium">（任意）</span></label>
+          <input id="f-office" name="事務所名" type="text" autocomplete="organization"
+                 class="w-full text-[14px] border border-slate-200 rounded-lg px-3.5 py-2.5 focus:outline-none focus:border-brand-500 focus:ring-1 focus:ring-brand-500 transition-colors">
+        </div>
+        <div>
+          <label for="f-name" class="block text-[12.5px] font-semibold mb-2">お名前 <span class="text-brand-600">*</span></label>
+          <input id="f-name" name="お名前" type="text" required autocomplete="name"
+                 class="w-full text-[14px] border border-slate-200 rounded-lg px-3.5 py-2.5 focus:outline-none focus:border-brand-500 focus:ring-1 focus:ring-brand-500 transition-colors">
+        </div>
+      </div>
+
+      <div>
+        <label for="f-email" class="block text-[12.5px] font-semibold mb-2">メールアドレス <span class="text-brand-600">*</span></label>
+        <input id="f-email" name="メールアドレス" type="email" required autocomplete="email"
+               class="w-full text-[14px] border border-slate-200 rounded-lg px-3.5 py-2.5 focus:outline-none focus:border-brand-500 focus:ring-1 focus:ring-brand-500 transition-colors">
+      </div>
+
+      <div>
+        <label for="f-topic" class="block text-[12.5px] font-semibold mb-2">ご相談内容 <span class="text-brand-600">*</span></label>
+        <select id="f-topic" name="ご相談内容" required
+                class="w-full text-[14px] border border-slate-200 rounded-lg px-3.5 py-2.5 bg-white focus:outline-none focus:border-brand-500 focus:ring-1 focus:ring-brand-500 transition-colors">
+          <option value="" selected disabled>選んでください</option>
+          <option value="デモを見たい">デモを見たい</option>
+          <option value="実証実験に参加したい">β版に参加したい</option>
+          <option value="資料がほしい">資料がほしい</option>
+          <option value="その他">その他</option>
+        </select>
+      </div>
+
+      <div>
+        <label for="f-message" class="block text-[12.5px] font-semibold mb-2">ご質問・ご要望 <span class="text-slate-400 font-medium">（任意）</span></label>
+        <textarea id="f-message" name="メッセージ" rows="4"
+                  class="w-full text-[14px] border border-slate-200 rounded-lg px-3.5 py-2.5 focus:outline-none focus:border-brand-500 focus:ring-1 focus:ring-brand-500 transition-colors resize-y"></textarea>
+      </div>
+
+      <button type="submit"
+              class="w-full bg-ink text-white text-[14px] font-semibold px-7 py-3.5 rounded-xl hover:bg-slate-800 transition-all shadow-card hover:shadow-cardHover">
+        送信する
+      </button>
+      <p class="text-[11.5px] text-slate-400 text-center">
+        まずは資料から： <a href="/download/" class="text-brand-600 hover:underline font-semibold">資料をダウンロード</a>　／　メールでも： <a href="mailto:info@taxel.biz" class="text-brand-600 hover:underline">info@taxel.biz</a>
+      </p>
+    </form>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="border-t border-slate-100 bg-white">
+  <div class="max-w-6xl mx-auto px-6 py-14 grid sm:grid-cols-2 md:grid-cols-4 gap-10">
+    <div>
+      <div class="flex items-center gap-2 mb-3">
+        <img src="/assets/brand/taxel-logo-h108.png" alt="taXel タクセル" width="343" height="108" class="h-8 w-auto">
+      </div>
+      <p class="text-[12.5px] text-slate-400 leading-relaxed">税理士事務所専用の顧客カルテ（CRM）と集客改善。</p>
+    </div>
+    <div>
+      <p class="text-[12px] font-semibold text-slate-400 mb-3">顧客カルテ</p>
+      <ul class="space-y-2 text-[13px] text-slate-600">
+        <li><a href="#flow" class="hover:text-ink">仕組み</a></li>
+        <li><a href="#features" class="hover:text-ink">機能</a></li>
+        <li><a href="#pricing" class="hover:text-ink">料金</a></li>
+        <li><a href="#voice" class="hover:text-ink">開発状況</a></li>
+        <li><a class='hover:text-ink' href="/taxel_column/">コラム</a></li>
+        <li><a class='hover:text-ink' href="/keiei/">経営者向けの記事</a></li>
+      </ul>
+    </div>
+    <div>
+      <p class="text-[12px] font-semibold text-slate-400 mb-3">会社情報</p>
+      <ul class="space-y-2 text-[13px] text-slate-600">
+        <li><a href="/" class="hover:text-ink">taXel トップ</a></li>
+        <li><a href="/shukyaku/" class="hover:text-ink">税理士事務所の集客改善</a></li>
+        <li><a href="/company/" class="hover:text-ink">会社概要</a></li>
+              </ul>
+    </div>
+    <div>
+      <p class="text-[12px] font-semibold text-slate-400 mb-3">サポート</p>
+      <ul class="space-y-2 text-[13px] text-slate-600">
+        <li><a href="/#contact" class="hover:text-ink">お問い合わせ</a></li>
+        <li><a href="#faq" class="hover:text-ink">よくある質問</a></li>
+      </ul>
+    </div>
+    <div>
+      <p class="text-[12px] font-semibold text-slate-400 mb-3">比較・ランキング記事</p>
+      <ul class="space-y-2 text-[13px] text-slate-600">
+        <li><a class='hover:text-ink' href="/keiei/kaisha-setsuritsu-service/">会社設立サービスの比較</a></li>
+        <li><a class='hover:text-ink' href="/keiei/hojin-koza-netbank/">法人口座のネット銀行の比較</a></li>
+        <li><a class='hover:text-ink' href="/keiei/hojin-card-osusume/">法人カードの比較</a></li>
+        <li><a class='hover:text-ink' href="/keiei/virtual-office-osusume/">バーチャルオフィスの比較</a></li>
+        <li><a class='hover:text-ink' href="/keiei/keihi-seisan-hikaku/">経費精算システムの比較</a></li>
+        <li><a class='hover:text-ink' href="/keiei/kyuyo-keisan-soft-hikaku/">給与計算ソフトの比較</a></li>
+        <li><a class='hover:text-ink' href="/keiei/hojin-kessan-jibun-soft/">法人決算ソフトの比較</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="border-t border-slate-100 py-6 text-center text-[12px] text-slate-400">
+    © 2026 taXel. All rights reserved.<span class="block mt-1 text-[11px]">Hero photo: Unsplash</span>
+  </div>
+</footer>
+
+<script src="https://unpkg.com/lucide@1.52.0/dist/umd/lucide.min.js"></script>
+<script>
+  if (window.lucide) lucide.createIcons();
+  (function(){
+    var v=document.getElementById('demo-video'), b=document.getElementById('demo-play');
+    if(!v||!b) return;
+    // 営業リンクの ?f=事務所&v=型 をイベントに載せる（GAのカスタムディメンションで事務所別に見るため）2026-11-05
+    // 形式に合う値だけ送る（URLに個人名などを足されてもGAへ流さない）
+    var mk={};
+    try{
+      var q=new URLSearchParams(location.search), qf=q.get('f')||'', qv=q.get('v')||'';
+      if(/^[a-z0-9-]{1,100}$/.test(qf)) mk.firm=qf;
+      if(/^[A-Z]$/.test(qv)) mk.variant=qv;
+    }catch(e){}
+    b.addEventListener('click',function(){ b.style.display='none'; v.play(); try{ if(window.gtag) gtag('event','demo_video_play',mk); }catch(e){} });
+    v.addEventListener('pause',function(){ if(v.currentTime===0) b.style.display=''; });
+    // 実際に再生した部分の割合（25/50/75/100%を各1回）2026-10-28
+    // video.played＝ブラウザが記録する「再生した区間」の和集合。シークで飛ばした所・見直した所は二重に数えない
+    var sent={};
+    function prog(p){ if(sent[p]) return; sent[p]=1; try{ if(window.gtag) gtag('event','demo_video_progress',Object.assign({percent:p},mk)); }catch(e){} }
+    v.addEventListener('timeupdate',function(){
+      if(!v.duration || !isFinite(v.duration) || !v.played) return;
+      var watched=0;
+      for(var i=0;i<v.played.length;i++){ watched+=v.played.end(i)-v.played.start(i); }
+      var r=watched/v.duration*100;
+      [25,50,75].forEach(function(p){ if(r>=p) prog(p); });
+      if(r>=97) prog(100);
+    });
+  })();
+  // 動画下の資料フォーム：二重送信を防ぎ、送信の試行を記録（受付の成否ではない）2026-10-28
+  (function(){
+    var f=document.querySelector('form[name="download-quick"]');
+    if(!f) return;
+    // 画面を切り替えずに送り（Netlify Forms の AJAX 送信）、受け付けられてから資料ページへ進む。
+    // 送信中は押せない。失敗したときだけ押せる状態に戻す（時間で解除しない＝二重登録を防ぐ）
+    var busy=false, btn=f.querySelector('button[type="submit"]'), msg=document.getElementById('dq-msg');
+    function setBtn(on){ if(btn){ btn.disabled=!on; btn.textContent=on?'資料を受け取る':'送信中…'; } }
+    f.addEventListener('submit',function(ev){
+      ev.preventDefault();
+      if(busy) return;
+      busy=true; setBtn(false); if(msg) msg.textContent='';
+      try{ if(window.gtag) gtag('event','download_quick_submit',{v:document.getElementById('dq-v').value}); }catch(e){}
+      if(!window.fetch){ f.submit(); return; }   // 古いブラウザは通常の送信（busyのまま遷移を待つ）
+      // 送る中身はフォームの欄から直接組み立てる（FormDataの対応差に依存しない）
+      var body=[].map.call(f.elements, function(el){ return el.name ? encodeURIComponent(el.name)+'='+encodeURIComponent(el.value) : null; })
+                 .filter(function(x){ return x!==null; }).join('&');
+      fetch('/', {method:'POST', headers:{'Content-Type':'application/x-www-form-urlencoded'}, body:body})
+        .then(function(r){ if(!r.ok) throw new Error(r.status); location.href=f.getAttribute('action'); })
+        .catch(function(){ busy=false; setBtn(true); if(msg) msg.textContent='送信できませんでした。時間をおいてもう一度お試しください。'; });
+    });
+    // 戻るボタンでページに戻ったとき（bfcache）は押せる状態に戻す
+    addEventListener('pageshow',function(e){ if(e.persisted){ busy=false; setBtn(true); } });
+  })();
+
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+  }, { threshold: 0.12 });
+  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+</script>
+<!-- TRACKING -->
+<script>
+(function(){
+  var G = function(n,p){ try{ if(window.gtag) window.gtag('event', n, p||{}); }catch(e){} };
+
+  // --- 2. セクション到達（画面に30%入ったら1回）---
+  if ('IntersectionObserver' in window) {
+    var seen = {};
+    var so = new IntersectionObserver(function(es){
+      es.forEach(function(e){
+        if (!e.isIntersecting) return;
+        var el = e.target;
+        var id = el.id || 'unnamed';
+        if (seen[id]) return;
+        seen[id] = 1;
+        var h = el.querySelector('h1,h2');
+        G('section_view', {section_id: id, section_name: h ? h.innerText.trim().slice(0,40) : id});
+      });
+    }, {threshold: 0.3});
+    document.querySelectorAll('section').forEach(function(s){ so.observe(s); });
+  }
+
+  // --- 3. FAQを開いた（★どの不安が実際に気になるか）---
+  document.querySelectorAll('details').forEach(function(d){
+    d.addEventListener('toggle', function(){
+      if (!d.open) return;
+      var s = d.querySelector('summary');
+      var q = s ? s.innerText.replace(/[＋+]/g,'').trim().slice(0,60) : '';
+      G('faq_open', {question: q});
+    });
+  });
+
+  // --- 4. フォームに最初に触れた（到達と入力開始の差を見る）---
+  document.querySelectorAll('form').forEach(function(f){
+    var started = false;
+    f.addEventListener('focusin', function(){
+      if (started) return;
+      started = true;
+      G('form_start', {form_name: f.getAttribute('name') || 'unnamed'});
+    });
+  });
+
+})();
+</script>
+
+<script src="/assets/js/track.js" defer></script>
+<script src="/assets/nav.js?v=5" defer></script>
+<script>/* 計測：from＝このページに来たリンクの ?from=（ページ内のボタンの識別）。entry_from＝このタブで最初に見つかった ?from=（記事・トップのボタンに付けた from も含む。from の無いページは数えない）。ページをまたいでも残す（sessionStorage・このページと /karte/・/download/ で記録）。形式に合う値だけ。/shukyaku/（LINE・Google カレンダー）と /yoyaku/ は引き継げないので、クリック数（track.js の cta_click）で代わりにする＝設計 08 §5-0 */(function(){try{var ok=/^[a-z0-9_-]{1,64}$/,q=new URLSearchParams(location.search).get('from')||'',f=ok.test(q)?q:'',e='',K='tx_entry_from';try{e=sessionStorage.getItem(K)||'';if(!ok.test(e))e='';if(!e&&f){e=f;sessionStorage.setItem(K,f)}}catch(x){e=f}document.querySelectorAll('input[data-from-field]').forEach(function(i){i.value=f});document.querySelectorAll('input[data-entry-from-field]').forEach(function(i){i.value=e})}catch(x){}})();</script>
+</body>
+</html>
