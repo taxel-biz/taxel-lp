@@ -33,6 +33,7 @@
   .article .tablewrap { overflow-x: auto; }
   .article a { color: #0E1A33; text-decoration: underline; text-underline-offset: 2px; }
 </style>
+<meta name="taxel:cta" content="karte">
 <meta name="description" content="決算書のAI読み取りを原本と1項目ずつ照合した実測（5社・17冊）。会計ソフト出力のPDFは誤りゼロ、スキャンは毎回違う場所を誤った。実際に起きた誤りの型と、会計事務所でAIを使う前に決めておく3つのことをまとめました。">
 <link rel="canonical" href="https://www.taxel.biz/column/ai-yomitori-jissoku/">
 <meta property="og:type" content="article">
@@ -116,6 +117,15 @@
   <h1 class="text-[26px] sm:text-[32px] font-extrabold tracking-tight leading-tight mb-4">決算書をAIに読ませたら、何を間違えたか｜原本と照合した17冊の実測と、事務所で決めておく3つのこと</h1>
   <p class="text-[12.5px] text-slate-400 mb-10">2026.11.02・平澤 建</p>
 
+  <div class="mb-10 bg-white border border-slate-200 rounded-2xl p-6 shadow-card text-center">
+    <p class="text-[11.5px] font-semibold text-slate-400 mb-2.5">この記事の特典</p>
+    <p class="text-[14px] font-bold mb-2">決算書PDFの読み取りと検算を、実際の画面で</p>
+    <p class="text-[12.5px] text-slate-500 mb-4">決算書・試算表をPDFのまま取り込み、科目の合計と決算書の合計が合わない所を知らせます。画面と料金は、顧客カルテのページで見られます。</p>
+    <div class="flex flex-wrap gap-2.5 justify-center">
+      <a class="inline-block bg-ink text-white text-[13.5px] font-semibold px-5 py-2.5 rounded-lg hover:bg-slate-800 transition-colors" href="/karte/?from=column_ai-yomitori-jissoku_top">読み取りの画面を見る</a>
+    </div>
+  </div>
+
   <div class="article text-[14.5px] text-slate-600 leading-[1.9]">
 
     <p>顧問先の決算書をAIに読ませて、分析や資料作りを速くする。会計事務所向けのツールは、この数年で一気に増えました。紹介ページには「読み取り精度95%」「98.6%（社内ベンチマーク）」といった数字が並びます（2026年10月21日、「決算書 AI 読み取り 精度」の検索上位より）。</p>
@@ -194,11 +204,12 @@
   </div>
 
   <div class="mt-14 bg-white border border-slate-200 rounded-2xl p-6 shadow-card text-center">
-    <p class="text-[14px] font-bold mb-2">原本照合の結果と、受け取り方の例を資料でお送りします</p>
-    <p class="text-[12.5px] text-slate-500 mb-4">Taxelが決算書をどう読み、どこで裏を取っているか。測定の詳細と、事務所での決算書の受け取り方の例を無料でお送りします。</p>
+    <p class="text-[11.5px] font-semibold text-slate-400 mb-2.5">この記事の特典</p>
+    <p class="text-[14px] font-bold mb-2">記事の内容を、顧問先の決算書で試せます</p>
+    <p class="text-[12.5px] text-slate-500 mb-4">決算書・試算表をPDFのまま取り込み、科目の合計と決算書の合計が合わない所を知らせます。画面と料金は、顧客カルテのページで見られます。</p>
     <div class="flex flex-wrap gap-2.5 justify-center">
-      <a class="inline-block bg-ink text-white text-[13.5px] font-semibold px-5 py-2.5 rounded-lg hover:bg-slate-800 transition-colors" href="/download/">資料を受け取る（無料）</a>
-      <a class="inline-block bg-white border border-slate-200 text-[13.5px] font-semibold px-5 py-2.5 rounded-lg hover:border-slate-300 transition-colors" href="/karte/#contact">デモを予約する</a>
+      <a class="inline-block bg-ink text-white text-[13.5px] font-semibold px-5 py-2.5 rounded-lg hover:bg-slate-800 transition-colors" href="/karte/?from=column_ai-yomitori-jissoku_bottom">読み取りの画面を見る</a>
+      <a class="inline-block bg-white text-ink border border-slate-300 text-[13.5px] font-semibold px-5 py-2.5 rounded-lg hover:bg-slate-50 transition-colors" href="/download/">資料を受け取る</a>
     </div>
   </div>
 </article>
@@ -211,36 +222,8 @@
   const io = new IntersectionObserver((entries) => { entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }); }, { threshold: 0.12 });
   document.querySelectorAll('.reveal').forEach(el => io.observe(el));
 </script>
-<!-- TRACKING -->
-<script>
-(function(){
-  var G = function(n,p){ try{ if(window.gtag) window.gtag('event', n, p||{}); }catch(e){} };
-  var hit = {};
-  function depth(){
-    var h = document.documentElement.scrollHeight - window.innerHeight;
-    if (h <= 0) return;
-    var p = Math.round((window.scrollY / h) * 100);
-    [25,50,75,90].forEach(function(t){
-      if (p >= t && !hit[t]) { hit[t] = 1; G('scroll_depth', {percent: t}); }
-    });
-  }
-  var tick;
-  addEventListener('scroll', function(){
-    if (tick) return;
-    tick = setTimeout(function(){ tick = null; depth(); }, 250);
-  }, {passive:true});
-  depth();
-  var TARGETS = ['/shindan/','/download/','/#contact','#contact','/seminar/','/keiei/'];
-  document.addEventListener('click', function(ev){
-    var a = ev.target.closest ? ev.target.closest('a') : null;
-    if (!a) return;
-    var href = a.getAttribute('href') || '';
-    if (TARGETS.indexOf(href) === -1) return;
-    G('cta_click', {link_url: href, link_text: (a.innerText||'').trim().slice(0,40)});
-  }, true);
-})();
-</script>
 
 <script src="/assets/nav.js?v=5" defer></script>
+<script src="/assets/js/track.js" defer></script>
 </body>
 </html>

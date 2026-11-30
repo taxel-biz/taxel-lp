@@ -24,6 +24,7 @@
   .article ul { list-style: disc; padding-left: 1.4em; margin-bottom: 1.1em; }
   .article li { margin-bottom: 0.4em; }
 </style>
+<meta name="taxel:cta" content="karte">
 <meta name="description" content="MAS監査を始めたいが何から手をつければいいか分からない先生へ。必要な準備、最初の1社の選び方、毎月やることを、実務の順番どおりに整理しました。">
 <link rel="canonical" href="https://www.taxel.biz/column/mas-kanza/">
 <meta property="og:type" content="website">
@@ -120,6 +121,15 @@
   <h1 class="reveal text-[26px] sm:text-[32px] font-extrabold tracking-tight leading-tight mb-4">MAS監査を始めたいけど、何から手をつければいいか分からない人へ</h1>
   <p class="reveal text-[12.5px] text-slate-400 mb-10">2026.08.19・平澤 建</p>
 
+  <div class="mb-10 bg-white border border-slate-200 rounded-2xl p-6 shadow-card text-center">
+    <p class="text-[11.5px] font-semibold text-slate-400 mb-2.5">この記事の特典</p>
+    <p class="text-[14px] font-bold mb-2">銀行に出せる資金繰り表を、決算書から</p>
+    <p class="text-[12.5px] text-slate-500 mb-4">実績と12か月の計画を、銀行に出せる形でPDF・Excelに出せます。画面と料金は、顧客カルテのページで見られます。</p>
+    <div class="flex flex-wrap gap-2.5 justify-center">
+      <a class="inline-block bg-ink text-white text-[13.5px] font-semibold px-5 py-2.5 rounded-lg hover:bg-slate-800 transition-colors" href="/karte/?from=column_mas-kanza_top">資金繰り表の画面を見る</a>
+    </div>
+  </div>
+
   <div class="reveal article text-[14.5px] text-slate-600 leading-[1.9]">
     <p>MAS監査（経営助言業務）に興味はあるものの、「何をどこまでやればいいのか分からない」「時間が取れない」という理由で踏み出せない事務所は多いはずです。この記事では、いきなり大掛かりな体制を組まなくても始められる、現実的な最初の一歩を整理します。</p>
 
@@ -148,12 +158,13 @@
     </p>
   </div>
 
-  <div class="reveal mt-14 bg-white border border-slate-200 rounded-2xl p-6 shadow-card text-center">
-    <p class="text-[14px] font-bold mb-2">顧問先への説明資料、作る時間はありますか</p>
-    <p class="text-[12.5px] text-slate-500 mb-4">taXelが決算書から自動生成する「社長向け月次報告」の実物サンプルを無料でお送りします。</p>
-    <div class="flex flex-wrap gap-2.5">
-      <a class="inline-block bg-ink text-white text-[13.5px] font-semibold px-5 py-2.5 rounded-lg hover:bg-slate-800 transition-colors" href="/download/">資料を受け取る（無料）</a>
-      <a class="inline-block bg-white border border-slate-200 text-[13.5px] font-semibold px-5 py-2.5 rounded-lg hover:border-slate-300 transition-colors" href="/karte/#contact">デモを予約する</a>
+  <div class="mt-14 bg-white border border-slate-200 rounded-2xl p-6 shadow-card text-center">
+    <p class="text-[11.5px] font-semibold text-slate-400 mb-2.5">この記事の特典</p>
+    <p class="text-[14px] font-bold mb-2">記事の内容を、顧問先の決算書で試せます</p>
+    <p class="text-[12.5px] text-slate-500 mb-4">実績と12か月の計画を、銀行に出せる形でPDF・Excelに出せます。画面と料金は、顧客カルテのページで見られます。</p>
+    <div class="flex flex-wrap gap-2.5 justify-center">
+      <a class="inline-block bg-ink text-white text-[13.5px] font-semibold px-5 py-2.5 rounded-lg hover:bg-slate-800 transition-colors" href="/karte/?from=column_mas-kanza_bottom">資金繰り表の画面を見る</a>
+      <a class="inline-block bg-white text-ink border border-slate-300 text-[13.5px] font-semibold px-5 py-2.5 rounded-lg hover:bg-slate-50 transition-colors" href="/download/">資料を受け取る</a>
     </div>
   </div>
 </article>
@@ -166,77 +177,8 @@
   const io = new IntersectionObserver((entries) => { entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }); }, { threshold: 0.12 });
   document.querySelectorAll('.reveal').forEach(el => io.observe(el));
 </script>
-<!-- TRACKING -->
-<script>
-(function(){
-  var G = function(n,p){ try{ if(window.gtag) window.gtag('event', n, p||{}); }catch(e){} };
-
-  // --- 1. スクロール深度（各しきい値は1回だけ）---
-  var hit = {};
-  function depth(){
-    var h = document.documentElement.scrollHeight - window.innerHeight;
-    if (h <= 0) return;
-    var p = Math.round((window.scrollY / h) * 100);
-    [25,50,75,90].forEach(function(t){
-      if (p >= t && !hit[t]) { hit[t] = 1; G('scroll_depth', {percent: t}); }
-    });
-  }
-  var tick;
-  addEventListener('scroll', function(){
-    if (tick) return;
-    tick = setTimeout(function(){ tick = null; depth(); }, 250);
-  }, {passive:true});
-  depth();
-
-  // --- 2. セクション到達（画面に30%入ったら1回）---
-  if ('IntersectionObserver' in window) {
-    var seen = {};
-    var so = new IntersectionObserver(function(es){
-      es.forEach(function(e){
-        if (!e.isIntersecting) return;
-        var el = e.target;
-        var id = el.id || 'unnamed';
-        if (seen[id]) return;
-        seen[id] = 1;
-        var h = el.querySelector('h1,h2');
-        G('section_view', {section_id: id, section_name: h ? h.innerText.trim().slice(0,40) : id});
-      });
-    }, {threshold: 0.3});
-    document.querySelectorAll('section').forEach(function(s){ so.observe(s); });
-  }
-
-  // --- 3. FAQを開いた（★どの不安が実際に気になるか）---
-  document.querySelectorAll('details').forEach(function(d){
-    d.addEventListener('toggle', function(){
-      if (!d.open) return;
-      var s = d.querySelector('summary');
-      var q = s ? s.innerText.replace(/[＋+]/g,'').trim().slice(0,60) : '';
-      G('faq_open', {question: q});
-    });
-  });
-
-  // --- 4. フォームに最初に触れた（到達と入力開始の差を見る）---
-  document.querySelectorAll('form').forEach(function(f){
-    var started = false;
-    f.addEventListener('focusin', function(){
-      if (started) return;
-      started = true;
-      G('form_start', {form_name: f.getAttribute('name') || 'unnamed'});
-    });
-  });
-
-  // --- 5. 主要CTAのクリック ---
-  var TARGETS = ['/shindan/','/download/','/#contact','#contact','/seminar/','/keiei/'];
-  document.addEventListener('click', function(ev){
-    var a = ev.target.closest ? ev.target.closest('a') : null;
-    if (!a) return;
-    var href = a.getAttribute('href') || '';
-    if (TARGETS.indexOf(href) === -1) return;
-    G('cta_click', {link_url: href, link_text: (a.innerText||'').trim().slice(0,40)});
-  }, true);
-})();
-</script>
 
 <script src="/assets/nav.js?v=5" defer></script>
+<script src="/assets/js/track.js" defer></script>
 </body>
 </html>
