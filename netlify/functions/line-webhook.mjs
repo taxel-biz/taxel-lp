@@ -22,9 +22,30 @@ export const MSG = {
   fallback: "メッセージありがとうございます。\n担当者が確認して、1営業日以内にお返事します。",
   unread: "URLを受け取りました。自動では読み取れなかったため、担当者が確認して、1営業日以内にお返事します。",
   ask: "ご覧いただいたデモ・レポートや、サービスについて、知りたいことをお選びください。",
-  greet: "友だち追加ありがとうございます。\ntaXel（タクセル）です。",
+  // 12/15：レポートのボタン（言葉入りのトーク）から来た人は、入力欄の文を送ってもらう（デモの入口の人を改善策へ誘導しない・Codex 12/15）
+  greet: "友だち追加ありがとうございます。\ntaXel（タクセル）です。\n\nご希望を、下のボタンからお選びください。\n（レポートのボタンから来られた方は、入力欄に入っている文をそのまま送信していただいても大丈夫です）",
+  // 12/14 Takeru：上位の先生向けレポートの「改善策を受け取る」（12/15〜 ターゲット1のB型も同じボタン）。当面は半自動（事務所名を受けて、担当者が1営業日以内に手で送る）
+  kaizen: "ありがとうございます。\nレポートの改善策の実行手順の資料は、1営業日以内にこのトークでお送りします。\n\nお手数ですが、事務所名を、このトークにお送りください。",
+  // 12/15 Takeru「施策をもらうとデモをもらう、診断、フリーで質問のボタン」「事務所名は一応聞く」。URL を送ると簡易診断が始まるので、ここでは事務所名だけ聞く
+  demo: "ありがとうございます。\n先生のサイトの作り直し案（デモ）は、2〜3営業日以内にこのトークでお送りします。\n\nお手数ですが、事務所名を、このトークにお送りください。",
+  free: "ご質問を、このトークにそのままお書きください。\n担当者が確認して、1営業日以内にお返事します。",
   busy: "URLを受け取りました。担当者が確認して、1営業日以内にお返事します。",
+  // 12/15 Takeru「入ってきたボタンによって初期のシナリオ変えたい」：レポートのボタンは言葉入りのトークを開く（レポート番号＝事務所の印つき）。
+  // 番号があるので事務所名は聞かない。どちらも当面は半自動（担当者が手で送る）。
+  // 番号は誰でも書けるので、本人確認には使わない：担当者は送る前に、トークの相手が その事務所の方かを確かめる（Codex 12/15）
+  kaizenNo: "ありがとうございます。\nレポートの改善策の実行手順の資料は、1営業日以内にこのトークでお送りします。\n\n念のため、事務所名もこのトークにお送りください。",
+  demoNo: "ありがとうございます。\n先生のサイトの作り直し案（デモ）は、2〜3営業日以内にこのトークでお送りします。\n\n念のため、事務所名もこのトークにお送りください。",
 };
+// レポートの入口ごとの言葉（../tools/shukyaku_report_kit/benefit.py の LINE_TXT と同じ形）。番号は英小文字・数字・- の40字まで
+const ENTRY = [[/^改善策の資料を受け取る（レポート番号：([a-z0-9-]{1,40})）$/, "kaizenNo"], [/^作り直し案を受け取る（レポート番号：([a-z0-9-]{1,40})）$/, "demoNo"]];
+export function entryReply(t) {
+  const s = String(t || "").normalize("NFKC").replace(/\s+/g, "");
+  for (const [re, key] of ENTRY) {
+    const m = re.exec(s.replace(/\(/g, "（").replace(/\)/g, "）").replace(/:/g, "："));
+    if (m) return { key, no: m[1] };
+  }
+  return null;
+}
 const SITE_MS = 6000;             // サイトの読み込みにかける時間の上限
 const REPLY_MS = 3000;            // 返信APIにかける時間の上限
 const MAX_BYTES = 1500000;        // 読むHTMLの上限（超えたら「読み取れなかった」扱い）
@@ -55,6 +76,11 @@ export function verify(raw, signature, secret) {
 // ---------- URLの取り出し（トップページを見る。メールアドレスのドメインは拾わない） ----------
 const TLD = "(?:co\\.jp|or\\.jp|ne\\.jp|ac\\.jp|go\\.jp|jp|com|net|org|biz|info|tokyo|osaka|nagoya|yokohama|xyz|site|online|tax|work|link|me|co|io)";
 const BARE = new RegExp("(?:^|[^a-z0-9.@-])((?:[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\\.)+" + TLD + ")(?=$|[^a-z0-9.@-])", "i");
+// 12/15（Codex）：文章の中に URL がある「質問」は診断しない。URL を除いた文字が16字以上なら質問として担当者へ
+export function isQuestion(textIn) {
+  const t = String(textIn || "").normalize("NFKC").replace(/https?:\/\/[^\s<>"'「」（）()、。]+/gi, "").replace(BARE, " ").replace(/\s/g, "");
+  return Array.from(t).length >= 16;
+}
 export function findUrl(textIn) {
   const t = String(textIn || "").normalize("NFKC");
   let u = null;
@@ -411,7 +437,7 @@ export function resultCard(n, q1, a) {
   } };
 }
 export function greetCard() {
-  return { type: "flex", altText: "無料｜約30秒で診断：今のホームページの改善点と改善の可能性", contents: { type: "bubble", size: "mega",
+  return { type: "flex", altText: "改善策の資料・作り直し案（デモ）の受け取り／無料診断／ご質問", contents: { type: "bubble", size: "mega",
     hero: { type: "image", url: CARD_IMG, size: "full", aspectRatio: "65:43", aspectMode: "cover" },
     body: { type: "box", layout: "vertical", contents: [
       T("無料｜約30秒で診断", { size: "md", weight: "bold", color: "#067A3A" }),
@@ -419,8 +445,10 @@ export function greetCard() {
       T("URLを送ると、改善できる点を\nその場でお返しします。\n詳しいレポートは1営業日以内に。", { color: C.sub, margin: "md" }),
     ] },
     footer: { type: "box", layout: "vertical", spacing: "sm", contents: [
-      { type: "button", style: "primary", color: C.green, action: { type: "message", label: "無料診断を受ける", text: "無料診断" } },
-      { type: "button", style: "secondary", action: { type: "message", label: "気になる点を質問する", text: "デモの質問" } },
+      { type: "button", style: "primary", color: C.green, action: { type: "message", label: "改善策の資料を受け取る", text: "改善策を受け取る" } },
+      { type: "button", style: "primary", color: C.green, action: { type: "message", label: "作り直し案（デモ）を受け取る", text: "デモを受け取る" } },
+      { type: "button", style: "secondary", action: { type: "message", label: "無料診断を受ける", text: "無料診断" } },
+      { type: "button", style: "secondary", action: { type: "message", label: "自由に質問する", text: "質問する" } },
     ] },
   } };
 }
@@ -439,7 +467,13 @@ export function startMsg() {
 }
 // 決まった言葉への返事（Webhook で返すもの）。それ以外は null
 export function fixedReply(t) {
+  const en = entryReply(t);
+  if (en) return [{ type: "text", text: MSG[en.key], quickReply: { items: [{ type: "action", action: { type: "message", label: "ほかの質問をする", text: "デモの質問" } }] } }];
   if (t === "デモの質問") return [MSG.ask, askCard()];
+  const back = { items: [{ type: "action", action: { type: "message", label: "1つ前に戻る", text: "最初に戻る" } }] };
+  if (t === "改善策を受け取る" || t === "レポートの改善策を受け取る") return [{ type: "text", text: MSG.kaizen, quickReply: back }];
+  if (t === "デモを受け取る") return [{ type: "text", text: MSG.demo, quickReply: back }];
+  if (t === "質問する") return [{ type: "text", text: MSG.free, quickReply: back }];
   if (t === "無料診断") return [startMsg()];
   if (t === "最初に戻る") return [greetCard()];
   return null;
@@ -483,7 +517,7 @@ export async function handleText(textIn, userId, deadline = Date.now() + SITE_MS
   if (KEYWORDS.has(t)) return null;                 // 管理画面の応答メッセージに任せる
   const fixed = fixedReply(t);
   if (fixed) return fixed;
-  const url = findUrl(t);
+  const url = isQuestion(t) ? null : findUrl(t);
   if (!url) return [MSG.fallback];
   if (tooMany(userId)) return [MSG.busy];
   if (deadline - Date.now() < MIN_SITE_MS) return [MSG.busy];
@@ -558,7 +592,7 @@ export async function runEvents(events, token) {
     if (KEYWORDS.has(t)) continue;                    // 管理画面の応答メッセージに任せる
     const fixed = fixedReply(t);
     if (fixed) { quick.push([ev, fixed]); continue; }
-    const url = findUrl(t), uid = ev.source && ev.source.userId;
+    const url = isQuestion(t) ? null : findUrl(t), uid = ev.source && ev.source.userId;
     if (!url) quick.push([ev, [MSG.fallback]]);
     else if (slow.length >= canFetch || tooMany(uid)) quick.push([ev, [MSG.busy]]);
     else slow.push([ev, url]);
@@ -593,7 +627,11 @@ export default async (req, context) => {
     // 貼り付けで前後に空白・改行が入っても動くように、前後を落としてから使う
     const secret = (process.env.LINE_CHANNEL_SECRET || "").trim(), token = (process.env.LINE_CHANNEL_ACCESS_TOKEN || "").trim();
     if (!secret || !token) return new Response("not configured", { status: 500 });
+    // 署名を確かめる前に大きすぎる本文を断る（LINE の通知は小さい。Codex 12/15）
+    const MAX_BODY = 256 * 1024;
+    if (Number(req.headers.get("content-length") || 0) > MAX_BODY) return new Response("too large", { status: 413 });
     const raw = Buffer.from(await req.arrayBuffer());
+    if (raw.length > MAX_BODY) return new Response("too large", { status: 413 });
     if (!verify(raw, req.headers.get("x-line-signature"), secret)) return new Response("bad signature", { status: 401 });
     let data;
     try { data = JSON.parse(raw.toString("utf8")); } catch { return new Response("bad json", { status: 400 }); }
