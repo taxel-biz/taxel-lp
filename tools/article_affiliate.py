@@ -28,21 +28,53 @@ ARTICLES = {
         "asof": "（2026年11月時点・料金は12月24日に確認）",
         "shot_date": "2026年12月24日",
         "stats": ("2年間の実額", "点数（100点満点）", "スマホ・料金・消費税"),
+        "camp_date": "2026年12月24日",
+        "table_h2": "4つの確定申告アプリの比較表",
+        "sections": [("選び方：", """<h2 id="shurui">確定申告ソフトの種類：スマホアプリ・パソコン・国税庁の作成コーナー</h2>
+    <p>確定申告に使う道具の代表的な分け方は、次の3つです。この記事で比べた4つは、どれも「クラウド型の会計ソフト」で、スマホのアプリとパソコンのブラウザの両方から使えます。違いは、スマホでどこまでできるかです。</p>
+    <div class="tablewrap"><table>
+      <tr><th>種類</th><th>例</th><th>帳簿</th><th>申告書の作成・提出</th><th>費用</th></tr>
+      <tr><td>スマホで申告まで完結するアプリ</td><td>マネーフォワード クラウド確定申告・freee会計・タックスナップ</td><td>スマホで入力・レシート撮影</td><td>スマホで作成し、e-Taxで提出（マイナンバーカードと対応スマホが必要）</td><td>年1万円前後から（この記事の比較表）</td></tr>
+      <tr><td>入力はスマホ、申告書はパソコンのソフト</td><td>やよいの青色申告 オンライン</td><td>スマホで入力・レシート取込</td><td>パソコンで作成。スマホは電子署名だけ</td><td>セルフプランは初年度0円（条件あり）</td></tr>
+      <tr><td>国税庁の確定申告書等作成コーナー</td><td>国税庁のWebサイト</td><td>作れない（帳簿は別に用意）</td><td>スマホでも作成・e-Taxで送信できる</td><td>無料</td></tr>
+    </table></div>
+    <p>事業の帳簿を会計ソフトでつける人は、上の2つが選択肢です。会社員の医療費控除やふるさと納税のように、帳簿の要らない申告なら作成コーナーで足ります。</p>
+
+    <h2 id="merit">アプリで確定申告するメリット・デメリット</h2>
+    <h3>メリット</h3>
+    <ul>
+      <li>レシートを撮る・明細を取り込むといった日々の入力を、すきま時間にスマホで済ませられる</li>
+      <li>申告書の作成からe-Taxでの提出まで、税務署に行かずに終えられる（スマホで完結するアプリの場合）</li>
+      <li>青色申告の65万円の控除は、複式簿記などの要件に加えて期限内のe-Taxが条件の1つ。2027年分からは、65万円以上の控除に期限内のe-Taxが必要になる（くわしくは<a href="/keiei/aoiro-shiroiro-chigai/">青色申告と白色申告の違い</a>）</li>
+    </ul>
+    <h3>デメリット</h3>
+    <ul>
+      <li>スマホで提出まで済ませられる3つ（マネーフォワード・freee・タックスナップ）では、マイナンバーカードと、カードを読み取れるスマホが要る</li>
+      <li>消費税の申告は、いちばん安いプランでは使えないことが多い（マネーフォワードはパーソナル以上、freeeはスタンダード以上）</li>
+      <li>画面が小さいので、1年分の帳簿を見直す作業はパソコンのほうが楽。やよいのように、申告書はパソコンで作るものもある</li>
+      <li>使い続けると毎年の費用がかかる（2年間の実額は比較表を参照）</li>
+    </ul>
+
+    """)],
         "items": [
             dict(id="mf", rank=1, tie=False, name="マネーフォワード クラウド確定申告", feat="スマホで記帳から提出まで・家計簿アプリと連携",
-                 v1="21,600円", v1sub="パーソナルミニを年払いで2年", v2="66.4点", free="1か月無料", freesub="無料トライアル・1事業者1回",
+                 v1="21,600円", v1sub="パーソナルミニを年払いで2年", v2="66.4点", free="1か月無料", freesub="無料トライアル・終わっても自動で有料にならない",
+                 camp="1か月の無料トライアル（終わっても自動で有料のプランにはならない）",
                  url="https://biz.moneyforward.com/tax_return/", aff=False, price="https://biz.moneyforward.com/tax_return/price/",
                  h3="1位 マネーフォワード クラウド確定申告", src="マネーフォワード クラウド確定申告", img=(721, 549)),
-            dict(id="freee", rank=2, tie=True, name="freee会計（個人）", feat="スマホで消費税の申告まで（スタンダード以上）",
-                 v1="23,520円", v1sub="スターターを年払いで2年", v2="65.1点", free="30日間無料", freesub="メールアドレスだけで登録",
+            dict(id="freee", rank=2, tie=True, name="freee会計（個人）", feat="スマホで消費税の申告まで（スタンダード以上・簡易課税と2割特例）",
+                 v1="23,520円", v1sub="スターターを年払いで2年", v2="65.1点", free="最大1か月無料", freesub="各プラン（一部の機能を除く）・過ぎると無料プランに",
+                 camp="各プランを最大1か月無料で試せる（一部の機能を除く。過ぎると自動で無料プランに切り替わる）。年払いにすると月払いより約45%安い（スターター）",
                  url="https://www.freee.co.jp/personal-business/accounting/", aff=False, price="https://www.freee.co.jp/personal-business/accounting/pricing/",
                  h3="2位（同点）freee会計（個人）", src="freee会計", img=(728, 543)),
             dict(id="taxnap", rank=2, tie=True, name="タックスナップ", feat="レシートを撮ってスワイプで仕分け",
                  v1="23,520円", v1sub="カンタンプランを年払いで2年", v2="65.1点", free="3日間無料", freesub="カンタン・安心プランの最初の3日間",
+                 camp="カンタン・安心プランは最初の3日間無料（公式は「キャンペーン中」と表示。終わる日の記載なし）。トライアル中はいつでも無料で解約でき、終わる前にメールで知らせると公式に記載",
                  url="https://taxnap.com/", aff=False, price=None,
                  h3="2位（同点）タックスナップ", src="タックスナップ", img=(721, 549)),
             dict(id="yayoi", rank=4, tie=False, name="やよいの青色申告 オンライン", feat="入力はスマホ、申告書はパソコンで作る",
-                 v1="11,800円", v1sub="セルフプラン・1年目0円", v2="50.0点", free="初年度0円", freesub="2027年3月15日までの申し込み",
+                 v1="11,800円", v1sub="セルフプラン・1年目0円", v2="50.0点", free="初年度0円", freesub="セルフ・ベーシック／2027年3月15日までの申し込み・1事業者1回",
+                 camp="初年度無償キャンペーン：セルフ・ベーシックが初年度0円、トータルは初年度半額（初年度 年19,800円・税抜）。2027年3月15日までの申し込み・1事業者1回",
                  url="https://px.a8.net/svt/ejp?a8mat=4BGBN2+EUNA0I+35XE+5YJRM", aff=True,
                  price="https://www.yayoi-kk.co.jp/shinkoku/aoiroshinkoku/price/",
                  h3="4位 やよいの青色申告 オンライン", src="やよいの青色申告 オンライン", img=(721, 549)),
@@ -160,6 +192,52 @@ def build(slug, cfg, h):
         h = put(h, f"sec:{pid}", sec, old_button)
         if pix:
             h = h.replace(f"<!--/p3:sec:{pid}-->", f"<!--/p3:sec:{pid}-->" + "".join(pix), 1)
+    # 比較表の商品名に小さな画像（その表の中で、名前のセルがちょうど1つのときだけ）
+    for k in ("table_h2", "camp_date"):  # 型の記事は全部この設定を持つ（無ければ止める）
+        if not cfg.get(k):
+            raise ValueError(f"設定 {k} がありません")
+    hm = re.search(r"<h2[^>]*>" + re.escape(cfg["table_h2"]) + "</h2>", h)
+    if not hm:
+        raise ValueError("比較表の見出しが見つかりません")
+    t0 = h.find("<table", hm.end()); t1 = h.find("</table>", t0)
+    if t0 < 0 or t1 < 0:
+        raise ValueError("比較表が見つかりません")
+    tbl = h[t0:t1]
+    for it in cfg["items"]:
+        w, hh = it["img"]
+        cell = (f'<img class="p3ti" src="{base}{it["id"]}_top.jpg" width="{w}" height="{hh}" alt="" loading="lazy">')
+        mk = re.search(rf"<!--p3:tbl:{it['id']}-->.*?<!--/p3:tbl:{it['id']}-->", tbl, re.S)
+        if tbl.count(f"<!--p3:tbl:{it['id']}-->") > 1 or (mk and f"{E(it['name'])}</td>" not in tbl[mk.end():mk.end() + len(E(it['name'])) + 5]):
+            raise ValueError(f'比較表の「{it["name"]}」の印がおかしい')
+        if mk:
+            tbl = tbl[:mk.start()] + block(f"tbl:{it['id']}", cell) + tbl[mk.end():]
+        else:
+            n = tbl.count(f"<td>{E(it['name'])}</td>")
+            if n != 1:
+                raise ValueError(f'比較表に「{it["name"]}」のセルが {n} 個')
+            tbl = tbl.replace(f"<td>{E(it['name'])}</td>", f"<td>{block('tbl:' + it['id'], cell)}{E(it['name'])}</td>", 1)
+    h = h[:t0] + tbl + h[t1:]
+
+    # キャンペーン・お試し（商品の節の画像の下）
+    for it in cfg["items"]:
+        line = (f'<p class="p3camp"><span>キャンペーン・お試し</span>{E(it["camp"])}'
+                f'<small>（{E(cfg["camp_date"])}に公式サイトで確認。変わることがあります）</small></p>')
+        def after_fig(x, it=it):
+            m = re.search(rf"<!--/p3:fig:{it['id']}-->", x)
+            if not m:
+                raise ValueError(f'{it["name"]} の画像の印が見つかりません')
+            return m.end(), m.end()
+        h = put(h, f"camp:{it['id']}", line, after_fig)
+
+    # 新しい節（指定の h2 の前）
+    for i, (head, sec_html) in enumerate(cfg.get("sections", [])):
+        def before_h2(x, head=head):
+            ms = [m for m in re.finditer(r"<h2\b[^>]*>(.*?)</h2>", x, re.S) if re.sub(r"<[^>]+>", "", m.group(1)).startswith(head)]
+            if len(ms) != 1:
+                raise ValueError(f"見出し「{head}」が {len(ms)} 個")
+            return ms[0].start(), ms[0].start()
+        h = put(h, f"sec{i}", sec_html, before_h2)
+
     if not re.search(r'<script[^>]+src="/assets/js/track\.js', h):
         if "</body>" not in h:
             raise ValueError("</body> が見つかりません")
