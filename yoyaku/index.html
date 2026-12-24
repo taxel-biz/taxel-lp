@@ -27,7 +27,11 @@
   })();
 </script>
 <style>
-  body { margin: 0; background: #fff; color: #1A2433; font-family: "Hiragino Sans", "Meiryo", sans-serif; }
+/* 2026-12-24 フォントはサイト全体で端末のもの。Windows の游ゴシックは標準の太さだと細く薄いので、Medium と Bold を名前を付けて使う */
+@font-face{font-family:"Taxel YuGothic";src:local("Yu Gothic Medium"),local("YuGothic-Medium");font-weight:100 500}
+@font-face{font-family:"Taxel YuGothic";src:local("Yu Gothic Bold"),local("YuGothic-Bold");font-weight:600 900}
+
+  body { margin: 0; background: #fff; color: #1A2433; font-family: -apple-system,BlinkMacSystemFont,"Hiragino Sans","Hiragino Kaku Gothic ProN","Taxel YuGothic",Meiryo,sans-serif; }
   main { max-width: 560px; margin: 0 auto; padding: 64px 16px; line-height: 1.8; font-size: 16px; }
   a { color: #1F4FBF; }
 </style>

@@ -1,3 +1,6 @@
+/* 2026-12-24 フォントはサイト全体で端末のもの。Windows の游ゴシックは標準の太さだと細く薄いので、Medium と Bold を名前を付けて使う */
+@font-face{font-family:"Taxel YuGothic";src:local("Yu Gothic Medium"),local("YuGothic-Medium");font-weight:100 500}
+@font-face{font-family:"Taxel YuGothic";src:local("Yu Gothic Bold"),local("YuGothic-Bold");font-weight:600 900}
 @tailwind base;
 @tailwind components;
 @tailwind utilities;

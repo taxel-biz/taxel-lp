@@ -10,12 +10,14 @@
 <meta name="description" content="税理士の先生をご紹介いただく企業さま向けの、taXel 紹介パートナーのご案内です。">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700;800&family=Noto+Sans+JP:wght@400;500;700;800&display=swap" rel="stylesheet">
 <style>
+/* 2026-12-24 フォントはサイト全体で端末のもの。Windows の游ゴシックは標準の太さだと細く薄いので、Medium と Bold を名前を付けて使う */
+@font-face{font-family:"Taxel YuGothic";src:local("Yu Gothic Medium"),local("YuGothic-Medium");font-weight:100 500}
+@font-face{font-family:"Taxel YuGothic";src:local("Yu Gothic Bold"),local("YuGothic-Bold");font-weight:600 900}
+
 /* 集客改善LP（/lp/shukyaku/）と同じ組み方：紺と白・罫線と余白・青は数字と小見出しだけ */
 :root{--ink:#0E1A33;--text:#26324A;--muted:#5A6476;--rule:#D9DEE6;--rule-strong:#0E1A33;--paper:#F6F7F9;--white:#fff;--blue:#1645C4;
---display:"Inter","Noto Sans JP","Hiragino Kaku Gothic ProN",sans-serif;--body:"Noto Sans JP","Hiragino Kaku Gothic ProN","Yu Gothic",Meiryo,sans-serif}
+--display:-apple-system,BlinkMacSystemFont,"Hiragino Sans","Hiragino Kaku Gothic ProN","Taxel YuGothic",Meiryo,sans-serif; --body:-apple-system,BlinkMacSystemFont,"Hiragino Sans","Hiragino Kaku Gothic ProN","Taxel YuGothic",Meiryo,sans-serif}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 body{margin:0;background:var(--white);color:var(--text);font-family:var(--body);font-size:16px;line-height:1.9;font-feature-settings:"palt"}
