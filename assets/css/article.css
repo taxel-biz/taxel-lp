@@ -22,3 +22,35 @@
 .rel .t{font-size:14.5px;font-weight:700;color:#0E1A33;line-height:1.55;margin-top:2px}
 .rel a:hover .t{color:#1645C4}
 @media (max-width:480px){.rel svg{width:104px}.rel .t{font-size:14px}}
+/* Phase 2：図（tools/article_figs.py が入れる） */
+.eye{margin:0 0 28px}
+.eye svg,.fig svg{width:100%;height:auto;display:block}
+.article .fig{margin:28px 0 32px}
+.article .fig .ttl{font-weight:700;font-size:15px;color:#0E1A33;margin-bottom:14px;line-height:1.6}
+.article .fig .cap{font-size:12.5px;color:#64748b;margin-top:10px;line-height:1.7}
+.article .tl{position:relative;padding-left:24px}
+.article .tl:before{content:"";position:absolute;left:7px;top:6px;bottom:6px;width:2px;background:#cbd5e1}
+.article .tl div{position:relative;margin-bottom:18px}
+.article .tl div:last-child{margin-bottom:0}
+.article .tl div:before{content:"";position:absolute;left:-22px;top:5px;width:12px;height:12px;border-radius:50%;background:#fff;border:3px solid #0E1A33}
+.article .tl .hot:before{background:#1645C4;border-color:#1645C4}
+.article .tl b{display:block;font-size:13px;color:#0E1A33}
+.article .tl .hot b{color:#1645C4}
+.article .tl span{font-size:14.5px;color:#0E1A33;line-height:1.6}
+.article .fig .bars .row{margin:0 0 14px}
+.article .fig .bars .lab{font-size:14px;font-weight:700;color:#0E1A33;line-height:1.5;margin-bottom:5px}
+.article .fig .bars .line{display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px}
+.article .fig .bars .line.stack{gap:0}
+.article .fig .bars .bar{display:block;height:22px;flex:none}
+.article .fig .bars .line:not(.stack) .bar{border-radius:4px}
+.article .fig .bars .val{font-size:14px;font-weight:800;color:#0E1A33;white-space:nowrap}
+.article .fig .bars .line.stack .val{margin-left:10px}
+.article .fig .bars .sub{margin-left:auto;font-size:13px;font-weight:700;color:#0E1A33;white-space:nowrap;padding-left:8px}
+.article .fig .bars .hot{color:#1645C4}
+.article .fig .bars .fn{font-size:12.5px;color:#475569;line-height:1.6;margin-top:5px}
+.article .fig .legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:12.5px;color:#0E1A33;margin-bottom:12px}
+.article .fig .legend i{display:inline-block;width:12px;height:12px;margin-right:6px;vertical-align:-1px}
+.article .fig .axis{display:flex;justify-content:space-between;font-size:12px;color:#64748b;margin-top:-4px}
+@media (max-width:480px){.article .fig .bars .sub{font-size:12px}}
+.article .fig .bars .track{display:flex;flex:none;width:62%;height:22px;border:1px solid #cbd5e1}
+.article .fig .bars .track .bar{height:100%;border-radius:0}

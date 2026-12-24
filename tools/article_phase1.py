@@ -109,7 +109,9 @@ def main():
         assert dl, slug
         if "・" not in strip_tags(dl.group(2)) or "<a" in dl.group(2):
             sys.exit(f"{slug}: 日付の行の形が想定外 → {dl.group(2)[:80]}")
-        author = strip_tags(dl.group(2)).split("・", 1)[-1].strip()
+        author = strip_tags(dl.group(2)).split("・")[-1].strip()  # 最後の「・」の後ろ＝書いた人（前は日付）
+        if re.search(r"\d{4}\.\d{2}\.\d{2}|公開|更新", author):
+            sys.exit(f"{slug}: 書いた人の名前を読み取れません → {author}")
         newline = f'公開 <time datetime="{p["dp"]}">{fmt(p["dp"])}</time>'
         if dm != p["dp"]:
             newline += f' ／ 更新 <time datetime="{dm}">{fmt(dm)}</time>'
