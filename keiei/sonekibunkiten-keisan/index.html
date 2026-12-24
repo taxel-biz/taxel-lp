@@ -14,6 +14,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>損益分岐点の計算｜決算書から固定費と変動費を分け、返済まで含めた「お金の分岐点」も出す ― Taxel</title>
 <link rel="stylesheet" href="/assets/css/tw-site.css">
+<link rel="stylesheet" href="/assets/css/article.css">
 <style>
   html { scroll-behavior: smooth; }
   body { font-feature-settings: "palt"; }
@@ -73,7 +74,8 @@
       "url": "https://www.taxel.biz/apple-touch-icon.png"
     }
   },
-  "datePublished": "2026-11-02"
+  "datePublished": "2026-11-02",
+  "dateModified": "2026-11-02"
 }
 </script>
 <script type="application/ld+json">
@@ -84,6 +86,46 @@
     { "@type": "ListItem", "position": 1, "name": "ホーム", "item": "https://www.taxel.biz/" },
     { "@type": "ListItem", "position": 2, "name": "経営の数字", "item": "https://www.taxel.biz/keiei/" },
     { "@type": "ListItem", "position": 3, "name": "損益分岐点の計算", "item": "https://www.taxel.biz/keiei/sonekibunkiten-keisan/" }
+  ]
+}
+</script>
+<script type="application/ld+json" data-p1>
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "損益分岐点売上高はどう計算しますか？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "固定費÷限界利益率で計算します。記事の仮定値では、固定費4,320万円÷40%＝1億800万円です。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "黒字なのにお金が増えないのはなぜですか？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "借入金の元金返済は費用に出ないのにお金が出ていくからです。（固定費－減価償却費＋元金返済）÷限界利益率で「お金の分岐点」を出すと分かります。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "売上原価は、すべて変動費にしていいですか？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "いいえ。製造業や建設業では売上原価に工場や現場の人件費（労務費）が入っていて、これは固定費です。製造原価報告書から抜き出して固定費に移しましょう。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "固定費か変動費か迷う科目は、どちらに入れますか？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "迷ったら固定費に入れます。分岐点が高めに出るので、判断が安全側になります。"
+      }
+    }
   ]
 }
 </script>
@@ -114,7 +156,7 @@
     <span class="text-[11.5px] font-semibold text-indigo-600 bg-indigo-50 px-2.5 py-1 rounded-full">決算書の基本</span>
   </div>
   <h1 class="text-[26px] sm:text-[32px] font-extrabold tracking-tight leading-tight mb-4">損益分岐点の計算｜決算書から固定費と変動費を分け、返済まで含めた「お金の分岐点」も出す</h1>
-  <p class="text-[12.5px] text-slate-400 mb-10">2026.11.02・平澤 建</p>
+  <p class="text-[12.5px] text-slate-400 mb-10">公開 <time datetime="2026-11-02">2026.11.02</time>・平澤 建</p>
 
   <div class="article text-[14.5px] text-slate-600 leading-[1.9]">
 
@@ -122,7 +164,9 @@
 
     <p>この記事では、決算書の科目を固定費と変動費に分ける手順と、借入金の返済まで含めた「お金の分岐点」の出し方を、仮定値の計算例で説明します。最後に、分岐点を下げる打ち手を金額で比べるところまで進めましょう。</p>
 
-    <h2>結論：分岐点は2本出す。「利益の分岐点」と「お金の分岐点」</h2>
+    <nav class="toc" data-p1 aria-label="目次"><div class="h">この記事の内容</div><ol><li><a href="#s1">結論：分岐点は2本出す。「利益の分岐点」と「お金の分岐点」</a></li><li><a href="#s2">計算の前に：決算書の科目を「固定費」と「変動費」に分ける</a></li><li><a href="#s3">計算例：分岐点比率90%の会社。返済を入れると97.5%（数字はすべて仮定値）</a></li><li><a href="#s4">目標の利益から、必要な売上を逆算する</a></li><li><a href="#s5">分岐点を下げる3つの打ち手を、金額で比べる</a></li><li><a href="#s6">月次で回すときの注意</a></li><li><a href="#s7">よくある質問</a></li><li><a href="#s8">まとめ：今日やること3つ</a></li></ol></nav>
+
+    <h2 id="s1" data-p1id>結論：分岐点は2本出す。「利益の分岐点」と「お金の分岐点」</h2>
 
     <div class="note">
       <p style="margin-bottom:0.4em;"><strong>この記事で出す2つの数字</strong></p>
@@ -132,7 +176,7 @@
 
     <p>①は、会計上の利益がゼロになる売上です。②は、借入金の返済まで済ませたうえで、手元のお金が減らない売上です。減価償却費は費用ですがお金は出ていかないので引き、元金返済は費用ではないのにお金が出ていくので足します（法人税などの税金は、ここでは考えません）。借入金がある会社は、①を超えていても②を下回ると、手元のお金が少しずつ減っていきます。</p>
 
-    <h2>計算の前に：決算書の科目を「固定費」と「変動費」に分ける</h2>
+    <h2 id="s2" data-p1id>計算の前に：決算書の科目を「固定費」と「変動費」に分ける</h2>
 
     <p>変動費は売上に比例して増える費用、固定費は売上がゼロでもかかる費用です。会計の世界では、勘定科目ごとにどちらかへ振り分ける方法を「勘定科目法」と呼びます。中小企業なら、まずこの方法で十分です。</p>
 
@@ -149,7 +193,7 @@
 
     <p>人件費をまとめる点は、私たちがTaxelの開発でヒアリングした税理士の先生から、2026年5月にいただいた指摘がもとになっています（1名の証言です）。社長に数字を説明するときは、役員報酬・給与・賞与・社会保険料を「人件費」の1行にまとめて見せたほうが伝わる、という趣旨でした。固定費の中身を見るときも、人件費・家賃・減価償却・その他の4行程度に丸めると、どこを動かせるかが見えやすくなります。</p>
 
-    <h2>計算例：分岐点比率90%の会社。返済を入れると97.5%（数字はすべて仮定値）</h2>
+    <h2 id="s3" data-p1id>計算例：分岐点比率90%の会社。返済を入れると97.5%（数字はすべて仮定値）</h2>
 
     <p>年商1億2,000万円（月1,000万円）の会社で計算してみます。</p>
 
@@ -177,7 +221,7 @@
 
     <p>ある先生からは2026年9月に、融資や補助金の場面では「今のまま続ける」計画では通らない、という趣旨の話も聞いています（1名の証言です）。金融機関に計画を見せるときも、返済を含めた分岐点を超える売上の見込みを、根拠つきで示すことが出発点になります。</p>
 
-    <h2>目標の利益から、必要な売上を逆算する</h2>
+    <h2 id="s4" data-p1id>目標の利益から、必要な売上を逆算する</h2>
 
     <p>同じ式で、目標の利益を出すための売上も出せます。</p>
 
@@ -187,7 +231,7 @@
 
     <p>計算例の会社が利益1,000万円を目標にすると、（4,320万円＋1,000万円）÷40%＝<strong>1億3,300万円</strong>。今より1,300万円（約11%）の増収が必要です。月にすると約108万円の上乗せです。この数字を見て「売上で1,300万円は難しい」と感じたら、次の章の打ち手に移りましょう。</p>
 
-    <h2>分岐点を下げる3つの打ち手を、金額で比べる</h2>
+    <h2 id="s5" data-p1id>分岐点を下げる3つの打ち手を、金額で比べる</h2>
 
     <p>分岐点を動かす方法は3つしかありません。売上を増やす、変動費率を下げる、固定費を下げる。どれが効くかは、金額に直して比べると判断できます。</p>
 
@@ -204,7 +248,7 @@
 
     <p>打ち手を決めたら、「誰が・いつまでに・何をするか」まで1行で書きましょう。変動費率なら「仕入額の大きい3社について、今月中に見積もりを取り直す」、固定費なら「毎月の支払いのうち、使っていない契約を今週洗い出す」といった具合です。</p>
 
-    <h2>月次で回すときの注意</h2>
+    <h2 id="s6" data-p1id>月次で回すときの注意</h2>
 
     <ul>
       <li><strong>単月で判断しない。</strong>賞与月や仕入れの多い月は数字がぶれます。直近12か月の合計で計算しましょう。</li>
@@ -212,7 +256,10 @@
       <li><strong>返済が変わったらお金の分岐点を出し直す。</strong>新しい借入れや、借り換えで元金返済額が変わったときです。</li>
     </ul>
 
-    <h2>まとめ：今日やること3つ</h2>
+    <h2 id="s7" data-p1id>よくある質問</h2>
+<dl class="faq" data-p1><dt>損益分岐点売上高はどう計算しますか？</dt><dd>固定費÷限界利益率で計算します。記事の仮定値では、固定費4,320万円÷40%＝1億800万円です。</dd><dt>黒字なのにお金が増えないのはなぜですか？</dt><dd>借入金の元金返済は費用に出ないのにお金が出ていくからです。（固定費－減価償却費＋元金返済）÷限界利益率で「お金の分岐点」を出すと分かります。</dd><dt>売上原価は、すべて変動費にしていいですか？</dt><dd>いいえ。製造業や建設業では売上原価に工場や現場の人件費（労務費）が入っていて、これは固定費です。製造原価報告書から抜き出して固定費に移しましょう。</dd><dt>固定費か変動費か迷う科目は、どちらに入れますか？</dt><dd>迷ったら固定費に入れます。分岐点が高めに出るので、判断が安全側になります。</dd></dl>
+
+    <h2 id="s8" data-p1id>まとめ：今日やること3つ</h2>
 
     <ol>
       <li><strong>直近の決算書で、費用を変動費と固定費に分ける。</strong>売上原価の中の労務費は固定費へ。迷った科目は固定費に入れましょう。</li>
@@ -220,11 +267,10 @@
       <li><strong>分岐点を下げる打ち手を3つ並べ、金額の大きい順に1つ選ぶ。</strong>選んだ打ち手には、担当と期限を付けましょう。</li>
     </ol>
 
-    <p>関連記事：<a href="/keiei/shikinguri-kaizen/">資金繰りを改善する順番</a>／<a href="/keiei/untenshikin-keisan/">運転資金の計算式</a>／<a href="/keiei/shikinguri-hyo-tsukurikata/">資金繰り表の作り方</a>／<a href="/keiei/kessansho-yomikata/">決算書の読み方</a>／<a href="/keiei/taishaku-taishohyo-mikata/">貸借対照表の見方</a></p>
-
   </div>
 
-  <div class="mt-12 bg-slate-50 border border-slate-200 rounded-2xl p-6">
+  <div class="rel" data-p1 data-picks="keiei/shikinguri-kaizen keiei/untenshikin-keisan keiei/shikinguri-hyo-tsukurikata keiei/kessansho-yomikata keiei/taishaku-taishohyo-mikata"><div class="h">あわせて読みたい</div><a href="/keiei/shikinguri-kaizen/"><svg viewBox="0 0 264 150" aria-hidden="true"><rect width="264" height="150" fill="#0E1A33"/><text x="16" y="30" font-size="13" fill="#94a3b8" font-weight="700">資金繰り</text><text x="16" y="100" font-size="52" fill="#4AACF7" font-weight="800">2種類</text><text x="16" y="130" font-size="15" fill="#fff" font-weight="700">資金繰りの順番</text></svg><div><div class="c">資金繰り</div><div class="t">資金繰りを改善する順番｜「一度きり」と「毎月効く」で打ち手を分ける</div></div></a><a href="/keiei/untenshikin-keisan/"><svg viewBox="0 0 264 150" aria-hidden="true"><rect width="264" height="150" fill="#0E1A33"/><text x="16" y="30" font-size="13" fill="#94a3b8" font-weight="700">資金繰り</text><text x="16" y="100" font-size="52" fill="#4AACF7" font-weight="800">4つ</text><text x="16" y="130" font-size="15" fill="#fff" font-weight="700">運転資金の計算式</text></svg><div><div class="c">資金繰り</div><div class="t">運転資金の計算式｜「売掛金＋在庫−買掛金」と、足りなくなる前の4つのサイン</div></div></a><a href="/keiei/shikinguri-hyo-tsukurikata/"><svg viewBox="0 0 264 150" aria-hidden="true"><rect width="264" height="150" fill="#0E1A33"/><text x="16" y="30" font-size="13" fill="#94a3b8" font-weight="700">資金繰り</text><text x="16" y="100" font-size="52" fill="#4AACF7" font-weight="800">7行</text><text x="16" y="130" font-size="15" fill="#fff" font-weight="700">3ヶ月先を読む</text></svg><div><div class="c">資金繰り</div><div class="t">資金繰り表の作り方｜3ヶ月先を読む最小構成は「7行」でいい</div></div></a><a href="/keiei/kessansho-yomikata/"><svg viewBox="0 0 264 150" aria-hidden="true"><rect width="264" height="150" fill="#0E1A33"/><text x="16" y="30" font-size="13" fill="#94a3b8" font-weight="700">決算書の基本</text><text x="16" y="100" font-size="52" fill="#4AACF7" font-weight="800">3つ</text><text x="16" y="130" font-size="15" fill="#fff" font-weight="700">最初に見る数字</text></svg><div><div class="c">決算書の基本</div><div class="t">決算書の読み方｜社長が最初に見る3つの数字（現預金・営業利益・借入金）</div></div></a><a href="/keiei/taishaku-taishohyo-mikata/"><svg viewBox="0 0 264 150" aria-hidden="true"><rect width="264" height="150" fill="#0E1A33"/><text x="16" y="30" font-size="13" fill="#94a3b8" font-weight="700">決算書の基本</text><text x="16" y="100" font-size="52" fill="#4AACF7" font-weight="800">差額</text><text x="16" y="130" font-size="15" fill="#fff" font-weight="700">お金の行き先</text></svg><div><div class="c">決算書の基本</div><div class="t">貸借対照表の見方｜前期と並べて差額を取ると「お金の行き先」が分かる</div></div></a></div><!--/p1rel-->
+  <div class="mt-12 border-t border-slate-200 pt-6">
     <p class="text-[11.5px] font-semibold text-slate-400 mb-2.5">執筆</p>
     <p class="text-[14px] font-bold mb-1.5">平澤 建（ひらさわ たける）</p>
     <p class="text-[12.5px] text-slate-600 leading-relaxed mb-3">

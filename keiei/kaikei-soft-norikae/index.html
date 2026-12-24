@@ -14,6 +14,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>会計ソフトの乗り換え｜引き継げないデータと、決める前の3つの確認 ― taXel</title>
 <link rel="stylesheet" href="/assets/css/tw-site.css">
+<link rel="stylesheet" href="/assets/css/article.css">
 <style>
   html { scroll-behavior: smooth; }
   body { font-feature-settings: "palt"; }
@@ -72,7 +73,8 @@
       "url": "https://www.taxel.biz/apple-touch-icon.png"
     }
   },
-  "datePublished": "2026-09-09"
+  "datePublished": "2026-09-09",
+  "dateModified": "2026-09-09"
 }
 </script>
 <script type="application/ld+json">
@@ -83,6 +85,46 @@
     { "@type": "ListItem", "position": 1, "name": "ホーム", "item": "https://www.taxel.biz/" },
     { "@type": "ListItem", "position": 2, "name": "経営の数字", "item": "https://www.taxel.biz/keiei/" },
     { "@type": "ListItem", "position": 3, "name": "会計ソフトの乗り換え｜引き継げないデータと、決める前の3つの確認", "item": "https://www.taxel.biz/keiei/kaikei-soft-norikae/" }
+  ]
+}
+</script>
+<script type="application/ld+json" data-p1>
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "会計ソフトを乗り換えるのはいつがいいですか？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "事業年度の初日（期首）が原則です。期の途中で切ると1つの事業年度のデータが2つのシステムに割れ、決算のときに作業が増えます。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "会計ソフトを乗り換えると、引き継げないデータは何ですか？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "銀行・カードの自動連携と、仕訳の自動学習は移行できません。独自の補助科目や部門は作り直しになりやすく、固定資産台帳や消費税の課税区分は移行後の確認が要ります。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "旧ソフトを解約する前にやっておくことは？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "過去3期分の月次推移表（PLとBS）をCSVとPDFの両方で書き出しておくことです。解約後も帳簿の保存義務は残るので、保存するデータの形式と保管場所も決めておきます。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "乗り換える前に、顧問税理士に何を聞けばいいですか？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "そのソフトに対応しているか（顧問料は変わるか）、記帳の分担はどう変わるか、切り替えは期首でいいか、の3点です。"
+      }
+    }
   ]
 }
 </script>
@@ -112,7 +154,7 @@
     <span class="text-[11.5px] font-semibold text-indigo-600 bg-indigo-50 px-2.5 py-1 rounded-full">会計ソフト</span>
   </div>
   <h1 class="reveal text-[26px] sm:text-[32px] font-extrabold tracking-tight leading-tight mb-4">会計ソフトの乗り換え｜引き継げないデータと、決める前の3つの確認</h1>
-  <p class="reveal text-[12.5px] text-slate-400 mb-10">2026.09.09・平澤 建</p>
+  <p class="reveal text-[12.5px] text-slate-400 mb-10">公開 <time datetime="2026-09-09">2026.09.09</time>・平澤 建</p>
 
   <p class="text-[12px] text-slate-500 -mt-6 mb-8">※この記事にはプロモーション（広告）を含みます。</p>
   <div class="article text-[14.5px] text-slate-600 leading-[1.9]">
@@ -121,7 +163,9 @@
 
     <p>移行そのものは、多くのソフトがCSVのインポート機能を用意しているので、思ったより進みます。問題になるのはその後です。この記事では、乗り換えた後に「こんなはずでは」となりやすい部分を先回りして潰します。</p>
 
-    <h2>確認1：いつ切り替えるか（原則は期首）</h2>
+    <nav class="toc" data-p1 aria-label="目次"><div class="h">この記事の内容</div><ol><li><a href="#s1">確認1：いつ切り替えるか（原則は期首）</a></li><li><a href="#s2">確認2：何が引き継げないか</a></li><li><a href="#s3">確認3：顧問税理士は、そのソフトに対応しているか</a></li><li><a href="#s4">乗り換えの手順（期首切り替えの場合）</a></li><li><a href="#s5">どのソフトに乗り換えるか</a></li><li><a href="#s6">乗り換えで得られるものを、金額にしておく</a></li><li><a href="#s7">よくある質問</a></li></ol></nav>
+
+    <h2 id="s1" data-p1id>確認1：いつ切り替えるか（原則は期首）</h2>
 
     <p><strong>切り替えのタイミングは、事業年度の初日が原則です。</strong>3月決算なら4月1日、12月決算なら1月1日。理由は単純で、期の途中で切ると、<strong>1つの事業年度のデータが2つのシステムに割れる</strong>からです。</p>
 
@@ -137,7 +181,7 @@
 
     <p>例外として、期中でも切ったほうがいいケースがあります。<strong>いま使っているソフトが法改正への対応を止めた場合</strong>です。インボイス制度や電子帳簿保存法の要件に対応しないまま使い続けるほうがリスクが大きいので、この場合は期中でも動きます。</p>
 
-    <h2>確認2：何が引き継げないか</h2>
+    <h2 id="s2" data-p1id>確認2：何が引き継げないか</h2>
 
     <p>ここが一番の落とし穴です。<strong>「データ移行できます」は、たいてい「仕訳データは移行できます」という意味</strong>です。実際には移らないもの、移るけれど作り直しになるものが複数あります。</p>
 
@@ -163,7 +207,7 @@
 
     <p>対策は難しくありません。<strong>旧ソフトを解約する前に、過去3期分の月次推移表（PLとBS）をCSVとPDFの両方で書き出しておく</strong>こと。これだけで、比較の材料は手元に残ります。解約してから気づくと、再契約するか、紙の決算書から手で入力するしかなくなります。</p>
 
-    <h2>確認3：顧問税理士は、そのソフトに対応しているか</h2>
+    <h2 id="s3" data-p1id>確認3：顧問税理士は、そのソフトに対応しているか</h2>
 
     <p>これを事前に聞かずに乗り換えて、揉めるケースがあります。</p>
 
@@ -181,7 +225,7 @@
 
     <p>この3つを先に聞いておくと、乗り換えの費用は「ソフト代の差額」ではなく「ソフト代 ± 顧問料の変動 ＋ 移行作業の時間」で正しく比較できるようになります。記帳を外に出す場合の相場は<a class="text-indigo-600 hover:underline" href="/keiei/kicho-daiko-ryokin/">記帳代行の料金</a>にまとめました。</p>
 
-    <h2>乗り換えの手順（期首切り替えの場合）</h2>
+    <h2 id="s4" data-p1id>乗り換えの手順（期首切り替えの場合）</h2>
 
     <ol>
       <li><strong>切替の2ヶ月前：</strong>顧問税理士に相談し、上の3点を確認する。新ソフトの無料期間で、自社の主要な取引パターンを10件ほど実際に入力してみる</li>
@@ -195,7 +239,7 @@
       <strong>※ 解約後も帳簿の保存義務は残ります。</strong>電子帳簿保存法の要件で電子データとして保存してきた帳簿・書類は、ソフトを解約した後も、法定の期間その要件を満たす形で保存し続ける必要があります。旧ソフトを解約する前に、保存しているデータの形式と保管場所を決めてください。対応の詳細は<a class="text-indigo-600 hover:underline" href="/column/denshi-chobo/">電子帳簿保存法の記事</a>と顧問税理士に確認を。
     </div>
 
-    <h2>どのソフトに乗り換えるか</h2>
+    <h2 id="s5" data-p1id>どのソフトに乗り換えるか</h2>
 
     <p>ここは会社の事情で答えが変わるので、選ぶ軸だけ置きます。<strong>「機能が多いソフト」ではなく「自社の入力量が一番減るソフト」を選んでください。</strong></p>
 
@@ -213,7 +257,7 @@
       <p class="mb-0">公式ページ：<a href="https://px.a8.net/svt/ejp?a8mat=4BGBN2+EUNA0I+35XE+6IP2Q" rel="sponsored nofollow">法人向けクラウド会計ソフト「弥生会計 Next」はこちら</a><img border="0" width="1" height="1" src="https://www10.a8.net/0.gif?a8mat=4BGBN2+EUNA0I+35XE+6IP2Q" alt=""></p>
     </div>
 
-    <h2>乗り換えで得られるものを、金額にしておく</h2>
+    <h2 id="s6" data-p1id>乗り換えで得られるものを、金額にしておく</h2>
 
     <p>最後に判断の材料です。乗り換えは、それ自体が数日〜数週間の作業を生みます。だから<strong>「何がいくら良くなるのか」を先に数字にしておく</strong>と、途中で迷わなくなります。</p>
 
@@ -231,9 +275,13 @@
 
     <p>そして乗り換えの本当の目的は、入力が楽になることではなく、<strong>出てくる数字で経営判断ができるようになること</strong>です。月次が締まるのが翌月末なら、どのソフトに変えても判断は遅れたままです。切り替えのタイミングで、締めを何日早めるかもセットで決めましょう。</p>
 
+    <h2 id="s7" data-p1id>よくある質問</h2>
+<dl class="faq" data-p1><dt>会計ソフトを乗り換えるのはいつがいいですか？</dt><dd>事業年度の初日（期首）が原則です。期の途中で切ると1つの事業年度のデータが2つのシステムに割れ、決算のときに作業が増えます。</dd><dt>会計ソフトを乗り換えると、引き継げないデータは何ですか？</dt><dd>銀行・カードの自動連携と、仕訳の自動学習は移行できません。独自の補助科目や部門は作り直しになりやすく、固定資産台帳や消費税の課税区分は移行後の確認が要ります。</dd><dt>旧ソフトを解約する前にやっておくことは？</dt><dd>過去3期分の月次推移表（PLとBS）をCSVとPDFの両方で書き出しておくことです。解約後も帳簿の保存義務は残るので、保存するデータの形式と保管場所も決めておきます。</dd><dt>乗り換える前に、顧問税理士に何を聞けばいいですか？</dt><dd>そのソフトに対応しているか（顧問料は変わるか）、記帳の分担はどう変わるか、切り替えは期首でいいか、の3点です。</dd></dl>
+
   </div>
 
-  <div class="reveal mt-12 bg-slate-50 border border-slate-200 rounded-2xl p-6">
+  <div class="rel" data-p1 data-picks=""><div class="h">あわせて読みたい</div><a href="/keiei/yayoi-kaikei-online/"><svg viewBox="0 0 264 150" aria-hidden="true"><rect width="264" height="150" fill="#0E1A33"/><text x="16" y="30" font-size="13" fill="#94a3b8" font-weight="700">会計ソフト</text><text x="16" y="100" font-size="52" fill="#4AACF7" font-weight="800">5つ</text><text x="16" y="130" font-size="15" fill="#fff" font-weight="700">切り替える前に</text></svg><div><div class="c">会計ソフト</div><div class="t">弥生会計 オンラインは今も使える？｜新規受付終了後の扱いと、弥生会計 Next へ切り替える前に確かめる5つのこと（2026年11月時点）</div></div></a><a href="/keiei/hojin-kessan-jibun-soft/"><svg viewBox="0 0 264 150" aria-hidden="true"><rect width="264" height="150" fill="#0E1A33"/><text x="16" y="30" font-size="13" fill="#94a3b8" font-weight="700">会計ソフト</text><text x="16" y="100" font-size="52" fill="#4AACF7" font-weight="800">5選</text><text x="16" y="130" font-size="15" fill="#fff" font-weight="700">決算ソフトの年額</text></svg><div><div class="c">会計ソフト</div><div class="t">法人決算を自分でするソフトおすすめランキング5選｜会計＋申告ソフトの年額・作れる書類・連携で比較（2026年11月時点）</div></div></a><a href="/keiei/kaikei-soft-muryo/"><svg viewBox="0 0 264 150" aria-hidden="true"><rect width="264" height="150" fill="#0E1A33"/><text x="16" y="30" font-size="13" fill="#94a3b8" font-weight="700">会計ソフト</text><text x="16" y="100" font-size="52" fill="#4AACF7" font-weight="800">3種類</text><text x="16" y="130" font-size="15" fill="#fff" font-weight="700">無料の違い</text></svg><div><div class="c">会計ソフト</div><div class="t">無料で使える会計ソフト｜「ずっと無料」「1年無料」「無料体験」の違いと、無料で困る4つの場面（2026年11月時点）</div></div></a></div><!--/p1rel-->
+  <div class="reveal mt-12 border-t border-slate-200 pt-6">
     <p class="text-[11.5px] font-semibold text-slate-400 mb-2.5">執筆</p>
     <p class="text-[14px] font-bold mb-1.5">平澤 建（ひらさわ たける）</p>
     <p class="text-[12.5px] text-slate-600 leading-relaxed mb-3">

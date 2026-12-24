@@ -14,6 +14,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>決算書の読み方｜社長が最初に見る3つの数字（現預金・営業利益・借入金） ― Taxel ブログ</title>
 <link rel="stylesheet" href="/assets/css/tw-legacy.css">
+<link rel="stylesheet" href="/assets/css/article.css">
 <style>
   html { scroll-behavior: smooth; }
   body { font-feature-settings: "palt"; }
@@ -49,10 +50,51 @@
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"Article","headline":"決算書の読み方｜社長が最初に見る3つの数字（現預金・営業利益・借入金）","description":"決算書の読み方を、社長が最初に見る3つの数字（現預金・営業利益・借入金）に絞って、計算例つきで解説。","image":"https://www.taxel.biz/ogp.png","inLanguage":"ja","mainEntityOfPage":{"@type":"WebPage","@id":"https://www.taxel.biz/keiei/kessansho-yomikata/"},"author":{"@type":"Person","name":"平澤 建","jobTitle":"Taxel 代表"},"publisher":{"@type":"Organization","name":"Taxel","logo":{"@type":"ImageObject","url":"https://www.taxel.biz/apple-touch-icon.png"}},"datePublished":"2026-11-02"}
+{"@context":"https://schema.org","@type":"Article","headline":"決算書の読み方｜社長が最初に見る3つの数字（現預金・営業利益・借入金）","description":"決算書の読み方を、社長が最初に見る3つの数字（現預金・営業利益・借入金）に絞って、計算例つきで解説。","image":"https://www.taxel.biz/ogp.png","inLanguage":"ja","mainEntityOfPage":{"@type":"WebPage","@id":"https://www.taxel.biz/keiei/kessansho-yomikata/"},"author":{"@type":"Person","name":"平澤 建","jobTitle":"Taxel 代表"},"publisher":{"@type":"Organization","name":"Taxel","logo":{"@type":"ImageObject","url":"https://www.taxel.biz/apple-touch-icon.png"}},"datePublished":"2026-11-02",
+  "dateModified": "2026-11-02"}
 </script>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"ホーム","item":"https://www.taxel.biz/"},{"@type":"ListItem","position":2,"name":"経営の教室","item":"https://www.taxel.biz/keiei/"},{"@type":"ListItem","position":3,"name":"決算書の読み方","item":"https://www.taxel.biz/keiei/kessansho-yomikata/"}]}
+</script>
+<script type="application/ld+json" data-p1>
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "決算書は、まずどこを見ればいいですか？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "現預金・営業利益・借入金の3つです。この3つで「いま安全か」「本業は稼げているか」「借金に頼っていないか」が分かります。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "現預金や借入金は、何と比べればいいですか？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "月商（売上高÷12）で割って「月商の何ヶ月分か」にし、前期と比べます。金額そのものは会社の規模で意味が変わるためです。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "決算書の「△」は何の意味ですか？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "マイナスの印です。「営業利益 △1,200,000」なら、本業で120万円の赤字という意味です。「▲」と書く会社もあり、どちらも同じ意味です。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "売上は伸びたのに営業利益が減ったときは、どこを見ますか？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "粗利と販管費のどちらが動いたかを見ます。原因が販管費なら、内訳（人件費、広告費、地代など）の1ページだけを開きましょう。"
+      }
+    }
+  ]
+}
 </script>
 </head>
 <body class="bg-paper text-ink antialiased">
@@ -81,7 +123,7 @@
     <span class="text-[11.5px] font-semibold text-indigo-600 bg-indigo-50 px-2.5 py-1 rounded-full">決算書の基本</span>
   </div>
   <h1 class="text-[26px] sm:text-[32px] font-extrabold tracking-tight leading-tight mb-4">決算書の読み方｜社長が最初に見る3つの数字（現預金・営業利益・借入金）</h1>
-  <p class="text-[12.5px] text-slate-400 mb-10">2026.11.02・平澤 建</p>
+  <p class="text-[12.5px] text-slate-400 mb-10">公開 <time datetime="2026-11-02">2026.11.02</time>・平澤 建</p>
 
   <div class="article text-[14.5px] text-slate-600 leading-[1.9]">
 
@@ -89,7 +131,9 @@
 
     <p>この記事では、三表を全部読み込むのをやめて、社長が最初に見る数字を3つに絞ります。仮定値の計算例を使って、「数字を見つけて、前期と比べて、原因を1つ探す」ところまで進めましょう。</p>
 
-    <h2>結論：最初に見るのは「現預金・営業利益・借入金」の3つ。すべて月商と前期で比べる</h2>
+    <nav class="toc" data-p1 aria-label="目次"><div class="h">この記事の内容</div><ol><li><a href="#s1">結論：最初に見るのは「現預金・営業利益・借入金」の3つ。すべて月商と前期で比べる</a></li><li><a href="#s2">決算書のどこに何が書いてあるか（最小限）</a></li><li><a href="#s3">計算例：月商800万円の会社で3つの数字を出す（数字はすべて仮定値）</a></li><li><a href="#s4">3つの数字を前期と並べて見る手順</a></li><li><a href="#s5">税理士の先生が、社長への説明で丸めている理由</a></li><li><a href="#s6">決算書の数字は、会計ソフトからPDFで出して使う</a></li><li><a href="#s7">よくある質問</a></li><li><a href="#s8">まとめ：今日やること3つ</a></li></ol></nav>
+
+    <h2 id="s1" data-p1id>結論：最初に見るのは「現預金・営業利益・借入金」の3つ。すべて月商と前期で比べる</h2>
 
     <div class="note">
       <strong>社長が最初に見る3つの数字</strong><br>
@@ -100,7 +144,7 @@
 
     <p>理由は、この3つで「いま安全か」「本業は稼げているか」「借金に頼っていないか」が分かるからです。ほかの数字は、この3つのどれかが気になったときに、原因を探すために開けば足ります。<strong>月商で割る</strong>のがポイントです。金額そのものは会社の規模で意味が変わりますが、「月商の何ヶ月分」にすると、前期の自社と比べられます。</p>
 
-    <h2>決算書のどこに何が書いてあるか（最小限）</h2>
+    <h2 id="s2" data-p1id>決算書のどこに何が書いてあるか（最小限）</h2>
 
     <div class="tablewrap">
     <table>
@@ -113,7 +157,7 @@
 
     <p>決算書に出てくる<strong>「△」はマイナス</strong>の印です。「営業利益 △1,200,000」なら、本業で120万円の赤字という意味です。「▲」と書く会社もあり、どちらも同じ意味です。</p>
 
-    <h2>計算例：月商800万円の会社で3つの数字を出す（数字はすべて仮定値）</h2>
+    <h2 id="s3" data-p1id>計算例：月商800万円の会社で3つの数字を出す（数字はすべて仮定値）</h2>
 
     <p>実在の会社ではなく、説明のために置いた仮定値です。今期の売上9,600万円（月商800万円）、前期は9,000万円とします。</p>
 
@@ -142,7 +186,7 @@
 
     <p>この会社は、手元に月商3ヶ月分のお金があります。一方で借入金は4.5ヶ月分。営業利益は半減しています。ここから読み取れる「次の一手」は、<strong>来期の販管費の増え方を止められるか</strong>です。営業利益が192万円のままだと、借入の返済に回せる余力が小さいためです。返済額が年に何万円なのかを借入明細で確認し、営業利益（と減価償却費）で賄えるかを、次に見ましょう。</p>
 
-    <h2>3つの数字を前期と並べて見る手順</h2>
+    <h2 id="s4" data-p1id>3つの数字を前期と並べて見る手順</h2>
 
     <ol>
       <li><strong>直近2期分の決算書を用意する。</strong>1期分だけでは、良いか悪いかは判断できません。</li>
@@ -154,19 +198,22 @@
 
     <p>「月商の何ヶ月分が安全か」という目安は、業種や取引条件で変わります。たとえば、売上の入金が遅い業種は、手元のお金を厚めに持つ必要があります。自社の入金・支払いの条件は<a href="/keiei/untenshikin-keisan/">運転資金の計算</a>で、先の資金の動きは<a href="/keiei/shikinguri-hyo-tsukurikata/">資金繰り表の作り方</a>で確認できます。まずは自社の前期との比較で、悪化した向きがないかを見るのが最初の一歩です。</p>
 
-    <h2>税理士の先生が、社長への説明で丸めている理由</h2>
+    <h2 id="s5" data-p1id>税理士の先生が、社長への説明で丸めている理由</h2>
 
     <p>私たちはTaxelの開発で、税理士の先生に試作品を見ていただいています。ある先生からは、2026年5月のチャットで「社長に説明するときは簡易化が必須で、数字の羅列より、科目をまとめてグラフにしたほうが興味を持ってもらえる」という趣旨の指摘をいただきました。実際にその先生は、役員報酬・給与・賞与・社会保険料を「人件費」の1行にまとめて、社長に説明しているとのことでした（1名の先生の証言で、すべての先生に当てはまるとは限りません）。</p>
 
     <p>社長が決算書を読めないのは、能力の問題ではなく、書式が会計の専門家に向けて作られているからです。人件費が何本にも分かれた表を上から読むより、まとめて前期と比べたほうが、変化に気づけます。ご自身で見るときも、この「まとめて前期比」を真似してください。たとえば販管費なら、人件費・広告費・地代家賃・その他、の4つに寄せて増減を出すだけで、先ほどの468万円の中身が見えてきます。</p>
 
-    <h2>決算書の数字は、会計ソフトからPDFで出して使う</h2>
+    <h2 id="s6" data-p1id>決算書の数字は、会計ソフトからPDFで出して使う</h2>
 
     <p>決算書を銀行や、補助金の申請先、経営分析のサービスに渡す機会は増えています。私たちが開発しているTaxelでも決算書を読み込みますが、その際に取得経路で精度が変わることが分かりました。同じ決算書でも、会計ソフトから直接出力したPDFと、紙をスキャンしたPDFで、読み取りの結果が違ったのです。2026年9月28日時点の測定（5社・17冊）では、ソフト出力のPDFは58項目すべて正確、スキャンは88項目中85項目で、毎回1〜3項目、違う箇所で読み違えがありました。サンプルが少ないため、統計的な保証はありません。傾向を示す参考値です。</p>
 
     <p>人が目で読む場合も同じことが言えます。スキャンした紙は、桁や「△」が潰れて読めなくなることがあります。<strong>決算書は紙ではなく、会計ソフトからPDFで出力した原本を保存</strong>しておきましょう。</p>
 
-    <h2>まとめ：今日やること3つ</h2>
+    <h2 id="s7" data-p1id>よくある質問</h2>
+<dl class="faq" data-p1><dt>決算書は、まずどこを見ればいいですか？</dt><dd>現預金・営業利益・借入金の3つです。この3つで「いま安全か」「本業は稼げているか」「借金に頼っていないか」が分かります。</dd><dt>現預金や借入金は、何と比べればいいですか？</dt><dd>月商（売上高÷12）で割って「月商の何ヶ月分か」にし、前期と比べます。金額そのものは会社の規模で意味が変わるためです。</dd><dt>決算書の「△」は何の意味ですか？</dt><dd>マイナスの印です。「営業利益 △1,200,000」なら、本業で120万円の赤字という意味です。「▲」と書く会社もあり、どちらも同じ意味です。</dd><dt>売上は伸びたのに営業利益が減ったときは、どこを見ますか？</dt><dd>粗利と販管費のどちらが動いたかを見ます。原因が販管費なら、内訳（人件費、広告費、地代など）の1ページだけを開きましょう。</dd></dl>
+
+    <h2 id="s8" data-p1id>まとめ：今日やること3つ</h2>
 
     <ol>
       <li><strong>直近2期の決算書から、営業利益・現金預金・借入金を拾う。</strong>月商（売上÷12）で割り、「月商の何ヶ月分」を出します。</li>
@@ -174,11 +221,10 @@
       <li><strong>決算書のPDFを、会計ソフトから出力して保存する。</strong>次の面談や融資の相談のときに、そのまま使えます。</li>
     </ol>
 
-    <p>関連記事：<a href="/keiei/untenshikin-keisan/">運転資金の計算式</a>／<a href="/keiei/shikinguri-kaizen/">資金繰りを改善する順番</a>／<a href="/column/shisanhyo-yomikata/">試算表の読み方</a></p>
-
   </div>
 
-  <div class="mt-12 bg-slate-50 border border-slate-200 rounded-2xl p-6">
+  <div class="rel" data-p1 data-picks="keiei/untenshikin-keisan keiei/shikinguri-kaizen column/shisanhyo-yomikata"><div class="h">あわせて読みたい</div><a href="/keiei/untenshikin-keisan/"><svg viewBox="0 0 264 150" aria-hidden="true"><rect width="264" height="150" fill="#0E1A33"/><text x="16" y="30" font-size="13" fill="#94a3b8" font-weight="700">資金繰り</text><text x="16" y="100" font-size="52" fill="#4AACF7" font-weight="800">4つ</text><text x="16" y="130" font-size="15" fill="#fff" font-weight="700">運転資金の計算式</text></svg><div><div class="c">資金繰り</div><div class="t">運転資金の計算式｜「売掛金＋在庫−買掛金」と、足りなくなる前の4つのサイン</div></div></a><a href="/keiei/shikinguri-kaizen/"><svg viewBox="0 0 264 150" aria-hidden="true"><rect width="264" height="150" fill="#0E1A33"/><text x="16" y="30" font-size="13" fill="#94a3b8" font-weight="700">資金繰り</text><text x="16" y="100" font-size="52" fill="#4AACF7" font-weight="800">2種類</text><text x="16" y="130" font-size="15" fill="#fff" font-weight="700">資金繰りの順番</text></svg><div><div class="c">資金繰り</div><div class="t">資金繰りを改善する順番｜「一度きり」と「毎月効く」で打ち手を分ける</div></div></a><a href="/column/shisanhyo-yomikata/"><svg viewBox="0 0 264 150" aria-hidden="true"><rect width="264" height="150" fill="#0E1A33"/><text x="16" y="30" font-size="13" fill="#94a3b8" font-weight="700">経営の基本</text><text x="16" y="100" font-size="52" fill="#4AACF7" font-weight="800">3つ</text><text x="16" y="130" font-size="15" fill="#fff" font-weight="700">経営者が見る数字</text></svg><div><div class="c">経営の基本</div><div class="t">試算表、実はちゃんと読めていますか？経営者が見るべき3つの数字</div></div></a></div><!--/p1rel-->
+  <div class="mt-12 border-t border-slate-200 pt-6">
     <p class="text-[11.5px] font-semibold text-slate-400 mb-2.5">執筆</p>
     <p class="text-[14px] font-bold mb-1.5">平澤 建（ひらさわ たける）</p>
     <p class="text-[12.5px] text-slate-600 leading-relaxed mb-3">

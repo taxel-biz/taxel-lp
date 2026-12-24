@@ -14,6 +14,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>電子帳簿保存法「電子取引データ保存」、2024年1月から何が変わったか ― taXel ブログ</title>
 <link rel="stylesheet" href="/assets/css/tw-site.css">
+<link rel="stylesheet" href="/assets/css/article.css">
 <style>
   html { scroll-behavior: smooth; }
   body { font-feature-settings: "palt"; }
@@ -87,7 +88,48 @@
       "url": "https://www.taxel.biz/apple-touch-icon.png"
     }
   },
-  "datePublished": "2026-08-19"
+  "datePublished": "2026-08-19",
+  "dateModified": "2026-08-19"
+}
+</script>
+<script type="application/ld+json" data-p1>
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "電子取引データの保存は、いつから義務になりましたか？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "2024年（令和6年）1月1日からです。法人・個人事業主を問わず、すべての事業者が対象です。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "メールで受け取った請求書は、紙に印刷して保存してもよいですか？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "2024年1月1日以後の電子取引は、印刷した書面での保存に代えられず、データのまま保存するのが原則です。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "電子取引データを保存するときの要件は何ですか？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "大きく2つで、改ざんを防ぐ「真実性の確保」と、取引年月日・取引金額・取引先で検索できる「可視性の確保」です。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "要件どおりの保存が間に合わない場合はどうなりますか？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "所轄税務署長が「相当の理由」を認め、税務調査等でデータのダウンロードと印刷した書面の提示に応じられれば、猶予措置の対象になり得るとされています。"
+      }
+    }
+  ]
 }
 </script>
 </head>
@@ -115,7 +157,7 @@
     <span class="text-[11.5px] font-semibold text-indigo-600 bg-indigo-50 px-2.5 py-1 rounded-full">制度・法改正</span>
   </div>
   <h1 class="reveal text-[26px] sm:text-[32px] font-extrabold tracking-tight leading-tight mb-4">電子帳簿保存法「電子取引データ保存」、2024年1月から何が変わったか</h1>
-  <p class="reveal text-[12.5px] text-slate-400 mb-10">2026.08.19・平澤 建</p>
+  <p class="reveal text-[12.5px] text-slate-400 mb-10">公開 <time datetime="2026-08-19">2026.08.19</time>・平澤 建</p>
 
   <div class="mb-10 bg-white border border-slate-200 rounded-2xl p-6 shadow-card text-center">
     <p class="text-[11.5px] font-semibold text-slate-400 mb-2.5">この記事の特典</p>
@@ -129,17 +171,19 @@
   <div class="reveal article text-[14.5px] text-slate-600 leading-[1.9]">
     <p>電子帳簿保存法のうち「電子取引データ保存」は、2024年（令和6年）1月1日から、法人・個人事業主を問わずすべての事業者に義務化されています。この記事では、何が原則になったのか、満たすべき要件、そして対応が間に合っていない場合の猶予措置について、公表されている情報をもとに整理します。</p>
 
-    <h2>何が変わったのか：電子で受け取った取引情報は、電子のまま保存が原則に</h2>
+    <nav class="toc" data-p1 aria-label="目次"><div class="h">この記事の内容</div><ol><li><a href="#s1">何が変わったのか：電子で受け取った取引情報は、電子のまま保存が原則に</a></li><li><a href="#s2">満たすべき2つの要件</a></li><li><a href="#s3">対応が間に合っていない場合の猶予措置</a></li><li><a href="#s4">よくある質問</a></li><li><a href="#s5">まとめ：まず「自社・顧問先がどこに当てはまるか」の確認から</a></li></ol></nav>
+
+    <h2 id="s1" data-p1id>何が変わったのか：電子で受け取った取引情報は、電子のまま保存が原則に</h2>
     <p>メールやクラウドサービス経由で受け取った請求書・領収書・見積書など、電子データでやり取りした取引情報（電子取引データ）は、2023年12月31日までは「紙に印刷して保存する」ことも認められていました。しかし2024年1月1日以後に行う電子取引については、電磁的記録を出力した書面での保存に代えることができなくなり、データのまま保存することが原則になりました。</p>
 
-    <h2>満たすべき2つの要件</h2>
+    <h2 id="s2" data-p1id>満たすべき2つの要件</h2>
     <p>電子取引データを保存する際は、大きく分けて次の2つの要件を満たす必要があるとされています。</p>
     <ul>
       <li><strong>真実性の確保</strong>：タイムスタンプの付与、または訂正・削除の履歴が残るシステムの利用、もしくは改ざん防止のための事務処理規程を整備して運用すること。</li>
       <li><strong>可視性の確保</strong>：保存したデータを、取引年月日・取引金額・取引先で検索できる状態にしておくこと（判定期間の売上高が一定以下の事業者等には、検索要件の緩和措置もあります）。</li>
     </ul>
 
-    <h2>対応が間に合っていない場合の猶予措置</h2>
+    <h2 id="s3" data-p1id>対応が間に合っていない場合の猶予措置</h2>
     <p>要件どおりの保存が間に合わない事業者向けに、猶予措置も設けられています。次の2つをどちらも満たしていれば、2024年1月以後も猶予措置の対象になり得るとされています。</p>
     <ul>
       <li>保存要件に従って保存できなかったことについて、所轄税務署長が「相当の理由」があると認める場合</li>
@@ -147,7 +191,10 @@
     </ul>
     <p>逆に言えば、「相当の理由」もなく、かつ税務調査時の求めにも応じられない状態で保存要件を満たしていない場合は、青色申告の承認取消の対象になり得るともされています。猶予措置はあくまで経過的な救済であり、恒久的に免除される制度ではない点には注意が必要です。</p>
 
-    <h2>まとめ：まず「自社・顧問先がどこに当てはまるか」の確認から</h2>
+    <h2 id="s4" data-p1id>よくある質問</h2>
+<dl class="faq" data-p1><dt>電子取引データの保存は、いつから義務になりましたか？</dt><dd>2024年（令和6年）1月1日からです。法人・個人事業主を問わず、すべての事業者が対象です。</dd><dt>メールで受け取った請求書は、紙に印刷して保存してもよいですか？</dt><dd>2024年1月1日以後の電子取引は、印刷した書面での保存に代えられず、データのまま保存するのが原則です。</dd><dt>電子取引データを保存するときの要件は何ですか？</dt><dd>大きく2つで、改ざんを防ぐ「真実性の確保」と、取引年月日・取引金額・取引先で検索できる「可視性の確保」です。</dd><dt>要件どおりの保存が間に合わない場合はどうなりますか？</dt><dd>所轄税務署長が「相当の理由」を認め、税務調査等でデータのダウンロードと印刷した書面の提示に応じられれば、猶予措置の対象になり得るとされています。</dd></dl>
+
+    <h2 id="s5" data-p1id>まとめ：まず「自社・顧問先がどこに当てはまるか」の確認から</h2>
     <p>電子帳簿保存法の対応は、全事業者が一律に同じ作業をすればよいわけではなく、扱っている電子取引の種類や量、既存の会計システムの仕様によって、必要な対応が変わります。まずは顧問先ごとに「電子取引データをどう受け取り、どう保存しているか」を棚卸しするところから始めるのが現実的です。</p>
 
     <p class="sources">
@@ -158,7 +205,8 @@
     </p>
   </div>
 
-  <div class="reveal mt-12 bg-slate-50 border border-slate-200 rounded-2xl p-6">
+  <div class="rel" data-p1 data-picks=""><div class="h">あわせて読みたい</div><a href="/column/invoice-keikasochi/"><svg viewBox="0 0 264 150" aria-hidden="true"><rect width="264" height="150" fill="#0E1A33"/><text x="16" y="30" font-size="13" fill="#94a3b8" font-weight="700">制度・法改正</text><text x="16" y="100" font-size="52" fill="#4AACF7" font-weight="800">70%</text><text x="16" y="130" font-size="15" fill="#fff" font-weight="700">2026年10月から</text></svg><div><div class="c">制度・法改正</div><div class="t">インボイスの経過措置「80%控除」、2026年10月から70%に。免税事業者との取引で押さえておきたいこと</div></div></a><a href="/column/shokyaku-shisan-kakuju/"><svg viewBox="0 0 264 150" aria-hidden="true"><rect width="264" height="150" fill="#0E1A33"/><text x="16" y="30" font-size="13" fill="#94a3b8" font-weight="700">制度・法改正</text><text x="16" y="100" font-size="40" fill="#4AACF7" font-weight="800">40万円</text><text x="16" y="130" font-size="15" fill="#fff" font-weight="700">少額特例の上限</text></svg><div><div class="c">制度・法改正</div><div class="t">少額減価償却資産の特例、30万円未満→40万円未満に拡充（2026年4月取得分から）</div></div></a><a href="/column/zeirishi-shoukai/"><svg viewBox="0 0 264 150" aria-hidden="true"><rect width="264" height="150" fill="#0E1A33"/><text x="16" y="30" font-size="13" fill="#94a3b8" font-weight="700">集客</text><text x="16" y="100" font-size="40" fill="#4AACF7" font-weight="800">71.9%</text><text x="16" y="130" font-size="15" fill="#fff" font-weight="700">紹介が続く準備</text></svg><div><div class="c">集客</div><div class="t">税理士の紹介を増やす方法｜「頼む」だけでなく「渡す」と「受け止める」。紹介が続く事務所の3つの準備</div></div></a></div><!--/p1rel-->
+  <div class="reveal mt-12 border-t border-slate-200 pt-6">
     <p class="text-[11.5px] font-semibold text-slate-400 mb-2.5">執筆</p>
     <p class="text-[14px] font-bold mb-1.5">平澤 建（ひらさわ たける）</p>
     <p class="text-[12.5px] text-slate-600 leading-relaxed mb-3">

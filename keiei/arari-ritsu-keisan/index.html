@@ -14,6 +14,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>粗利率の計算方法｜計算式・計算例・Excel式と、売価の逆算 ― Taxel</title>
 <link rel="stylesheet" href="/assets/css/tw-site.css">
+<link rel="stylesheet" href="/assets/css/article.css">
 <style>
   html { scroll-behavior: smooth; }
   body { font-feature-settings: "palt"; }
@@ -73,7 +74,8 @@
       "url": "https://www.taxel.biz/apple-touch-icon.png"
     }
   },
-  "datePublished": "2026-11-11"
+  "datePublished": "2026-11-11",
+  "dateModified": "2026-11-11"
 }
 </script>
 <script type="application/ld+json">
@@ -84,6 +86,46 @@
     { "@type": "ListItem", "position": 1, "name": "ホーム", "item": "https://www.taxel.biz/" },
     { "@type": "ListItem", "position": 2, "name": "経営の数字", "item": "https://www.taxel.biz/keiei/" },
     { "@type": "ListItem", "position": 3, "name": "粗利率の計算", "item": "https://www.taxel.biz/keiei/arari-ritsu-keisan/" }
+  ]
+}
+</script>
+<script type="application/ld+json" data-p1>
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "粗利率はどうやって計算しますか？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "（売上高－売上原価）÷売上高×100で計算します。売上高1億円、売上原価7,000万円なら、粗利は3,000万円、粗利率は30%です。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "粗利率40%にするには、売価をいくらにすればいいですか？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "売価＝原価÷（1－目標の粗利率）で出します。原価600円なら600÷（1－0.4）＝1,000円です。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "原価に4割乗せれば、粗利率は40%になりますか？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "いいえ。原価600円に40%上乗せした840円では、粗利率は約28.6%にしかなりません。上乗せ率は原価で割り、粗利率は売価で割るからです。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "粗利率が下がったときは、何を確かめればいいですか？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "売価が下がったか、原価が上がったか、売れる商品の組み合わせが変わったかの3つに分けます。商品別の売上と粗利を前期と並べると分かります。"
+      }
+    }
   ]
 }
 </script>
@@ -114,13 +156,15 @@
     <span class="text-[11.5px] font-semibold text-indigo-600 bg-indigo-50 px-2.5 py-1 rounded-full">決算書の基本</span>
   </div>
   <h1 class="text-[26px] sm:text-[32px] font-extrabold tracking-tight leading-tight mb-4">粗利率の計算方法｜計算式・計算例・Excel式と、売価の逆算</h1>
-  <p class="text-[12.5px] text-slate-400 mb-10">2026.11.11・平澤 建</p>
+  <p class="text-[12.5px] text-slate-400 mb-10">公開 <time datetime="2026-11-11">2026.11.11</time>・平澤 建</p>
 
   <div class="article text-[14.5px] text-slate-600 leading-[1.9]">
 
     <p>粗利率は、売上高から売上原価を引いた粗利を、売上高で割って計算します。<strong>粗利率（%）＝（売上高−売上原価）÷売上高×100</strong>です。</p>
 
-    <h2>粗利率の計算式と計算例</h2>
+    <nav class="toc" data-p1 aria-label="目次"><div class="h">この記事の内容</div><ol><li><a href="#s1">粗利率の計算式と計算例</a></li><li><a href="#s2">「粗利40%にしたい」ときの売価の出し方</a></li><li><a href="#s3">決算書で計算すると粗利率がずれる3つのところ</a></li><li><a href="#s4">粗利率が下がったら、理由を3つに分けて確かめる</a></li><li><a href="#s5">粗利率1ポイントは、売上何%分の効果があるか</a></li><li><a href="#s6">月次で粗利率を見るときの注意</a></li><li><a href="#s7">自社の粗利率を確かめる手順</a></li><li><a href="#s8">よくある質問</a></li></ol></nav>
+
+    <h2 id="s1" data-p1id>粗利率の計算式と計算例</h2>
 
     <div class="note">
       <p style="margin-bottom:0.4em;"><strong>粗利率の計算式</strong></p>
@@ -144,7 +188,7 @@
 
     <p>粗利率40%の商品と20%の商品があっても、会社全体の粗利率は30%とは限りません。<strong>粗利の合計÷売上の合計</strong>で計算します。売上の大きい商品の率に引っ張られるからです（後半の「商品の組み合わせ」の例で詳しく見ます）。</p>
 
-    <h2>「粗利40%にしたい」ときの売価の出し方</h2>
+    <h2 id="s2" data-p1id>「粗利40%にしたい」ときの売価の出し方</h2>
 
     <p>値付けで使うのは、粗利率から売価を逆算する式です。</p>
 
@@ -166,7 +210,7 @@
 
     <p>社内で「4割乗せ」と言ったとき、どちらの意味で使っているかを1度そろえておきましょう。見積書を作る担当者と社長で意味が違うと、受注が増えるほど粗利が足りなくなります。</p>
 
-    <h2>決算書で計算すると粗利率がずれる3つのところ</h2>
+    <h2 id="s3" data-p1id>決算書で計算すると粗利率がずれる3つのところ</h2>
 
     <p>式は単純でも、決算書の数字をそのまま割ると、商売の実態とずれることがあります。前期と比べて粗利率が大きく動いたときは、次の3つを確かめてください。</p>
 
@@ -184,7 +228,7 @@
 
     <p>取引先への値引きや販売奨励金が、売上から差し引かれているか、販売費として計上されているかで、粗利率は変わります。売上から引けば粗利率は低く出て、販売費にすれば高く出ます。どちらで処理するかは取引の中身や会社が使っている会計の基準で決まるので、顧問の税理士に確かめましょう。そのうえで、<strong>前期と処理が変わっていないか</strong>を見てください。処理が変わった年は、商売が同じでも粗利率だけが動きます。</p>
 
-    <h2>粗利率が下がったら、理由を3つに分けて確かめる</h2>
+    <h2 id="s4" data-p1id>粗利率が下がったら、理由を3つに分けて確かめる</h2>
 
     <p>粗利率が「2ポイント下がった」とき、理由は次の3つのどれか、または組み合わせです。商品別の売上と粗利を前期と並べると、どれなのかが分かります。</p>
 
@@ -208,13 +252,13 @@
 
     <p>理由を分けるには、商品別（または取引先別・部門別）に売上と粗利を2期並べる必要があります。会計ソフトに部門や品目の区分を入れていれば、そこから出せます。入れていなければ、売上の大きい上位5品目だけでも、販売管理の数字から並べてみましょう。</p>
 
-    <h2>粗利率1ポイントは、売上何%分の効果があるか</h2>
+    <h2 id="s5" data-p1id>粗利率1ポイントは、売上何%分の効果があるか</h2>
 
     <p>年商1億円、粗利率30%、営業利益300万円の会社（仮定値）で、粗利率が1ポイント上がって31%になると、粗利は100万円増えます。費用が同じなら営業利益は300万円から400万円へ、<strong>3割以上増えます</strong>。</p>
 
     <p>同じ100万円の粗利を売上で稼ぐには、100万÷30%＝約333万円、<strong>売上を約3.3%伸ばす</strong>必要があります。売上を約3.3%伸ばすのと、粗利率を1ポイント上げるのと、自社ではどちらが現実的か。2つの必要額を並べてから、どちらから手を付けるかを決めましょう。</p>
 
-    <h2>月次で粗利率を見るときの注意</h2>
+    <h2 id="s6" data-p1id>月次で粗利率を見るときの注意</h2>
 
     <ul>
       <li><strong>月次で在庫を計上しているかを確かめる。</strong>毎月の試算表で在庫を動かしていない会社は、仕入れた月に粗利率が下がり、売れた月に上がります。毎月の粗利率で判断したいなら、月末の在庫を数えて（または在庫の帳簿から）試算表に反映する運用に切り替えましょう。それが難しい間は、月次の粗利率は参考にとどめ、決算の数字で判断します。</li>
@@ -222,7 +266,7 @@
       <li><strong>値上げをしたら、翌月から粗利率で効果を確かめる。</strong>値上げ後に販売数量がどれだけ動いたかも一緒に見ましょう。</li>
     </ul>
 
-    <h2>自社の粗利率を確かめる手順</h2>
+    <h2 id="s7" data-p1id>自社の粗利率を確かめる手順</h2>
 
     <ol>
       <li><strong>直近3期の決算書から、粗利率を並べる。</strong>損益計算書の売上総利益÷売上高です。</li>
@@ -230,11 +274,13 @@
       <li><strong>上位5品目の売上と粗利を2期並べ、下がった理由を「売価・原価・組み合わせ」のどれかに分ける。</strong>値上げなら対象の商品と改定日を、仕入れの交渉なら担当者と交渉先を決めます。</li>
     </ol>
 
-    <p>関連記事：<a href="/keiei/sonekibunkiten-keisan/">損益分岐点の計算</a>／<a href="/keiei/kessansho-yomikata/">決算書の読み方</a>／<a href="/keiei/shikinguri-kaizen/">資金繰りを改善する順番</a>／<a href="/keiei/untenshikin-keisan/">運転資金の計算式</a></p>
+    <h2 id="s8" data-p1id>よくある質問</h2>
+<dl class="faq" data-p1><dt>粗利率はどうやって計算しますか？</dt><dd>（売上高－売上原価）÷売上高×100で計算します。売上高1億円、売上原価7,000万円なら、粗利は3,000万円、粗利率は30%です。</dd><dt>粗利率40%にするには、売価をいくらにすればいいですか？</dt><dd>売価＝原価÷（1－目標の粗利率）で出します。原価600円なら600÷（1－0.4）＝1,000円です。</dd><dt>原価に4割乗せれば、粗利率は40%になりますか？</dt><dd>いいえ。原価600円に40%上乗せした840円では、粗利率は約28.6%にしかなりません。上乗せ率は原価で割り、粗利率は売価で割るからです。</dd><dt>粗利率が下がったときは、何を確かめればいいですか？</dt><dd>売価が下がったか、原価が上がったか、売れる商品の組み合わせが変わったかの3つに分けます。商品別の売上と粗利を前期と並べると分かります。</dd></dl>
 
   </div>
 
-  <div class="mt-12 bg-slate-50 border border-slate-200 rounded-2xl p-6">
+  <div class="rel" data-p1 data-picks="keiei/sonekibunkiten-keisan keiei/kessansho-yomikata keiei/shikinguri-kaizen keiei/untenshikin-keisan"><div class="h">あわせて読みたい</div><a href="/keiei/sonekibunkiten-keisan/"><svg viewBox="0 0 264 150" aria-hidden="true"><rect width="264" height="150" fill="#0E1A33"/><text x="16" y="30" font-size="13" fill="#94a3b8" font-weight="700">決算書の基本</text><text x="16" y="100" font-size="52" fill="#4AACF7" font-weight="800">2本</text><text x="16" y="130" font-size="15" fill="#fff" font-weight="700">利益とお金の分岐点</text></svg><div><div class="c">決算書の基本</div><div class="t">損益分岐点の計算｜決算書から固定費と変動費を分け、返済まで含めた「お金の分岐点」も出す</div></div></a><a href="/keiei/kessansho-yomikata/"><svg viewBox="0 0 264 150" aria-hidden="true"><rect width="264" height="150" fill="#0E1A33"/><text x="16" y="30" font-size="13" fill="#94a3b8" font-weight="700">決算書の基本</text><text x="16" y="100" font-size="52" fill="#4AACF7" font-weight="800">3つ</text><text x="16" y="130" font-size="15" fill="#fff" font-weight="700">最初に見る数字</text></svg><div><div class="c">決算書の基本</div><div class="t">決算書の読み方｜社長が最初に見る3つの数字（現預金・営業利益・借入金）</div></div></a><a href="/keiei/shikinguri-kaizen/"><svg viewBox="0 0 264 150" aria-hidden="true"><rect width="264" height="150" fill="#0E1A33"/><text x="16" y="30" font-size="13" fill="#94a3b8" font-weight="700">資金繰り</text><text x="16" y="100" font-size="52" fill="#4AACF7" font-weight="800">2種類</text><text x="16" y="130" font-size="15" fill="#fff" font-weight="700">資金繰りの順番</text></svg><div><div class="c">資金繰り</div><div class="t">資金繰りを改善する順番｜「一度きり」と「毎月効く」で打ち手を分ける</div></div></a><a href="/keiei/untenshikin-keisan/"><svg viewBox="0 0 264 150" aria-hidden="true"><rect width="264" height="150" fill="#0E1A33"/><text x="16" y="30" font-size="13" fill="#94a3b8" font-weight="700">資金繰り</text><text x="16" y="100" font-size="52" fill="#4AACF7" font-weight="800">4つ</text><text x="16" y="130" font-size="15" fill="#fff" font-weight="700">運転資金の計算式</text></svg><div><div class="c">資金繰り</div><div class="t">運転資金の計算式｜「売掛金＋在庫−買掛金」と、足りなくなる前の4つのサイン</div></div></a></div><!--/p1rel-->
+  <div class="mt-12 border-t border-slate-200 pt-6">
     <p class="text-[11.5px] font-semibold text-slate-400 mb-2.5">執筆</p>
     <p class="text-[14px] font-bold mb-1.5">平澤 建（ひらさわ たける）</p>
     <p class="text-[12.5px] text-slate-600 leading-relaxed mb-3">

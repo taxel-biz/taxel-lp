@@ -14,6 +14,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>運転資金の計算式｜「売掛金＋在庫−買掛金」と、足りなくなる前の4つのサイン ― Taxel</title>
 <link rel="stylesheet" href="/assets/css/tw-site.css">
+<link rel="stylesheet" href="/assets/css/article.css">
 <style>
   html { scroll-behavior: smooth; }
   body { font-feature-settings: "palt"; }
@@ -73,7 +74,8 @@
       "url": "https://www.taxel.biz/apple-touch-icon.png"
     }
   },
-  "datePublished": "2026-10-06"
+  "datePublished": "2026-10-06",
+  "dateModified": "2026-10-06"
 }
 </script>
 <script type="application/ld+json">
@@ -84,6 +86,46 @@
     { "@type": "ListItem", "position": 1, "name": "ホーム", "item": "https://www.taxel.biz/" },
     { "@type": "ListItem", "position": 2, "name": "経営の数字", "item": "https://www.taxel.biz/keiei/" },
     { "@type": "ListItem", "position": 3, "name": "運転資金の計算", "item": "https://www.taxel.biz/keiei/untenshikin-keisan/" }
+  ]
+}
+</script>
+<script type="application/ld+json" data-p1>
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "運転資金はどう計算しますか？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "売上債権（売掛金・受取手形）＋棚卸資産（在庫）−仕入債務（買掛金・支払手形）です。月商で割って何ヶ月分かに直すと、前期の自社と比べられます。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "運転資金は売上の3ヶ月分あれば足りますか？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "足りるとは限りません。売上の3ヶ月分は商売が現金に変わるまでの長さと関係なく決まった数字で、回収が長い業種では3ヶ月でも足りません。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "売上が伸びると運転資金はどうなりますか？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "回収や支払いの条件が変わらなければ、売上と同じ割合で増えます。運転資金1,800万円の会社で月商が20%伸びると、360万円増えます（仮定値）。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "運転資金が足りなくなる前のサインは？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "売上は増えているのに預金が減る、売掛金の月数が延びる、買掛金の月数が縮む、在庫の月数が売上より速く増える、の4つです。"
+      }
+    }
   ]
 }
 </script>
@@ -114,7 +156,7 @@
     <span class="text-[11.5px] font-semibold text-indigo-600 bg-indigo-50 px-2.5 py-1 rounded-full">資金繰り</span>
   </div>
   <h1 class="reveal text-[26px] sm:text-[32px] font-extrabold tracking-tight leading-tight mb-4">運転資金の計算式｜「売掛金＋在庫−買掛金」と、足りなくなる前の4つのサイン</h1>
-  <p class="reveal text-[12.5px] text-slate-400 mb-10">2026.10.06・平澤 建</p>
+  <p class="reveal text-[12.5px] text-slate-400 mb-10">公開 <time datetime="2026-10-06">2026.10.06</time>・平澤 建</p>
 
   <div class="article text-[14.5px] text-slate-600 leading-[1.9]">
 
@@ -122,7 +164,9 @@
 
     <p>この記事では、運転資金を<strong>決算書の3つの数字から自分で計算する方法</strong>と、売上が伸びたときに足りなくなる理由、そして足りなくなる前のサインを説明します。</p>
 
-    <h2>結論：運転資金＝売掛金＋在庫−買掛金。月数に直すと比べられる</h2>
+    <nav class="toc" data-p1 aria-label="目次"><div class="h">この記事の内容</div><ol><li><a href="#s1">結論：運転資金＝売掛金＋在庫−買掛金。月数に直すと比べられる</a></li><li><a href="#s2">計算例：月商1,000万円の会社（仮定値）</a></li><li><a href="#s3">売上が伸びるほど、運転資金は先に足りなくなる</a></li><li><a href="#s4">足りなくなる前に見る4つのサイン</a></li><li><a href="#s5">不足が見えたら：返済の順番と借り方</a></li><li><a href="#s6">税理士の先生へのヒアリングで聞いたこと</a></li><li><a href="#s7">よくある質問</a></li><li><a href="#s8">まとめ：今日やること3つ</a></li></ol></nav>
+
+    <h2 id="s1" data-p1id>結論：運転資金＝売掛金＋在庫−買掛金。月数に直すと比べられる</h2>
 
     <div class="note">
       <strong>運転資金の計算式</strong><br>
@@ -134,7 +178,7 @@
 
     <p>すべて貸借対照表（決算書）の数字なので、<strong>3つ拾えば計算できます</strong>。難しい資料は要りません。</p>
 
-    <h2>計算例：月商1,000万円の会社（仮定値）</h2>
+    <h2 id="s2" data-p1id>計算例：月商1,000万円の会社（仮定値）</h2>
 
     <p>次の数字は、説明のための仮定値です。実在の会社ではありません。</p>
 
@@ -153,7 +197,7 @@
 
     <p>月数に直すメリットは、<strong>前期の自社と比べられること</strong>です。去年1.5ヶ月だったものが1.8ヶ月になっていれば、同じ売上でも必要な現金が増えています。</p>
 
-    <h2>売上が伸びるほど、運転資金は先に足りなくなる</h2>
+    <h2 id="s3" data-p1id>売上が伸びるほど、運転資金は先に足りなくなる</h2>
 
     <p>上の会社の月商が、1,000万円から1,200万円に20%伸びたとします。回収や支払いの条件が変わらなければ、運転資金も20%増えます。</p>
 
@@ -166,7 +210,7 @@
 
     <p>もう1つ、回収条件の変化も効きます。大口の取引先から「支払いを翌月末から翌々月末にしてほしい」と言われて受けると、回収が1ヶ月延びます。上の会社なら、<strong>月商1,000万円 × 1ヶ月＝1,000万円</strong>が追加で必要になります。取引条件の変更は、金額に直してから返事をしましょう。</p>
 
-    <h2>足りなくなる前に見る4つのサイン</h2>
+    <h2 id="s4" data-p1id>足りなくなる前に見る4つのサイン</h2>
 
     <ol>
       <li><strong>売上は増えているのに、預金が減っている。</strong>運転資金の増加が利益を上回っています。</li>
@@ -177,7 +221,7 @@
 
     <p>どれも、決算書の2期分があれば今日確認できます。月次の試算表でも、同じ3つの数字を拾えば追えます（<a href="/column/shisanhyo-yomikata/">試算表の見方</a>）。</p>
 
-    <h2>不足が見えたら：返済の順番と借り方</h2>
+    <h2 id="s5" data-p1id>不足が見えたら：返済の順番と借り方</h2>
 
     <p>運転資金が足りない（または足りなくなりそう）と分かったら、次の順番で考えましょう。</p>
 
@@ -189,13 +233,16 @@
 
     <p>借りる場合は、3ヶ月先までの現金の動きを表にして持っていくと話が早くなります。作り方は<a href="/keiei/shikinguri-hyo-tsukurikata/">資金繰り表の作り方</a>に7行の最小構成で書きました。全体の打ち手は<a href="/keiei/shikinguri-kaizen/">資金繰りを改善する順番</a>にあります。</p>
 
-    <h2>税理士の先生へのヒアリングで聞いたこと</h2>
+    <h2 id="s6" data-p1id>税理士の先生へのヒアリングで聞いたこと</h2>
 
     <p>Taxelの開発で、税理士の先生に何度かお話を伺いました。ある先生は、2026年6月に「売掛金と入金は同じではないし、税金は先に出ていく。ここが社長に伝わっていない」という趣旨の指摘をされていました。同じ先生は9月に、借入のある顧問先の資金繰り表を毎月金融機関向けに送っていると話していました。1名の実務家の証言なので一般化はできませんが、<strong>運転資金は「計算式を知っているか」より「自社の月数を前期と比べているか」</strong>で差がつく、というのが私の見立てです。</p>
 
     <p>決算書から3つの数字を拾うときの注意点が1つあります。Taxelの開発で、同じ決算書を「会計ソフトから出力したPDF」と「紙をスキャンしたPDF」で読み取り精度を比べました（2026年9月28日時点・5社17冊）。ソフト出力のPDFは58項目すべて正確、スキャンは88項目中85項目で、毎回1〜3項目、違う箇所で読み違えがありました。サンプルが少ないため統計的な保証はありません。ただ、<strong>売掛金・在庫・買掛金の桁を1つ読み違えるだけで、運転資金は大きくずれます</strong>。決算書は、会計ソフトからPDFで直接出力して使いましょう。</p>
 
-    <h2>まとめ：今日やること3つ</h2>
+    <h2 id="s7" data-p1id>よくある質問</h2>
+<dl class="faq" data-p1><dt>運転資金はどう計算しますか？</dt><dd>売上債権（売掛金・受取手形）＋棚卸資産（在庫）−仕入債務（買掛金・支払手形）です。月商で割って何ヶ月分かに直すと、前期の自社と比べられます。</dd><dt>運転資金は売上の3ヶ月分あれば足りますか？</dt><dd>足りるとは限りません。売上の3ヶ月分は商売が現金に変わるまでの長さと関係なく決まった数字で、回収が長い業種では3ヶ月でも足りません。</dd><dt>売上が伸びると運転資金はどうなりますか？</dt><dd>回収や支払いの条件が変わらなければ、売上と同じ割合で増えます。運転資金1,800万円の会社で月商が20%伸びると、360万円増えます（仮定値）。</dd><dt>運転資金が足りなくなる前のサインは？</dt><dd>売上は増えているのに預金が減る、売掛金の月数が延びる、買掛金の月数が縮む、在庫の月数が売上より速く増える、の4つです。</dd></dl>
+
+    <h2 id="s8" data-p1id>まとめ：今日やること3つ</h2>
 
     <ol>
       <li><strong>直近2期の決算書から、売掛金・在庫・買掛金を拾う。</strong>月商で割って、それぞれ何ヶ月分かを出します。</li>
@@ -203,12 +250,11 @@
       <li><strong>来期の売上計画に、増える運転資金を足す。</strong>「売上増加率 × 現在の運転資金」が、先に必要になる現金です。</li>
     </ol>
 
-    <p>関連記事：<a href="/keiei/shikinguri-kaizen/">資金繰りを改善する順番</a>／<a href="/keiei/shikinguri-hyo-tsukurikata/">資金繰り表の作り方</a>／<a href="/column/shikinguri-yosoku/">資金繰りの3ヶ月予測</a></p>
-
 
   </div>
 
-  <div class="reveal mt-12 bg-slate-50 border border-slate-200 rounded-2xl p-6">
+  <div class="rel" data-p1 data-picks="keiei/shikinguri-kaizen keiei/shikinguri-hyo-tsukurikata column/shikinguri-yosoku"><div class="h">あわせて読みたい</div><a href="/keiei/shikinguri-kaizen/"><svg viewBox="0 0 264 150" aria-hidden="true"><rect width="264" height="150" fill="#0E1A33"/><text x="16" y="30" font-size="13" fill="#94a3b8" font-weight="700">資金繰り</text><text x="16" y="100" font-size="52" fill="#4AACF7" font-weight="800">2種類</text><text x="16" y="130" font-size="15" fill="#fff" font-weight="700">資金繰りの順番</text></svg><div><div class="c">資金繰り</div><div class="t">資金繰りを改善する順番｜「一度きり」と「毎月効く」で打ち手を分ける</div></div></a><a href="/keiei/shikinguri-hyo-tsukurikata/"><svg viewBox="0 0 264 150" aria-hidden="true"><rect width="264" height="150" fill="#0E1A33"/><text x="16" y="30" font-size="13" fill="#94a3b8" font-weight="700">資金繰り</text><text x="16" y="100" font-size="52" fill="#4AACF7" font-weight="800">7行</text><text x="16" y="130" font-size="15" fill="#fff" font-weight="700">3ヶ月先を読む</text></svg><div><div class="c">資金繰り</div><div class="t">資金繰り表の作り方｜3ヶ月先を読む最小構成は「7行」でいい</div></div></a><a href="/column/shikinguri-yosoku/"><svg viewBox="0 0 264 150" aria-hidden="true"><rect width="264" height="150" fill="#0E1A33"/><text x="16" y="30" font-size="13" fill="#94a3b8" font-weight="700">資金繰り</text><text x="16" y="100" font-size="52" fill="#4AACF7" font-weight="800">3ヶ月</text><text x="16" y="130" font-size="15" fill="#fff" font-weight="700">先を予測する</text></svg><div><div class="c">資金繰り</div><div class="t">資金繰りが「なんとなく不安」なあなたへ。3ヶ月先を予測する考え方</div></div></a></div><!--/p1rel-->
+  <div class="reveal mt-12 border-t border-slate-200 pt-6">
     <p class="text-[11.5px] font-semibold text-slate-400 mb-2.5">執筆</p>
     <p class="text-[14px] font-bold mb-1.5">平澤 建（ひらさわ たける）</p>
     <p class="text-[12.5px] text-slate-600 leading-relaxed mb-3">

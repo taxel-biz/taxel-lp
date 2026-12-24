@@ -14,6 +14,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>会計事務所のAI導入、実際どこで外れるのか｜開発側から見た3つの実測 ― taXel ブログ</title>
 <link rel="stylesheet" href="/assets/css/tw-site.css">
+<link rel="stylesheet" href="/assets/css/article.css">
 <style>
   html { scroll-behavior: smooth; }
   body { font-feature-settings: "palt"; }
@@ -73,7 +74,8 @@
       "url": "https://www.taxel.biz/apple-touch-icon.png"
     }
   },
-  "datePublished": "2026-09-01"
+  "datePublished": "2026-09-01",
+  "dateModified": "2026-09-01"
 }
 </script>
 <script type="application/ld+json">
@@ -84,6 +86,46 @@
     { "@type": "ListItem", "position": 1, "name": "ホーム", "item": "https://www.taxel.biz/" },
     { "@type": "ListItem", "position": 2, "name": "ブログ", "item": "https://www.taxel.biz/taxel_column/" },
     { "@type": "ListItem", "position": 3, "name": "会計事務所のAI導入、実際どこで外れるのか", "item": "https://www.taxel.biz/column/kaikei-jimusho-ai/" }
+  ]
+}
+</script>
+<script type="application/ld+json" data-p1>
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "会計事務所でAIに計算まで任せてもいいですか？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "任せないほうが安全です。税額・比率・増減は会計ソフトかプログラムで確定させ、AIにはその数字をどう説明するかだけを書かせます。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "AIの分析は1回にどれくらい時間がかかりますか？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "筆者の自社開発の実測では、決算書から分析と提案を作る1回の処理で約5分かかりました。デモでは処理時間を秒数で聞くのが確実です。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "AIが作った資料のチェックは1回で足りますか？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "足りません。同じ機能のレビューを4周行い、各周で新しい不具合が出て合計6件見つかりました。作った人とは別の目が入る前提で運用します。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "AIで工数が減れば事務所の売上は増えますか？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "それだけでは増えません。顧問料3万円前後のまま助言だけが増えると利益率は下がるため、浮いた時間で提供するものの値段を先に決めておきます。"
+      }
+    }
   ]
 }
 </script>
@@ -113,7 +155,7 @@
     <span class="text-[11.5px] font-semibold text-indigo-600 bg-indigo-50 px-2.5 py-1 rounded-full">AI活用</span>
   </div>
   <h1 class="reveal text-[26px] sm:text-[32px] font-extrabold tracking-tight leading-tight mb-4">会計事務所のAI導入、実際どこで外れるのか｜開発側から見た3つの実測</h1>
-  <p class="reveal text-[12.5px] text-slate-400 mb-10">2026.09.01・平澤 建</p>
+  <p class="reveal text-[12.5px] text-slate-400 mb-10">公開 <time datetime="2026-09-01">2026.09.01</time>・平澤 建</p>
 
   <div class="mb-10 bg-white border border-slate-200 rounded-2xl p-6 shadow-card text-center">
     <p class="text-[11.5px] font-semibold text-slate-400 mb-2.5">この記事の特典</p>
@@ -130,13 +172,15 @@
 
     <p>私たちは税理士事務所向けのAI経営支援ツール（taXel）を自社で開発しています。この記事では、その開発の中で実際に踏んだ失敗を3つ、数字つきで公開します。ツールを内製する先生にも、既製品を選ぶ先生にも、そのまま判断材料になるはずです。</p>
 
-    <h2>結論：AIに文章を書かせ、数字はプログラムに計算させる</h2>
+    <nav class="toc" data-p1 aria-label="目次"><div class="h">この記事の内容</div><ol><li><a href="#s1">結論：AIに文章を書かせ、数字はプログラムに計算させる</a></li><li><a href="#s2">実測1：AIの応答は速くない。1回の分析に約5分かかる</a></li><li><a href="#s3">実測2：数字は合っているのに、説明文がズレる</a></li><li><a href="#s4">実測3：レビューは1周では終わらない。4周かかった</a></li><li><a href="#s5">先生方から言われたこと：出力は「短く、絵で」</a></li><li><a href="#s6">そして、工数が浮いた後の話</a></li><li><a href="#s7">よくある質問</a></li><li><a href="#s8">まとめ：導入前に確認する3点</a></li></ol></nav>
+
+    <h2 id="s1" data-p1id>結論：AIに文章を書かせ、数字はプログラムに計算させる</h2>
 
     <p>先に結論を書きます。<strong>会計事務所の業務でAIを使うときの分岐点は、「AIに数字を計算させているかどうか」です。</strong>計算までAIに任せた瞬間、事故の確率が跳ね上がります。数字はプログラム（あるいは会計ソフト）で確定させ、AIには「その数字をどう説明するか」だけを担当させる。この分離ができているかどうかで、実務に乗るかどうかが決まります。</p>
 
     <p>以下、そう考えるに至った実測です。</p>
 
-    <h2>実測1：AIの応答は速くない。1回の分析に約5分かかる</h2>
+    <h2 id="s2" data-p1id>実測1：AIの応答は速くない。1回の分析に約5分かかる</h2>
 
     <p>taXelでは、決算書から財務分析と提案を生成する処理を動かしています。この1回の処理で、AIに渡している情報量は<strong>約16,000トークン</strong>（日本語でおよそ1万字強）、返ってくるまでの時間は<strong>約5分</strong>です。</p>
 
@@ -150,7 +194,7 @@
       <li><strong>従量課金なら、二重起動の防止があるかを確認する。</strong>ここが無いと、請求書で気づくことになります。</li>
     </ul>
 
-    <h2>実測2：数字は合っているのに、説明文がズレる</h2>
+    <h2 id="s3" data-p1id>実測2：数字は合っているのに、説明文がズレる</h2>
 
     <p>これが一番やっかいでした。<strong>AIが出す文章は読めるし、数字も画面上は正しい。それなのに、その数字の「呼び名」や「説明」が計算の中身とズレている</strong>という不具合です。</p>
 
@@ -178,7 +222,7 @@
       <li><strong>顧問先に出す前に、1枚目の数字を声に出して読む。</strong>単位と前期比の向きの間違いは、これで大半が捕まります。</li>
     </ul>
 
-    <h2>実測3：レビューは1周では終わらない。4周かかった</h2>
+    <h2 id="s4" data-p1id>実測3：レビューは1周では終わらない。4周かかった</h2>
 
     <p>AIが書いた内容を1度チェックして「問題なし」と判断するのは、危険です。私たちは同じ機能に対してレビューを4周実施し、<strong>各周で新しい不具合が出て、合計6件、すべて実際の誤りでした。</strong></p>
 
@@ -186,7 +230,7 @@
 
     <p>事務所の実務に置き換えると、<strong>AIが作った顧問先向けの資料は、作った人とは別の目が入る前提で運用する</strong>ということです。AI導入で工数が減るぶん、確認の工程は減らせません。むしろ、確認だけは残す設計にしないと事故ります。</p>
 
-    <h2>先生方から言われたこと：出力は「短く、絵で」</h2>
+    <h2 id="s5" data-p1id>先生方から言われたこと：出力は「短く、絵で」</h2>
 
     <p>もうひとつ、ヒアリングで繰り返し出た話を書いておきます。ある税理士の先生から、AIが生成したレポートについて<strong>「数字の羅列より、科目を集約してグラフにしてほしい」「中小企業の社長に説明するなら、簡易化は必須」</strong>という指摘をいただきました。</p>
 
@@ -194,7 +238,7 @@
 
     <p>私たちはこの指摘を受けて、月次レポートの前に「掴みの1枚」を置く構成に変えました。①いま何が起きているか、②だから何をすべきか、③そのために打つ手は何か。この3つだけを1ページに収め、詳細はその後ろに送る形です。</p>
 
-    <h2>そして、工数が浮いた後の話</h2>
+    <h2 id="s6" data-p1id>そして、工数が浮いた後の話</h2>
 
     <p>最後に、導入前に決めておいたほうがいいことを1つ。<strong>AIで作業時間が浮いても、それだけでは事務所の売上は増えません。</strong></p>
 
@@ -206,7 +250,10 @@
 
     <p>これを先に決めてから導入すると、AIは「効率化ツール」ではなく「新しい商品を作る道具」になります。順番が逆になると、忙しさだけが変わらないまま費用が増えます。</p>
 
-    <h2>まとめ：導入前に確認する3点</h2>
+    <h2 id="s7" data-p1id>よくある質問</h2>
+<dl class="faq" data-p1><dt>会計事務所でAIに計算まで任せてもいいですか？</dt><dd>任せないほうが安全です。税額・比率・増減は会計ソフトかプログラムで確定させ、AIにはその数字をどう説明するかだけを書かせます。</dd><dt>AIの分析は1回にどれくらい時間がかかりますか？</dt><dd>筆者の自社開発の実測では、決算書から分析と提案を作る1回の処理で約5分かかりました。デモでは処理時間を秒数で聞くのが確実です。</dd><dt>AIが作った資料のチェックは1回で足りますか？</dt><dd>足りません。同じ機能のレビューを4周行い、各周で新しい不具合が出て合計6件見つかりました。作った人とは別の目が入る前提で運用します。</dd><dt>AIで工数が減れば事務所の売上は増えますか？</dt><dd>それだけでは増えません。顧問料3万円前後のまま助言だけが増えると利益率は下がるため、浮いた時間で提供するものの値段を先に決めておきます。</dd></dl>
+
+    <h2 id="s8" data-p1id>まとめ：導入前に確認する3点</h2>
 
     <ol>
       <li><strong>そのAIは、数字を計算しているか。</strong>計算までAIがやっているなら、検算の工程を必ず残す。</li>
@@ -218,7 +265,8 @@
 
   </div>
 
-  <div class="reveal mt-12 bg-slate-50 border border-slate-200 rounded-2xl p-6">
+  <div class="rel" data-p1 data-picks=""><div class="h">あわせて読みたい</div><a href="/column/ai-yomitori-jissoku/"><svg viewBox="0 0 264 150" aria-hidden="true"><rect width="264" height="150" fill="#0E1A33"/><text x="16" y="30" font-size="13" fill="#94a3b8" font-weight="700">AI活用</text><text x="16" y="100" font-size="52" fill="#4AACF7" font-weight="800">17冊</text><text x="16" y="130" font-size="15" fill="#fff" font-weight="700">原本と照合</text></svg><div><div class="c">AI活用</div><div class="t">決算書をAIに読ませたら、何を間違えたか｜原本と照合した17冊の実測と、事務所で決めておく3つのこと</div></div></a><a href="/column/ai-zeirishi/"><svg viewBox="0 0 264 150" aria-hidden="true"><rect width="264" height="150" fill="#0E1A33"/><text x="16" y="30" font-size="13" fill="#94a3b8" font-weight="700">AI活用</text><text x="16" y="100" font-size="52" fill="#4AACF7" font-weight="800">翻訳者</text><text x="16" y="130" font-size="15" fill="#fff" font-weight="700">AI時代の役割</text></svg><div><div class="c">AI活用</div><div class="t">AIで税理士の仕事はなくなるのか？むしろ武器にする視点</div></div></a><a href="/column/zeirishi-shoukai/"><svg viewBox="0 0 264 150" aria-hidden="true"><rect width="264" height="150" fill="#0E1A33"/><text x="16" y="30" font-size="13" fill="#94a3b8" font-weight="700">集客</text><text x="16" y="100" font-size="40" fill="#4AACF7" font-weight="800">71.9%</text><text x="16" y="130" font-size="15" fill="#fff" font-weight="700">紹介が続く準備</text></svg><div><div class="c">集客</div><div class="t">税理士の紹介を増やす方法｜「頼む」だけでなく「渡す」と「受け止める」。紹介が続く事務所の3つの準備</div></div></a></div><!--/p1rel-->
+  <div class="reveal mt-12 border-t border-slate-200 pt-6">
     <p class="text-[11.5px] font-semibold text-slate-400 mb-2.5">執筆</p>
     <p class="text-[14px] font-bold mb-1.5">平澤 建（ひらさわ たける）</p>
     <p class="text-[12.5px] text-slate-600 leading-relaxed mb-3">

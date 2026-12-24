@@ -14,6 +14,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>貸借対照表の見方｜前期と並べて差額を取ると「お金の行き先」が分かる ― Taxel</title>
 <link rel="stylesheet" href="/assets/css/tw-site.css">
+<link rel="stylesheet" href="/assets/css/article.css">
 <style>
   html { scroll-behavior: smooth; }
   body { font-feature-settings: "palt"; }
@@ -73,7 +74,8 @@
       "url": "https://www.taxel.biz/apple-touch-icon.png"
     }
   },
-  "datePublished": "2026-11-02"
+  "datePublished": "2026-11-02",
+  "dateModified": "2026-11-02"
 }
 </script>
 <script type="application/ld+json">
@@ -84,6 +86,46 @@
     { "@type": "ListItem", "position": 1, "name": "ホーム", "item": "https://www.taxel.biz/" },
     { "@type": "ListItem", "position": 2, "name": "経営の数字", "item": "https://www.taxel.biz/keiei/" },
     { "@type": "ListItem", "position": 3, "name": "貸借対照表の見方", "item": "https://www.taxel.biz/keiei/taishaku-taishohyo-mikata/" }
+  ]
+}
+</script>
+<script type="application/ld+json" data-p1>
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "貸借対照表で、社長がまず見るのはどこですか？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "現金預金、借入金（短期・長期・1年内返済予定の合計）、純資産の3か所です。そのうえで全科目の「今期−前期」を出し、お金の行き先を読みます。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "貸借対照表のどこに利益が出ていますか？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "純資産の部の「繰越利益剰余金」です。配当などを出していなければ、今期の利益はここが前期より増えた分として現れます。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "利益が出たのに現金が減るのはなぜですか？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "利益が売掛金・在庫・設備・借入の返済に形を変えたためです。計算例（仮定値）では、利益900万円に対して現金預金が500万円減りました。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "自己資本比率や流動比率が上がれば安心ですか？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "いいえ。計算例（仮定値）では両方とも上がった一方、手元のお金は月商2ヶ月分から1.5ヶ月分に減っていました。指標は差額の表とセットで見ましょう。"
+      }
+    }
   ]
 }
 </script>
@@ -114,7 +156,7 @@
     <span class="text-[11.5px] font-semibold text-indigo-600 bg-indigo-50 px-2.5 py-1 rounded-full">決算書の基本</span>
   </div>
   <h1 class="text-[26px] sm:text-[32px] font-extrabold tracking-tight leading-tight mb-4">貸借対照表の見方｜前期と並べて差額を取ると「お金の行き先」が分かる</h1>
-  <p class="text-[12.5px] text-slate-400 mb-10">2026.11.02・平澤 建</p>
+  <p class="text-[12.5px] text-slate-400 mb-10">公開 <time datetime="2026-11-02">2026.11.02</time>・平澤 建</p>
 
   <div class="article text-[14.5px] text-slate-600 leading-[1.9]">
 
@@ -122,7 +164,9 @@
 
     <p>この記事では、貸借対照表を<strong>前期と今期の2期分並べて、差額を取る</strong>見方を紹介します。仮定値の計算例で、「利益は出たのに、現金が減った」理由を貸借対照表から読み解くところまで進めましょう。</p>
 
-    <h2>結論：見るのは3か所。そして「前期との差額」でお金の行き先を読む</h2>
+    <nav class="toc" data-p1 aria-label="目次"><div class="h">この記事の内容</div><ol><li><a href="#s1">結論：見るのは3か所。そして「前期との差額」でお金の行き先を読む</a></li><li><a href="#s2">貸借対照表のどこに何があるか（最小限）</a></li><li><a href="#s3">計算例：利益900万円なのに、現金が500万円減った会社（数字はすべて仮定値）</a></li><li><a href="#s4">前期と並べて見る手順（電卓で15分）</a></li><li><a href="#s5">借入金の「短期」と「長期」は、読み間違えやすい</a></li><li><a href="#s6">よくある質問</a></li><li><a href="#s7">まとめ：今日やること3つ</a></li></ol></nav>
+
+    <h2 id="s1" data-p1id>結論：見るのは3か所。そして「前期との差額」でお金の行き先を読む</h2>
 
     <div class="note">
       <strong>社長が最初に見る3か所</strong><br>
@@ -134,7 +178,7 @@
 
     <p>貸借対照表は「決算日の1日の写真」です。写真を1枚見ても、その間に何があったかは分かりません。2枚並べて差を取ると、1年間に<strong>お金が何に使われ、どこから入ってきたか</strong>が見えてきます。キャッシュ・フロー計算書を作っていない中小企業でも、この方法なら貸借対照表2期分だけで同じことが確認できます。</p>
 
-    <h2>貸借対照表のどこに何があるか（最小限）</h2>
+    <h2 id="s2" data-p1id>貸借対照表のどこに何があるか（最小限）</h2>
 
     <div class="tablewrap">
     <table>
@@ -147,7 +191,7 @@
 
     <p>よく聞かれる質問に2つ答えておきます。<strong>「貸借対照表のどこに利益があるのか」</strong>は、純資産の部の「繰越利益剰余金」です。今期の利益（配当などを出していなければ）は、ここが前期より増えた分として現れます。<strong>「△」はマイナス</strong>の印です。繰越利益剰余金が「△300」なら、これまでの損失の積み上げが300残っているという意味です。純資産の合計がマイナスになっている状態を<strong>債務超過</strong>といい、資産を全部売っても負債を返しきれない状態を指します。</p>
 
-    <h2>計算例：利益900万円なのに、現金が500万円減った会社（数字はすべて仮定値）</h2>
+    <h2 id="s3" data-p1id>計算例：利益900万円なのに、現金が500万円減った会社（数字はすべて仮定値）</h2>
 
     <p>実在の会社ではなく、説明のために置いた仮定値です（単位：万円）。売上は年1億2,000万円（月商1,000万円）とします。</p>
 
@@ -203,7 +247,7 @@
 
     <p>この会社の次の一手は、売掛金の500万円増が「売上が伸びた分」なのか「回収が遅れている取引先がある」のかを、売掛金の明細で確かめることです。在庫の200万円増も同じように、売れ残りなのか、来期の受注に備えたものなのかを分けます。売掛金と在庫がどれだけお金を寝かせるかは、<a href="/keiei/untenshikin-keisan/">運転資金の計算</a>で月数に直せます。</p>
 
-    <h2>前期と並べて見る手順（電卓で15分）</h2>
+    <h2 id="s4" data-p1id>前期と並べて見る手順（電卓で15分）</h2>
 
     <ol>
       <li><strong>直近2期の決算書から、貸借対照表のページを開く。</strong>多くの決算書では、前期の数字が並んでいないので、2冊を横に置きます。</li>
@@ -213,13 +257,16 @@
       <li><strong>説明できなかったものだけ、明細（売掛金の取引先別・在庫の品目別・借入の返済予定表）を開く。</strong></li>
     </ol>
 
-    <h2>借入金の「短期」と「長期」は、読み間違えやすい</h2>
+    <h2 id="s5" data-p1id>借入金の「短期」と「長期」は、読み間違えやすい</h2>
 
     <p>私たちはTaxelの開発で、決算書の数字をAIで読み取る仕組みを作っています。原本と1項目ずつ照合したところ、紙をスキャンしたPDFでは、<strong>2段に組まれた貸借対照表を横に読み違え、長期の借入（固定負債）の金額を短期の負債（流動負債）として取り込む</strong>誤りが実際に起きました。逆に、会計ソフトから直接出力したPDFでは、2026年9月29日時点の測定（10冊・90項目）で誤りはゼロでした。サンプルが少ないため統計的な保証はなく、傾向を示す参考値です。</p>
 
     <p>人が読む場合も、短期か長期かの取り違えは起きます。短期の負債が増えたように見えれば「1年以内に払うお金が増えた」と受け取ってしまい、判断を誤ります。<strong>借入金は「短期借入金」「1年内返済予定の長期借入金」「長期借入金」の3行を別々に拾い、合計も出しておきましょう。</strong>決算書を保存するときは、スキャンではなく会計ソフトから出力したPDFを残しておくと、読み違いが起きにくくなります。</p>
 
-    <h2>まとめ：今日やること3つ</h2>
+    <h2 id="s6" data-p1id>よくある質問</h2>
+<dl class="faq" data-p1><dt>貸借対照表で、社長がまず見るのはどこですか？</dt><dd>現金預金、借入金（短期・長期・1年内返済予定の合計）、純資産の3か所です。そのうえで全科目の「今期−前期」を出し、お金の行き先を読みます。</dd><dt>貸借対照表のどこに利益が出ていますか？</dt><dd>純資産の部の「繰越利益剰余金」です。配当などを出していなければ、今期の利益はここが前期より増えた分として現れます。</dd><dt>利益が出たのに現金が減るのはなぜですか？</dt><dd>利益が売掛金・在庫・設備・借入の返済に形を変えたためです。計算例（仮定値）では、利益900万円に対して現金預金が500万円減りました。</dd><dt>自己資本比率や流動比率が上がれば安心ですか？</dt><dd>いいえ。計算例（仮定値）では両方とも上がった一方、手元のお金は月商2ヶ月分から1.5ヶ月分に減っていました。指標は差額の表とセットで見ましょう。</dd></dl>
+
+    <h2 id="s7" data-p1id>まとめ：今日やること3つ</h2>
 
     <ol>
       <li><strong>直近2期の貸借対照表を並べ、7科目の「今期−前期」を出す。</strong>入ってきた額と出ていった額の差が、現金預金の増減と合うかを確かめます。</li>
@@ -227,11 +274,10 @@
       <li><strong>純資産がプラスか、前期より増えたかを確認する。</strong>マイナス（債務超過）なら、次の決算までに解消する計画を顧問税理士と立てましょう。</li>
     </ol>
 
-    <p>関連記事：<a href="/keiei/shikinguri-kaizen/">資金繰りを改善する順番</a>／<a href="/keiei/shikinguri-hyo-tsukurikata/">資金繰り表の作り方</a>／<a href="/keiei/untenshikin-keisan/">運転資金の計算式</a></p>
-
   </div>
 
-  <div class="mt-12 bg-slate-50 border border-slate-200 rounded-2xl p-6">
+  <div class="rel" data-p1 data-picks="keiei/shikinguri-kaizen keiei/shikinguri-hyo-tsukurikata keiei/untenshikin-keisan"><div class="h">あわせて読みたい</div><a href="/keiei/shikinguri-kaizen/"><svg viewBox="0 0 264 150" aria-hidden="true"><rect width="264" height="150" fill="#0E1A33"/><text x="16" y="30" font-size="13" fill="#94a3b8" font-weight="700">資金繰り</text><text x="16" y="100" font-size="52" fill="#4AACF7" font-weight="800">2種類</text><text x="16" y="130" font-size="15" fill="#fff" font-weight="700">資金繰りの順番</text></svg><div><div class="c">資金繰り</div><div class="t">資金繰りを改善する順番｜「一度きり」と「毎月効く」で打ち手を分ける</div></div></a><a href="/keiei/shikinguri-hyo-tsukurikata/"><svg viewBox="0 0 264 150" aria-hidden="true"><rect width="264" height="150" fill="#0E1A33"/><text x="16" y="30" font-size="13" fill="#94a3b8" font-weight="700">資金繰り</text><text x="16" y="100" font-size="52" fill="#4AACF7" font-weight="800">7行</text><text x="16" y="130" font-size="15" fill="#fff" font-weight="700">3ヶ月先を読む</text></svg><div><div class="c">資金繰り</div><div class="t">資金繰り表の作り方｜3ヶ月先を読む最小構成は「7行」でいい</div></div></a><a href="/keiei/untenshikin-keisan/"><svg viewBox="0 0 264 150" aria-hidden="true"><rect width="264" height="150" fill="#0E1A33"/><text x="16" y="30" font-size="13" fill="#94a3b8" font-weight="700">資金繰り</text><text x="16" y="100" font-size="52" fill="#4AACF7" font-weight="800">4つ</text><text x="16" y="130" font-size="15" fill="#fff" font-weight="700">運転資金の計算式</text></svg><div><div class="c">資金繰り</div><div class="t">運転資金の計算式｜「売掛金＋在庫−買掛金」と、足りなくなる前の4つのサイン</div></div></a></div><!--/p1rel-->
+  <div class="mt-12 border-t border-slate-200 pt-6">
     <p class="text-[11.5px] font-semibold text-slate-400 mb-2.5">執筆</p>
     <p class="text-[14px] font-bold mb-1.5">平澤 建（ひらさわ たける）</p>
     <p class="text-[12.5px] text-slate-600 leading-relaxed mb-3">

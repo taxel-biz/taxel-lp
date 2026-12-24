@@ -1,0 +1,24 @@
+/* 記事の型（Phase 1）：目次・よくある質問・関連記事。tools/article_phase1.py が入れる部品の見た目。
+   禁止リスト：箱・薄い色の塗り・左の色帯・絵文字なし。目立たせる色は brand-600 #1645C4 だけ（ほかは ink と slate のグレー。サムネは紺地に brand-400）。 */
+.article .toc{margin:36px 0 40px;border-top:2px solid #0E1A33;border-bottom:1px solid #cbd5e1;padding:18px 0 20px}
+.article .toc .h{font-size:13px;font-weight:700;color:#0E1A33;margin-bottom:10px;letter-spacing:.05em}
+.article .toc ol{list-style:none;margin:0;padding:0;counter-reset:t}
+.article .toc li{counter-increment:t;display:flex;gap:12px;padding:7px 0;margin:0;border-top:1px solid #eef2f6;font-size:14.5px;line-height:1.6}
+.article .toc li:first-child{border-top:0}
+.article .toc li:before{content:counter(t,decimal-leading-zero);font-weight:800;color:#94a3b8;font-size:13px;padding-top:2px;flex:none;width:22px}
+.article .toc a{color:#0E1A33;text-decoration:none}
+.article .toc a:hover{color:#1645C4;text-decoration:underline}
+.article h2[id]{scroll-margin-top:84px}
+.article .faq{margin:0 0 1.1em}
+.article .faq dt{font-weight:700;color:#0E1A33;font-size:15px;line-height:1.7;display:flex;gap:10px;margin-top:22px}
+.article .faq dt:first-child{margin-top:4px}
+.article .faq dt:before{content:"Q";flex:none;font-weight:800;color:#1645C4}
+.article .faq dd{margin:6px 0 0;padding:0 0 18px 25px;border-bottom:1px solid #e2e8f0;font-size:14.5px;line-height:1.9;color:#475569}
+.rel{margin-top:48px;border-top:2px solid #0E1A33;padding-top:18px}
+.rel .h{font-size:13px;font-weight:700;color:#0E1A33;margin-bottom:6px;letter-spacing:.05em}
+.rel a{display:flex;gap:16px;align-items:center;padding:14px 0;border-bottom:1px solid #e2e8f0;text-decoration:none}
+.rel svg{flex:none;width:132px;height:auto;display:block}
+.rel .c{font-size:11.5px;color:#64748b;font-weight:600}
+.rel .t{font-size:14.5px;font-weight:700;color:#0E1A33;line-height:1.55;margin-top:2px}
+.rel a:hover .t{color:#1645C4}
+@media (max-width:480px){.rel svg{width:104px}.rel .t{font-size:14px}}

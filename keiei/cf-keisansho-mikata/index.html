@@ -14,6 +14,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>キャッシュフロー計算書の見方｜3つの区分の読み方と、決算書2期分から簡易版を作る方法 ― Taxel</title>
 <link rel="stylesheet" href="/assets/css/tw-site.css">
+<link rel="stylesheet" href="/assets/css/article.css">
 <style>
   html { scroll-behavior: smooth; }
   body { font-feature-settings: "palt"; }
@@ -73,7 +74,8 @@
       "url": "https://www.taxel.biz/apple-touch-icon.png"
     }
   },
-  "datePublished": "2026-11-26"
+  "datePublished": "2026-11-26",
+  "dateModified": "2026-11-26"
 }
 </script>
 <script type="application/ld+json">
@@ -84,6 +86,46 @@
     { "@type": "ListItem", "position": 1, "name": "ホーム", "item": "https://www.taxel.biz/" },
     { "@type": "ListItem", "position": 2, "name": "経営の数字", "item": "https://www.taxel.biz/keiei/" },
     { "@type": "ListItem", "position": 3, "name": "キャッシュフロー計算書の見方", "item": "https://www.taxel.biz/keiei/cf-keisansho-mikata/" }
+  ]
+}
+</script>
+<script type="application/ld+json" data-p1>
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "キャッシュフロー計算書は最初にどこを見ればいいですか？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "営業活動によるキャッシュフロー（営業CF）がプラスかどうかです。次に、営業CFで設備投資と借入の返済をまかなえているかを見ます。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "決算書にキャッシュフロー計算書が無いのは作り忘れですか？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "いいえ。会社法で作る計算書類にキャッシュフロー計算書は入っておらず、作成が求められるのは有価証券報告書を出す会社（主に上場企業）などです。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "キャッシュフロー計算書が無いときはどうすればいいですか？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "前期と当期の貸借対照表と当期の損益計算書から簡易版を作れます。営業CFは、当期純利益に減価償却費を足し、売掛金や在庫の増加などを足し引きして出します。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "黒字なのに現預金が減ることはありますか？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "あります。仮定値の例では、当期純利益300万円の黒字でも、売掛金の増加や設備投資、借入の返済で現預金が1年で530万円減っています。"
+      }
+    }
   ]
 }
 </script>
@@ -114,19 +156,21 @@
     <span class="text-[11.5px] font-semibold text-indigo-600 bg-indigo-50 px-2.5 py-1 rounded-full">決算書の基本</span>
   </div>
   <h1 class="text-[26px] sm:text-[32px] font-extrabold tracking-tight leading-tight mb-4">キャッシュフロー計算書の見方｜3つの区分の読み方と、決算書2期分から簡易版を作る方法</h1>
-  <p class="text-[12.5px] text-slate-400 mb-10">2026.11.26・平澤 建</p>
+  <p class="text-[12.5px] text-slate-400 mb-10">公開 <time datetime="2026-11-26">2026.11.26</time>・平澤 建</p>
 
   <div class="article text-[14.5px] text-slate-600 leading-[1.9]">
 
     <p>キャッシュフロー計算書（C/F）は、1年間で現預金（正式には「現金及び現金同等物」。すべての預金と同じ範囲とは限りません）がどう増えて、どう減ったかを「営業」「投資」「財務」の3つに分けて示す書類です。<strong>最初に見るのは「営業活動によるキャッシュフロー（営業CF）」がプラスかどうか</strong>。次に、営業CFで設備投資と借入の返済をまかなえているかを見ましょう。ただし、中小企業の決算書にはキャッシュフロー計算書が付いていないことがほとんどです。この記事では、3つの区分の見方と、<strong>手元の決算書2期分から簡易版を作る方法</strong>を、仮定値の例で説明します。</p>
 
-    <h2>中小企業の決算書にキャッシュフロー計算書が無い理由</h2>
+    <nav class="toc" data-p1 aria-label="目次"><div class="h">この記事の内容</div><ol><li><a href="#s1">中小企業の決算書にキャッシュフロー計算書が無い理由</a></li><li><a href="#s2">3つの区分で見ること</a></li><li><a href="#s3">決算書2期分から簡易版を作る</a></li><li><a href="#s4">見るときの注意</a></li><li><a href="#s5">よくある質問</a></li><li><a href="#s6">まとめ：今日やること3つ</a></li></ol></nav>
+
+    <h2 id="s1" data-p1id>中小企業の決算書にキャッシュフロー計算書が無い理由</h2>
 
     <p>株式会社が会社法で作る計算書類は、貸借対照表・損益計算書・株主資本等変動計算書・個別注記表の4つで、キャッシュフロー計算書は入っていません。作成が求められるのは、金融商品取引法にもとづいて有価証券報告書を出す会社（主に上場企業）などです。そのため、税理士事務所から受け取る決算書にキャッシュフロー計算書が入っていなくても、作り忘れではありません。</p>
 
     <p>それでも社長が知りたいのは、多くの場合「利益」より「お金」です。私たちがヒアリングした税理士の先生からは、<strong>「社長が一番欲しいのは、売掛金と入金のずれや、税金が先に出ていくことまで入れた、この先のお金の動き」</strong>という指摘を受けています（2026年6月・1名の証言）。キャッシュフロー計算書は、その出発点になる「去年1年のお金の動き」を見る道具です。</p>
 
-    <h2>3つの区分で見ること</h2>
+    <h2 id="s2" data-p1id>3つの区分で見ること</h2>
 
     <div class="tablewrap">
     <table>
@@ -153,7 +197,7 @@
 
     <p>上の4つは代表的な形で、ほかの組み合わせもあります。1年だけで良し悪しは決まりません。設備投資をした年は投資CFが大きくマイナスになり、借入で財務CFがプラスになるのは普通のことです。<strong>3期分並べて、営業CFが続けてマイナスになっていないか</strong>を見ましょう。</p>
 
-    <h2>決算書2期分から簡易版を作る</h2>
+    <h2 id="s3" data-p1id>決算書2期分から簡易版を作る</h2>
 
     <p>キャッシュフロー計算書が無い場合は、前期と当期の貸借対照表、当期の損益計算書から、簡易版を作れます。正式な作り方（間接法）を、社長が使う範囲まで減らした形です。</p>
 
@@ -194,7 +238,7 @@
 
     <p>ここまで分かれば、打ち手が具体的になります。売掛金の回収条件を1件ずつ確かめる、在庫を200万円増やした理由を確かめる、次の設備投資は借入と組み合わせる、の3つです。運転資金の考え方は<a href="/keiei/untenshikin-keisan/">運転資金の計算</a>で説明しています。</p>
 
-    <h2>見るときの注意</h2>
+    <h2 id="s4" data-p1id>見るときの注意</h2>
 
     <ul>
       <li><strong>正式なキャッシュフロー計算書があれば、最後に照合しましょう。</strong>期首の現金及び現金同等物に、3区分の合計と、為替換算差額など表示されている項目を加えると、期末の残高につながります。</li>
@@ -203,7 +247,10 @@
       <li><strong>現預金の残高そのものも見ましょう。</strong>私たちがヒアリングした税理士の先生の中には、貸借対照表を3期分の積み上げ棒グラフにして、現金預金がどう動いたかを社長に見せている先生がいました（2026年5月・1名の証言）。数字の羅列より、社長が興味を持ってくれるそうです。貸借対照表の見方は<a href="/keiei/taishaku-taishohyo-mikata/">こちら</a>。</li>
     </ul>
 
-    <h2>まとめ：今日やること3つ</h2>
+    <h2 id="s5" data-p1id>よくある質問</h2>
+<dl class="faq" data-p1><dt>キャッシュフロー計算書は最初にどこを見ればいいですか？</dt><dd>営業活動によるキャッシュフロー（営業CF）がプラスかどうかです。次に、営業CFで設備投資と借入の返済をまかなえているかを見ます。</dd><dt>決算書にキャッシュフロー計算書が無いのは作り忘れですか？</dt><dd>いいえ。会社法で作る計算書類にキャッシュフロー計算書は入っておらず、作成が求められるのは有価証券報告書を出す会社（主に上場企業）などです。</dd><dt>キャッシュフロー計算書が無いときはどうすればいいですか？</dt><dd>前期と当期の貸借対照表と当期の損益計算書から簡易版を作れます。営業CFは、当期純利益に減価償却費を足し、売掛金や在庫の増加などを足し引きして出します。</dd><dt>黒字なのに現預金が減ることはありますか？</dt><dd>あります。仮定値の例では、当期純利益300万円の黒字でも、売掛金の増加や設備投資、借入の返済で現預金が1年で530万円減っています。</dd></dl>
+
+    <h2 id="s6" data-p1id>まとめ：今日やること3つ</h2>
 
     <ol>
       <li><strong>直近2期の貸借対照表と当期の損益計算書を出し、上の式で営業CFを計算する。</strong>当期純利益との差が大きいときは、売掛金と在庫のどちらが効いているかを見ます。</li>
@@ -211,11 +258,10 @@
       <li><strong>3期分を並べ、営業CFが続けてマイナスになっていないかを見る。</strong>続いていたら、来期の資金繰り表を顧問の税理士と一緒に作りましょう。</li>
     </ol>
 
-    <p>関連記事：<a href="/keiei/kessansho-yomikata/">決算書の読み方</a>／<a href="/keiei/sonekikeisansho-mikata/">損益計算書の見方</a>／<a href="/keiei/taishaku-taishohyo-mikata/">貸借対照表の見方</a>／<a href="/keiei/shikinguri-kaizen/">資金繰りを改善する順番</a></p>
-
   </div>
 
-  <div class="mt-12 bg-slate-50 border border-slate-200 rounded-2xl p-6">
+  <div class="rel" data-p1 data-picks="keiei/kessansho-yomikata keiei/sonekikeisansho-mikata keiei/taishaku-taishohyo-mikata keiei/shikinguri-kaizen"><div class="h">あわせて読みたい</div><a href="/keiei/kessansho-yomikata/"><svg viewBox="0 0 264 150" aria-hidden="true"><rect width="264" height="150" fill="#0E1A33"/><text x="16" y="30" font-size="13" fill="#94a3b8" font-weight="700">決算書の基本</text><text x="16" y="100" font-size="52" fill="#4AACF7" font-weight="800">3つ</text><text x="16" y="130" font-size="15" fill="#fff" font-weight="700">最初に見る数字</text></svg><div><div class="c">決算書の基本</div><div class="t">決算書の読み方｜社長が最初に見る3つの数字（現預金・営業利益・借入金）</div></div></a><a href="/keiei/sonekikeisansho-mikata/"><svg viewBox="0 0 264 150" aria-hidden="true"><rect width="264" height="150" fill="#0E1A33"/><text x="16" y="30" font-size="13" fill="#94a3b8" font-weight="700">決算書の基本</text><text x="16" y="100" font-size="52" fill="#4AACF7" font-weight="800">5つ</text><text x="16" y="130" font-size="15" fill="#fff" font-weight="700">利益と読む手順</text></svg><div><div class="c">決算書の基本</div><div class="t">損益計算書の見方｜5つの利益の意味と、前期と比べて読む3つの手順</div></div></a><a href="/keiei/taishaku-taishohyo-mikata/"><svg viewBox="0 0 264 150" aria-hidden="true"><rect width="264" height="150" fill="#0E1A33"/><text x="16" y="30" font-size="13" fill="#94a3b8" font-weight="700">決算書の基本</text><text x="16" y="100" font-size="52" fill="#4AACF7" font-weight="800">差額</text><text x="16" y="130" font-size="15" fill="#fff" font-weight="700">お金の行き先</text></svg><div><div class="c">決算書の基本</div><div class="t">貸借対照表の見方｜前期と並べて差額を取ると「お金の行き先」が分かる</div></div></a><a href="/keiei/shikinguri-kaizen/"><svg viewBox="0 0 264 150" aria-hidden="true"><rect width="264" height="150" fill="#0E1A33"/><text x="16" y="30" font-size="13" fill="#94a3b8" font-weight="700">資金繰り</text><text x="16" y="100" font-size="52" fill="#4AACF7" font-weight="800">2種類</text><text x="16" y="130" font-size="15" fill="#fff" font-weight="700">資金繰りの順番</text></svg><div><div class="c">資金繰り</div><div class="t">資金繰りを改善する順番｜「一度きり」と「毎月効く」で打ち手を分ける</div></div></a></div><!--/p1rel-->
+  <div class="mt-12 border-t border-slate-200 pt-6">
     <p class="text-[11.5px] font-semibold text-slate-400 mb-2.5">執筆</p>
     <p class="text-[14px] font-bold mb-1.5">平澤 建（ひらさわ たける）</p>
     <p class="text-[12.5px] text-slate-600 leading-relaxed mb-3">
