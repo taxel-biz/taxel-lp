@@ -38,4 +38,27 @@
       });
     } catch (e) {}
   }, true);
+
+  /* aff_click（2026-12-24〜）：商品のリンク・ボタンのクリック。リンクの URL は書き換えない（ASP の配ったまま）
+     - data-product＝商品の名前（mf・freee・taxnap・yayoi…）、data-pos＝置き場所（top・section・section_price…）
+     - data-product が無くても、a8.net・moshimo.com へのリンクは数える（product＝"asp"）
+     - affiliate＝1 なら紹介料の出るリンク。article＝記事の path */
+  var ASP = /(^|\.)(a8\.net|moshimo\.com)$/i;
+  document.addEventListener("click", function (ev) {
+    try {
+      var a = ev.target && ev.target.closest ? ev.target.closest("a") : null;
+      if (!a) return;
+      var u = new URL(a.getAttribute("href") || "", window.location.href);
+      var isAsp = ASP.test(u.hostname);
+      var product = a.getAttribute("data-product");
+      if (!product && !isAsp) return;
+      G("aff_click", {
+        product: product || "asp",
+        pos: a.getAttribute("data-pos") || "",
+        affiliate: (a.getAttribute("data-aff") === "1" || isAsp) ? 1 : 0,
+        link_host: u.hostname,
+        article: window.location.pathname
+      });
+    } catch (e) {}
+  }, true);
 })();

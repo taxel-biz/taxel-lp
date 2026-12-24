@@ -54,3 +54,42 @@
 @media (max-width:480px){.article .fig .bars .sub{font-size:12px}}
 .article .fig .bars .track{display:flex;flex:none;width:62%;height:22px;border:1px solid #cbd5e1}
 .article .fig .bars .track .bar{height:100%;border-radius:0}
+/* Phase 3：アフィリ記事の結論カード・商品の画像とボタン（tools/article_affiliate.py が入れる）
+   禁止リストの例外（12/24 Takeru「ベンチマークのデザインぱくろー」）：このカードだけ角丸の枠・薄い青の塗りを使う。色は brand の青だけ */
+.c3wrap{margin:28px 0 40px}
+.c3title{font-size:18px;font-weight:700;color:#0E1A33;margin-bottom:14px}
+.c3title span{font-size:13px;font-weight:400;color:#64748b}
+.c3{border:1px solid #dbe3ee;border-radius:12px;background:#fff;padding:16px 18px 18px;margin-bottom:14px}
+.c3h{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;margin-bottom:12px}
+.c3rk{display:inline-flex;align-items:baseline;justify-content:center;min-width:42px;padding:3px 8px;border-radius:6px;background:#EEF5FE;color:#1645C4;font-weight:800;font-size:18px;line-height:1.2}
+.c3rk small{font-size:11px;margin-left:1px}
+.c3rk.r1{background:#1645C4;color:#fff}
+.c3nm{font-size:17px;font-weight:700;color:#0E1A33}
+.c3tie,.c3pr{font-size:11px;font-weight:700;color:#64748b;border:1px solid #cbd5e1;border-radius:4px;padding:0 6px}
+.c3b{display:flex;gap:16px}
+.article a.c3img{flex:none;width:150px;display:block}
+.c3img img{display:block;width:150px;height:auto;aspect-ratio:16/10;object-fit:cover;object-position:top;border:1px solid #e2e8f0;border-radius:6px}
+.c3r{flex:1;min-width:0}
+.c3ft{font-size:13.5px;color:#0E1A33;font-weight:700;margin-bottom:8px;line-height:1.6}
+.c3ft span{font-size:11px;font-weight:700;color:#1645C4;background:#EEF5FE;border-radius:4px;padding:1px 6px;margin-right:8px}
+.c3st{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.c3st div{background:#F4F8FD;border-radius:8px;padding:8px 12px}
+.c3st em,.c3cp em{display:block;font-style:normal;font-size:11.5px;color:#475569;font-weight:700}
+.c3st b{display:block;font-size:24px;font-weight:800;color:#0E1A33;line-height:1.3}
+.c3st i,.c3cp i{display:block;font-style:normal;font-size:11px;color:#64748b;line-height:1.5}
+.c3cp{display:flex;align-items:center;justify-content:space-between;gap:10px;background:#EEF5FE;border-radius:8px;padding:10px 14px;margin-top:12px}
+.c3cp em{color:#1645C4}
+.c3cp b{font-size:22px;font-weight:800;color:#1645C4;white-space:nowrap}
+.c3bt,.article .p3sec{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.article .p3sec{margin:14px 0 26px}
+.article a.c3go,.article a.c3sub{display:flex;align-items:center;justify-content:center;min-height:46px;border-radius:8px;font-size:14.5px;font-weight:700;text-decoration:none;text-align:center;padding:0 8px}
+.article a.c3go{background:#1645C4;color:#fff}
+.article a.c3sub{background:#fff;color:#0E1A33;border:1px solid #94a3b8}
+.article .c3note{font-size:12px;color:#64748b;line-height:1.7;margin-top:4px}
+.article .p3shot{margin:8px 0 18px}
+.article .p3shot a{display:block}
+.article .p3shot img{display:block;width:100%;height:auto;border:1px solid #e2e8f0;border-radius:8px}
+.article .p3shot figcaption{font-size:12px;color:#64748b;margin-top:6px}
+.article .p3prnote{font-size:12px;color:#64748b;margin:0 0 4px}
+@media(max-width:560px){.c3b{flex-direction:column}.article a.c3img,.c3img img{width:100%}.c3st b{font-size:21px}}
+.article .p3sec a:only-child{grid-column:1/-1}
