@@ -22,6 +22,7 @@ E = html.escape
 TRACK = '<script src="/assets/js/track.js" defer></script>'
 
 # 記事ごとの商品。数字は記事の本文（表・注記）と同じものだけを書く
+# sections・hayami の HTML は、このファイルに書いた固定の文（信頼済みのテンプレート）。外から来た値は入れない
 ARTICLES = {
     "keiei/kakutei-shinkoku-app": {
         "title": "先に結論：4つの確定申告アプリ",
@@ -31,11 +32,11 @@ ARTICLES = {
         "camp_date": "2026年12月24日",
         "table_h2": "4つの確定申告アプリの比較表",
         "sections": [("選び方：", """<h2 id="shurui">確定申告ソフトの種類：スマホアプリ・パソコン・国税庁の作成コーナー</h2>
-    <p>確定申告に使う道具の代表的な分け方は、次の3つです。この記事で比べた4つは、どれも「クラウド型の会計ソフト」で、スマホのアプリとパソコンのブラウザの両方から使えます。違いは、スマホでどこまでできるかです。</p>
+    <p>確定申告に使う道具の代表的な分け方は、次の3つです。この記事で比べた4つは、どれもスマホのアプリがあるクラウド型のサービスです（マネーフォワード・freee・やよいはパソコンのブラウザからも使えます。タックスナップはパソコンでは仕分けとレポートの確認まで）。違いは、スマホでどこまでできるかです。</p>
     <div class="tablewrap"><table>
       <tr><th>種類</th><th>例</th><th>帳簿</th><th>申告書の作成・提出</th><th>費用</th></tr>
       <tr><td>スマホで申告まで完結するアプリ</td><td>マネーフォワード クラウド確定申告・freee会計・タックスナップ</td><td>スマホで入力・レシート撮影</td><td>スマホで作成し、e-Taxで提出（マイナンバーカードと対応スマホが必要）</td><td>年1万円前後から（この記事の比較表）</td></tr>
-      <tr><td>入力はスマホ、申告書はパソコンのソフト</td><td>やよいの青色申告 オンライン</td><td>スマホで入力・レシート取込</td><td>パソコンで作成。スマホは電子署名だけ</td><td>セルフプランは初年度0円（条件あり）</td></tr>
+      <tr><td>入力はスマホ、申告書はパソコンのソフト</td><td>やよいの青色申告 オンライン</td><td>スマホで入力・レシート取込</td><td>パソコンで作成。提出の工程でスマホを使うのは電子署名だけ</td><td>セルフプランは初年度0円（条件あり）</td></tr>
       <tr><td>国税庁の確定申告書等作成コーナー</td><td>国税庁のWebサイト</td><td>作れない（帳簿は別に用意）</td><td>スマホでも作成・e-Taxで送信できる</td><td>無料</td></tr>
     </table></div>
     <p>事業の帳簿を会計ソフトでつける人は、上の2つが選択肢です。会社員の医療費控除やふるさと納税のように、帳簿の要らない申告なら作成コーナーで足ります。</p>
@@ -55,7 +56,51 @@ ARTICLES = {
       <li>使い続けると毎年の費用がかかる（2年間の実額は比較表を参照）</li>
     </ul>
 
+    <h2 id="muryo">無料で使える確定申告アプリ：トラストプラス・やよいの白色申告</h2>
+    <p>上のランキングは、料金を「2年間の実額」で比べて点にしています。ここで紹介する2つは今は0円で、トラストプラスは将来の料金も決まっていないため、同じ式に入れられません。そこでランキングとは別に紹介します（2026年12月26日に公式サイトで確認）。</p>
+    <div class="tablewrap"><table class="p3kv">
+      <tr><th></th><th>トラストプラス</th><th>やよいの白色申告 オンライン</th></tr>
+      <tr><td>料金</td><td>月額0円（すべての機能）。公式は、今後は有料のプランを入れる可能性もあると案内</td><td>フリープランはずっと無料。サポートはWebのよくある質問だけ。3年間ログインがないと使えなくなる</td></tr>
+      <tr><td>青色・白色</td><td>両方</td><td>白色だけ（青色は、やよいの青色申告 オンライン）</td></tr>
+      <tr><td>スマホで</td><td>入力・レシート撮影から、申告書の作成・提出まで</td><td>入力・レシート撮影と、e-Taxの電子署名。申告書はパソコン（Windows・Mac）で作る</td></tr>
+      <tr><td>消費税</td><td>対応（個別対応方式・一括比例配分方式などは未対応）</td><td>対応</td></tr>
+      <tr><td>向かない人</td><td>不動産所得・配当所得・譲渡所得などがある人、修正申告や損失申告（損失の繰り越し）をする人（公式が未対応と案内）</td><td>青色申告をする人</td></tr>
+    </table></div>
+    <p>トラストプラスは、スマホだけで提出まで終えられて0円です。ただし対応していない所得・控除・手続きがあるので、申し込む前に公式サイトの注意事項で自分の申告が入っているかを確かめましょう（<a href="https://trust.plus/lp" rel="noopener" target="_blank" data-product="trustplus" data-pos="muryo" data-aff="0">トラストプラスの公式サイト</a>）。</p>
+    <p>やよいの白色申告 オンラインは、白色申告の人がずっと無料で使えます。白色申告には青色申告特別控除がないので、控除を受けたい人は青色申告を考えましょう（くわしくは<a href="/keiei/aoiro-shiroiro-chigai/">青色申告と白色申告の違い</a>・<a href="https://www.yayoi-kk.co.jp/shinkoku/shiroiroshinkoku/" rel="noopener" target="_blank" data-product="yayoi_shiro" data-pos="muryo" data-aff="0">やよいの白色申告 オンラインの公式サイト</a>）。</p>
+    <p>どちらも、e-Taxでの提出には電子証明書が要ります（やよいは「マイナンバーカードとスマートフォンの準備が必要」と公式に記載。トラストプラスはApp Storeでの開発元の回答で確認）。</p>
+
+    <h2 id="os">iPhone・Androidで使えるか：6つのアプリ</h2>
+    <p>この記事で紹介した6つは、どれもiPhoneとAndroidの両方にアプリがあります（2026年12月26日にApp StoreとGoogle Playで確認）。必要なOSのバージョンは、ストアの各アプリのページで確かめましょう。</p>
+    <div class="tablewrap"><table>
+      <tr><th>サービス</th><th>iPhone</th><th>Android</th><th>スマホでできる範囲（公式の案内）</th></tr>
+      <tr><td>マネーフォワード クラウド確定申告</td><td>○</td><td>○</td><td>提出まで（消費税の申告書の作成はWeb版のみ）</td></tr>
+      <tr><td>freee会計（個人）</td><td>○</td><td>○</td><td>提出まで</td></tr>
+      <tr><td>タックスナップ</td><td>○</td><td>○</td><td>提出まで</td></tr>
+      <tr><td>やよいの青色申告 オンライン（『弥生 申告』アプリ）</td><td>○</td><td>○</td><td>入力と電子署名。申告書はパソコン</td></tr>
+      <tr><td>トラストプラス</td><td>○（App Storeの表記は「iPhoneのみ対応」）</td><td>○</td><td>提出まで</td></tr>
+      <tr><td>やよいの白色申告 オンライン（『弥生 申告』アプリ）</td><td>○</td><td>○</td><td>入力と電子署名。申告書はパソコン</td></tr>
+    </table></div>
+    <p>できる範囲は各社の案内をまとめたもので、iPhoneとAndroidで違う場合があります。消費税の申告など、使いたい機能が自分の機種で使えるかは各社のヘルプで確かめましょう。マイナンバーカードを読み取れるかも機種によって違います。iPhoneの対応は下の「よくある質問」にまとめています。</p>
+
     """)],
+        # 冒頭の条件別の早見（結論カードの前）。(条件, 本文のHTML, 商品の id か None)
+        "hayami": [
+            ("スマホだけで済ませたい・消費税の申告はない",
+             '<a href="#p-mf" data-product="mf" data-pos="hayami">マネーフォワード クラウド確定申告</a>（1位）。レシートを撮って仕分けたいなら<a href="#p-taxnap" data-product="taxnap" data-pos="hayami">タックスナップ</a>（2位）も', None),
+            ("消費税の申告もスマホで済ませたい",
+             '<a href="#p-freee" data-product="freee" data-pos="hayami">freee会計</a>のスタンダード以上（簡易課税・2割特例。中間・修正・還付申告などは対象外）。0円なら<a href="#muryo">トラストプラス</a>も（個別対応方式・一括比例配分方式などは未対応）', None),
+            ("年1回はパソコンを使える・費用を抑えたい",
+             '<a href="#p-yayoi" data-product="yayoi" data-pos="hayami_more">やよいの青色申告 オンライン</a><span class="c3pr">PR</span>。セルフプランは初年度0円（2027年3月15日までの申し込み・1事業者1回）、2年目から年11,800円（税抜）。申告書はパソコンで作ります', "yayoi"),
+            ("無料で済ませたい（青色・白色）",
+             '<a href="#muryo">トラストプラス</a>（青色・白色・すべての機能0円・対応しない所得あり）。白色申告なら<a href="#muryo">やよいの白色申告 オンライン</a>（ずっと無料・申告書はパソコン）も', None),
+            ("帳簿の要らない申告（医療費控除・ふるさと納税など）",
+             '<a href="#sakusei">国税庁の確定申告書等作成コーナー</a>（無料）', None),
+        ],
+        # 選び方の小見出しの直後に入れる PR リンク
+        "howto": [("② パソコンを年1回は使えるかを決めましょう", "yayoi")],
+        # 見出しに固定の id を付ける（早見のリンク先）
+        "h3ids": [("番外：国税庁の「確定申告書等作成コーナー」", "sakusei")],
         "items": [
             dict(id="mf", rank=1, tie=False, name="マネーフォワード クラウド確定申告", feat="スマホで記帳から提出まで・家計簿アプリと連携",
                  v1="21,600円", v1sub="パーソナルミニを年払いで2年", v2="66.4点", free="1か月無料", freesub="無料トライアル・終わっても自動で有料にならない",
@@ -95,13 +140,23 @@ def block(name, inner):
     return f"<!--p3:{name}-->{inner}<!--/p3:{name}-->"
 
 
-def put(h, name, inner, find_original):
-    """印があれば中身を差し替え、無ければ元の要素（find_original の範囲）と入れ替える"""
+def put(h, name, inner, find_original, insert=True):
+    """印があれば中身を差し替え、無ければ元の要素（find_original の範囲）と入れ替える。
+    insert=True（差し込むだけの部品）は、印があるときも印を外した文書で差し込む場所を探し直し、
+    印がその場所に無ければ止める（見出しが消えた・動いたのに古い部品が残るのを防ぐ）"""
     o, c = h.count(f"<!--p3:{name}-->"), h.count(f"<!--/p3:{name}-->")
     if o != c or o > 1:
         raise ValueError(f"印 p3:{name} の数がおかしい（開き{o}・閉じ{c}）")
     m = re.search(rf"<!--p3:{re.escape(name)}-->.*?<!--/p3:{re.escape(name)}-->", h, re.S)
+    if o and not m:
+        raise ValueError(f"印 p3:{name} の閉じが開きより前にあります")
+    if m and re.search(r"<!--/?p3:", m.group(0)[len(f"<!--p3:{name}-->"):-len(f"<!--/p3:{name}-->")]):
+        raise ValueError(f"印 p3:{name} の中に別の印があります")
     if m:
+        if insert:
+            a, b = find_original(h[:m.start()] + h[m.end():])
+            if a != m.start() or b != a:
+                raise ValueError(f"印 p3:{name} が差し込む場所にありません（見出しが変わった可能性）")
         return h[:m.start()] + block(name, inner) + h[m.end():]
     a, b = find_original(h)
     return h[:a] + block(name, inner) + h[b:]
@@ -125,7 +180,20 @@ def build(slug, cfg, h):
             f'<div class="c3cp"><div><em>無料で試す</em><i>{E(it["freesub"])}</i></div><b>{E(it["free"])}</b></div>'
             f'<div class="c3bt">{link(it, "top", "公式サイトを見る", "c3go")}'
             f'<a class="c3sub" href="#p-{it["id"]}" data-product="{it["id"]}" data-pos="top_more">詳しく見る</a></div></div>')
-    top = (f'<section class="c3wrap" aria-label="{E(cfg["title"])}"><div class="c3title">{E(cfg["title"])}<span>{E(cfg["asof"])}</span></div>'
+    items = {it["id"]: it for it in cfg["items"]}
+    hy = ""
+    if cfg.get("hayami"):
+        rows = ""
+        for cond, body, pid in cfg["hayami"]:
+            if pid and pid not in items:
+                raise ValueError(f"早見の商品 {pid} がありません")
+            go = (link(items[pid], "hayami", "公式サイトを見る", "c3go") if pid else "")
+            if pid and items[pid]["aff"]:
+                go = '<span class="p3prnote">PR（広告）：下のボタンは広告リンクです。</span>' + go
+            rows += f"<tr><td>{E(cond)}</td><td>{body}{go}</td></tr>"
+        hy = (f'<section class="p3hy" aria-label="条件別の早見表"><div class="c3title">条件別の早見表<span>（どれが合うかを先に知りたい人へ）</span></div>'
+              f'<div class="tablewrap"><table><tr><th>こんな人</th><th>向いているもの</th></tr>{rows}</table></div></section>\n\n    ')
+    top = hy + (f'<section class="c3wrap" aria-label="{E(cfg["title"])}"><div class="c3title">{E(cfg["title"])}<span>{E(cfg["asof"])}</span></div>'
            + cards +
            f'<p class="c3note">画像は各社の公式サイトを{E(cfg["shot_date"])}に筆者が撮影したものです。PR の印は、このリンクからお申し込みがあると当サイトが紹介料を受け取るもので、'
            '順位は紹介料の有無ではなく記事内のルールで決めています。料金は税抜・2年間の実額は筆者の計算です。</p></section>\n\n    ')
@@ -189,7 +257,13 @@ def build(slug, cfg, h):
         if "<!--p3:sec:" + pid + "-->" not in h:  # 初回：元の箱の中の A8 の計測画像（1×1）を箱の外に残す
             a, b = old_button(h)
             pix = re.findall(r'<img\b[^>]*src="https://www\d*\.a8\.net/0\.gif[^"]*"[^>]*>', h[a:b])
-        h = put(h, f"sec:{pid}", sec, old_button)
+        h = put(h, f"sec:{pid}", sec, old_button, insert=False)
+        # 印がその商品の節（h3 から次の見出しまで）の中にあるか
+        hm = re.search(r'<h3 id="p-' + pid + '">', h)
+        nx = re.search(r"<h[23][ >]", h[hm.end():]) if hm else None
+        mi = h.find(f"<!--p3:sec:{pid}-->")
+        if not hm or mi < hm.end() or (nx and mi > hm.end() + nx.start()):
+            raise ValueError(f"印 p3:sec:{pid} が {it['name']} の節の中にありません")
         if pix:
             h = h.replace(f"<!--/p3:sec:{pid}-->", f"<!--/p3:sec:{pid}-->" + "".join(pix), 1)
     # 比較表の商品名に小さな画像（その表の中で、名前のセルがちょうど1つのときだけ）
@@ -229,6 +303,38 @@ def build(slug, cfg, h):
             return m.end(), m.end()
         h = put(h, f"camp:{it['id']}", line, after_fig)
 
+    # 選び方の小見出しのあとの段落の直後に PR リンク
+    for i, (head, pid) in enumerate(cfg.get("howto", [])):
+        it = items[pid]
+        inner = ('<p class="p3prnote">PR（広告）：下のボタンは広告リンクです。</p>' if it["aff"] else "") + \
+                f'<div class="p3sec">{link(it, "howto", it["name"] + "の公式サイトを見る", "c3go")}</div>'
+
+        def after_p(x, head=head):
+            ms = list(re.finditer(r"<h3\b[^>]*>" + re.escape(head) + "</h3>", x))
+            if len(ms) != 1:
+                raise ValueError(f"小見出し「{head}」が {len(ms)} 個")
+            k = re.match(r"\s*<p>", x[ms[0].end():])
+            j = x.find("</p>", ms[0].end())
+            tags = re.findall(r"</?([a-zA-Z0-9]+)", x[ms[0].end() + k.end():j]) if k and j >= 0 else ["?"]
+            inner = x[ms[0].end() + k.end():j] if k and j >= 0 else ""
+            opens = [t.lower() for t in re.findall(r"<([a-zA-Z0-9]+)\b", inner) if t.lower() != "br"]
+            closes = [t.lower() for t in re.findall(r"</([a-zA-Z0-9]+)>", inner)]
+            if sorted(opens) != sorted(closes):
+                tags = ["?"]  # 段落の中のタグの開きと閉じが合わない
+            if any(t.lower() not in ("a", "strong", "em", "b", "i", "small", "span", "br", "code") for t in tags):
+                raise ValueError(f"小見出し「{head}」のあとに段落がありません")
+            return j + 4, j + 4
+        h = put(h, f"howto{i}", "\n    " + inner, after_p)
+    for head, hid in cfg.get("h3ids", []):
+        if not re.fullmatch(r"[a-z0-9_-]+", hid):
+            raise ValueError(f"id の形が想定外: {hid}")
+        n = len(re.findall(r'<h3(?: id="' + hid + '")?>' + re.escape(head) + "</h3>", h))
+        if n != 1:
+            raise ValueError(f"見出し「{head}」が {n} 個")
+        h = re.sub(r"<h3>" + re.escape(head) + "</h3>", f'<h3 id="{hid}">{E(head)}</h3>', h, count=1)
+        if h.count(f'id="{hid}"') != 1:
+            raise ValueError(f"id {hid} が文書の中に2つ以上あります")
+
     # 新しい節（指定の h2 の前）
     for i, (head, sec_html) in enumerate(cfg.get("sections", [])):
         def before_h2(x, head=head):
@@ -238,6 +344,10 @@ def build(slug, cfg, h):
             return ms[0].start(), ms[0].start()
         h = put(h, f"sec{i}", sec_html, before_h2)
 
+    ids = re.findall(r'\sid="([^"]+)"', h)
+    dup = sorted({i for i in ids if ids.count(i) > 1})
+    if dup:
+        raise ValueError(f"id が重複しています: {dup}")
     if not re.search(r'<script[^>]+src="/assets/js/track\.js', h):
         if "</body>" not in h:
             raise ValueError("</body> が見つかりません")

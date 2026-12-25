@@ -99,3 +99,10 @@
 .article .p3camp small{display:block;font-size:11.5px;color:#64748b}
 .article td:has(> .p3ti){min-width:124px}
 .article td .p3ti{width:100%;max-width:120px}
+/* 条件別の早見表（結論カードの前）・選び方のあとの PR リンク */
+.article .p3hy{margin:28px 0 8px}
+.article .p3hy td:first-child{width:38%;font-weight:700;color:#0E1A33}
+.article .p3hy td .c3pr{margin-left:6px}
+.article .p3hy td a.c3go{display:flex;width:max-content;min-height:38px;padding:0 16px;font-size:13.5px;margin-top:8px}
+.article .p3kv td:first-child{white-space:nowrap;font-weight:700;color:#0E1A33}
+.article .p3hy .p3prnote{display:block;margin:8px 0 0}
